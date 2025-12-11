@@ -1,0 +1,38 @@
+[{
+  "_id": {
+    "$oid": "68ac5c2199271de934827793"
+  },
+  "title": "Article title",
+  "content": "Article contents",
+  "publishDate": null,
+  "publishBy": "publishBy",
+  "Author": "Author",
+  "category": "research",
+  "imageGallery": null,
+  "createdAt": {
+    "$date": "2025-08-25T12:50:41.044Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-25T12:50:41.044Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ac5c5799271de934827795"
+  },
+  "title": "Article abc xyz",
+  "content": "Article contents abc xyz",
+  "publishDate": null,
+  "publishBy": "publishBy  abc xyz",
+  "Author": "Author abc xyz",
+  "category": "research",
+  "imageGallery": null,
+  "createdAt": {
+    "$date": "2025-08-25T12:51:35.382Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-25T12:53:15.189Z"
+  },
+  "__v": 0
+}]

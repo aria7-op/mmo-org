@@ -1,0 +1,57 @@
+[{
+  "_id": {
+    "$oid": "68ad3e96b90374ed5a86521b"
+  },
+  "title": "test title",
+  "description": "description",
+  "startTime": null,
+  "endTime": null,
+  "eventDate": null,
+  "endDate": null,
+  "isRepeating": "No",
+  "repeatingPattern": "Yearly",
+  "fees": "Yes",
+  "price": "50 Af",
+  "location": "Kabul",
+  "targetAudience": "General",
+  "organizeBy": "By Afghanistan Museum",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ad3eceb90374ed5a86521d"
+  },
+  "title": "test title",
+  "description": "Test description",
+  "startTime": null,
+  "endTime": null,
+  "eventDate": null,
+  "endDate": null,
+  "isRepeating": "No",
+  "repeatingPattern": "Monthly",
+  "fees": "Yes",
+  "price": "50 Af",
+  "location": "Herat",
+  "targetAudience": "Adults",
+  "organizeBy": "By Afghanistan Museum",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ad3ef0b90374ed5a86521f"
+  },
+  "title": "test title",
+  "description": "Test description",
+  "startTime": null,
+  "endTime": null,
+  "eventDate": null,
+  "endDate": null,
+  "isRepeating": "No",
+  "repeatingPattern": "Weekly",
+  "fees": "Yes",
+  "price": "50 Af",
+  "location": "Mazar",
+  "targetAudience": "General",
+  "organizeBy": "By Afghanistan Museum",
+  "__v": 0
+}]

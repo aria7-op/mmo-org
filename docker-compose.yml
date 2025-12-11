@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:6.0
+    container_name: ngo_mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-ngo123}
+      MONGO_INITDB_DATABASE: ${MONGO_DATABASE:-mmodb}
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./scripts/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    networks:
+      - ngo_network
+
+  # NGO Backend API
+  ngo_backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ngo_backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: ${PORT:-5000}
+      MONGODB_URI: mongodb://${MONGO_ROOT_USERNAME:-admin}:${MONGO_ROOT_PASSWORD:-ngo123}@mongodb:27017/${MONGO_DATABASE:-mmodb}?authSource=admin
+      JWT_SECRET: ${JWT_SECRET:-your-super-secret-jwt-key-change-this-in-production}
+      CORS_ORIGIN: ${CORS_ORIGIN:-https://mmo.org.af}
+    ports:
+      - "2023:5000"
+    volumes:
+      - ./includes/images:/app/includes/images
+      - ./db:/app/db
+    depends_on:
+      - mongodb
+    networks:
+      - ngo_network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5000/api/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) })"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  ngo_network:
+    driver: bridge

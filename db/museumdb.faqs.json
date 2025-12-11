@@ -1,0 +1,60 @@
+[{
+  "_id": {
+    "$oid": "68ad60e18a4fff6fc8281b23"
+  },
+  "question": "test question",
+  "answer": "test answer",
+  "category": "test category",
+  "createdAt": {
+    "$date": "2025-08-26T07:23:13.422Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-26T07:23:13.422Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ad60ef8a4fff6fc8281b25"
+  },
+  "question": "test 1 question",
+  "answer": "test 1 answer",
+  "category": "test 1 category",
+  "createdAt": {
+    "$date": "2025-08-26T07:23:27.615Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-26T07:23:27.615Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ad60f98a4fff6fc8281b27"
+  },
+  "question": "test 2 question",
+  "answer": "test 2 answer",
+  "category": "test 2 category",
+  "createdAt": {
+    "$date": "2025-08-26T07:23:37.868Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-26T07:23:37.868Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ad61048a4fff6fc8281b29"
+  },
+  "question": "test update question",
+  "answer": "test update answer",
+  "category": "test update category",
+  "createdAt": {
+    "$date": "2025-08-26T07:23:48.548Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-26T07:25:01.674Z"
+  },
+  "__v": 0
+}]

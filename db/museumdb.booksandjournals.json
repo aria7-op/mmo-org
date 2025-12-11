@@ -1,0 +1,98 @@
+[{
+  "_id": {
+    "$oid": "68aec7c4bb63f0b2f97b4948"
+  },
+  "title": "History of Afghanistan",
+  "type": "Book",
+  "summary": "A comprehensive book on Afghanistan’s history from ancient times to modern era.",
+  "abstract": "This book covers historical events, cultural evolution, and notable figures in Afghanistan's history.",
+  "content": "Full detailed chapters covering ancient to modern history...",
+  "authors": [
+    "Dr. Ahmad Rahimi"
+  ],
+  "editor": "",
+  "issueNumber": "",
+  "volume": "",
+  "publisher": "Afghan Historical Press",
+  "publishedDate": {
+    "$date": "2022-01-15T00:00:00.000Z"
+  },
+  "category": "History",
+  "country": "Afghanistan",
+  "status": "Published",
+  "document_url": "https://example.com/books/history-afghanistan.pdf",
+  "coverImage": "https://example.com/images/history-book.jpg",
+  "createdAt": {
+    "$date": "2025-08-27T08:54:28.277Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T08:54:28.277Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68aec7d8bb63f0b2f97b494a"
+  },
+  "title": "Cultural Heritage Review",
+  "type": "Journal",
+  "summary": "Quarterly journal focusing on Afghanistan's cultural heritage and museum updates.",
+  "abstract": "The journal highlights research papers, conservation techniques, and museum exhibitions.",
+  "content": "Detailed reports, research papers, and museum event coverage...",
+  "authors": [
+    "Dr. Layla Sadat",
+    "Ahmad Khan"
+  ],
+  "editor": "Dr. Layla Sadat",
+  "issueNumber": "12",
+  "volume": "Vol. 5",
+  "publisher": "National Museum Press Office",
+  "publishedDate": {
+    "$date": "2025-08-10T00:00:00.000Z"
+  },
+  "category": "Culture",
+  "country": "Afghanistan",
+  "status": "Published",
+  "document_url": "https://example.com/docs/magazine1.pdf",
+  "coverImage": "https://example.com/images/magazine1.jpg",
+  "createdAt": {
+    "$date": "2025-08-27T08:54:48.687Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T08:54:48.687Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68aec7f4bb63f0b2f97b494c"
+  },
+  "title": "Update Science & Museum Quarterly",
+  "type": "Journal",
+  "summary": "Magazine dedicated to science exhibitions and research conducted in museums.",
+  "abstract": "Focuses on scientific research, exhibition innovations, and museum science projects.",
+  "content": "Research papers, exhibition reports, and scientific discoveries in museum studies...",
+  "authors": [
+    "Dr. Mariam Khan",
+    "Omar Rahimi"
+  ],
+  "editor": "Dr. Mariam Khan",
+  "issueNumber": "03",
+  "volume": "Vol. 1",
+  "publisher": "Museum Science Department",
+  "publishedDate": {
+    "$date": "2025-06-15T00:00:00.000Z"
+  },
+  "category": "Science",
+  "country": "Afghanistan",
+  "status": "Published",
+  "document_url": "https://example.com/docs/magazine3.pdf",
+  "coverImage": "https://example.com/images/magazine3.jpg",
+  "createdAt": {
+    "$date": "2025-08-27T08:55:16.445Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T08:56:38.409Z"
+  },
+  "__v": 0
+}]

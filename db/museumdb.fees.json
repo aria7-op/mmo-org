@@ -1,0 +1,63 @@
+[{
+  "_id": {
+    "$oid": "68ad7b620e59833460fa2db6"
+  },
+  "category": "test category",
+  "price": 30,
+  "currency": "Af",
+  "feesDate": {
+    "$date": "2025-09-15T17:00:00.000Z"
+  },
+  "payment_method": "Cash",
+  "remarks": "test remarks",
+  "totalFees": 300,
+  "createdAt": {
+    "$date": "2025-08-26T09:16:18.311Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-26T09:16:18.311Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ad7b810e59833460fa2db8"
+  },
+  "category": "test-1 category",
+  "price": 20,
+  "currency": "Af",
+  "feesDate": {
+    "$date": "2025-09-15T17:00:00.000Z"
+  },
+  "payment_method": "Cash",
+  "remarks": "test-1 remarks",
+  "totalFees": 200,
+  "createdAt": {
+    "$date": "2025-08-26T09:16:49.892Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-26T09:16:49.892Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ad7b990e59833460fa2dba"
+  },
+  "category": "test update category",
+  "price": 50,
+  "currency": "Af",
+  "feesDate": {
+    "$date": "2025-09-15T17:00:00.000Z"
+  },
+  "payment_method": "Cash",
+  "remarks": "test update remarks",
+  "totalFees": 500,
+  "createdAt": {
+    "$date": "2025-08-26T09:17:13.756Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-26T09:23:24.453Z"
+  },
+  "__v": 0
+}]

@@ -1,0 +1,167 @@
+{
+  "regularHours": {
+    "monday": {
+      "isOpen": false,
+      "openTime": null,
+      "closeTime": null
+    },
+    "tuesday": {
+      "isOpen": true,
+      "openTime": "09:00",
+      "closeTime": "17:00"
+    },
+    "wednesday": {
+      "isOpen": true,
+      "openTime": "09:00",
+      "closeTime": "17:00"
+    },
+    "thursday": {
+      "isOpen": true,
+      "openTime": "09:00",
+      "closeTime": "17:00"
+    },
+    "friday": {
+      "isOpen": true,
+      "openTime": "09:00",
+      "closeTime": "17:00"
+    },
+    "saturday": {
+      "isOpen": true,
+      "openTime": "09:00",
+      "closeTime": "17:00"
+    },
+    "sunday": {
+      "isOpen": true,
+      "openTime": "09:00",
+      "closeTime": "17:00"
+    }
+  },
+  "specialHours": [
+    {
+      "id": 1,
+      "date": "2024-12-25",
+      "isOpen": false,
+      "openTime": null,
+      "closeTime": null,
+      "reason": "Christmas Day",
+      "createdAt": "2025-09-11T02:44:29.008Z",
+      "updatedAt": "2025-09-11T02:44:29.016Z"
+    },
+    {
+      "id": 2,
+      "date": "2025-01-01",
+      "isOpen": false,
+      "openTime": null,
+      "closeTime": null,
+      "reason": "New Year's Day",
+      "createdAt": "2025-09-11T02:44:29.016Z",
+      "updatedAt": "2025-09-11T02:44:29.016Z"
+    },
+    {
+      "id": 3,
+      "date": "2025-03-21",
+      "isOpen": true,
+      "openTime": "10:00",
+      "closeTime": "16:00",
+      "reason": "Nowruz (Persian New Year)",
+      "createdAt": "2025-09-11T02:44:29.016Z",
+      "updatedAt": "2025-09-11T02:44:29.016Z"
+    },
+    {
+      "id": 4,
+      "date": "2025-08-19",
+      "isOpen": false,
+      "openTime": null,
+      "closeTime": null,
+      "reason": "Independence Day",
+      "createdAt": "2025-09-11T02:44:29.016Z",
+      "updatedAt": "2025-09-11T02:44:29.016Z"
+    },
+    {
+      "id": 5,
+      "date": "2025-09-20",
+      "isOpen": true,
+      "openTime": "10:00",
+      "closeTime": "18:00",
+      "reason": "Extended hours for special exhibition opening",
+      "createdAt": "2025-09-16T02:35:00.000Z",
+      "updatedAt": "2025-09-16T02:35:00.000Z"
+    },
+    {
+      "id": 6,
+      "date": "2025-09-25",
+      "isOpen": true,
+      "openTime": "08:00",
+      "closeTime": "20:00",
+      "reason": "International Museum Day - Extended hours",
+      "createdAt": "2025-09-16T02:35:00.000Z",
+      "updatedAt": "2025-09-16T02:35:00.000Z"
+    },
+    {
+      "id": 7,
+      "date": "2025-10-15",
+      "isOpen": false,
+      "openTime": null,
+      "closeTime": null,
+      "reason": "Museum maintenance day",
+      "createdAt": "2025-09-16T02:35:00.000Z",
+      "updatedAt": "2025-09-16T02:35:00.000Z"
+    },
+    {
+      "id": 8,
+      "date": "2025-11-28",
+      "isOpen": true,
+      "openTime": "09:00",
+      "closeTime": "19:00",
+      "reason": "Thanksgiving - Special evening hours",
+      "createdAt": "2025-09-16T02:35:00.000Z",
+      "updatedAt": "2025-09-16T02:35:00.000Z"
+    }
+  ],
+  "visitorInfo": {
+    "lastEntry": "16:30",
+    "recommendedDuration": "2-3 hours",
+    "maxCapacity": 200,
+    "peakHours": [
+      {
+        "day": "Tuesday",
+        "time": "10:00 AM - 2:00 PM",
+        "reason": "School groups"
+      },
+      {
+        "day": "Friday",
+        "time": "2:00 PM - 5:00 PM",
+        "reason": "Family visits"
+      },
+      {
+        "day": "Saturday",
+        "time": "11:00 AM - 3:00 PM",
+        "reason": "Weekend crowds"
+      },
+      {
+        "day": "Wednesday",
+        "time": "1:00 PM - 4:00 PM",
+        "reason": "Senior citizen groups"
+      },
+      {
+        "day": "Thursday",
+        "time": "9:00 AM - 12:00 PM",
+        "reason": "Educational tours"
+      }
+    ],
+    "visitTips": [
+      "Arrive early to avoid crowds and enjoy a more peaceful experience",
+      "Weekday mornings are typically less crowded than weekends",
+      "Allow at least 2-3 hours for a comprehensive museum tour",
+      "Check our website for any last-minute schedule changes",
+      "Free guided tours are available at 10:00 AM and 2:00 PM daily",
+      "Photography is allowed in most areas, but flash photography is prohibited",
+      "Wheelchair accessible entrances are located at the main entrance",
+      "Audio guides are available in multiple languages at the information desk",
+      "Group visits of 10+ people require advance booking",
+      "The museum shop closes 30 minutes before museum closing time"
+    ]
+  },
+  "createdAt": "2025-09-11T02:44:29.016Z",
+  "updatedAt": "2025-09-11T02:44:29.016Z"
+}

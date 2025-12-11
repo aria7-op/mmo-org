@@ -1,0 +1,105 @@
+[{
+  "_id": {
+    "$oid": "68ae9a7a513265abdfd4154c"
+  },
+  "title": "Preservation of Ancient Manuscripts",
+  "about": "Study on the methods used to preserve old handwritten manuscripts in museums.",
+  "abstract": "This research explores traditional and modern preservation methods for manuscripts, focusing on climate control and digitization.",
+  "author": "Dr. Layla Sadat",
+  "co_authors": [
+    "Prof. Ahmad Rahimi",
+    "Dr. Sara Noor"
+  ],
+  "institution": "National Museum of Afghanistan",
+  "country": "Afghanistan",
+  "publishedBy": "Afghan Journal of History",
+  "publishedDate": {
+    "$date": "2024-05-10T00:00:00.000Z"
+  },
+  "start_date": {
+    "$date": "2023-01-01T00:00:00.000Z"
+  },
+  "end_date": {
+    "$date": "2023-12-31T00:00:00.000Z"
+  },
+  "status": "Published",
+  "content": "Full research paper on preservation techniques...",
+  "document_url": "https://example.com/research/manuscripts.pdf",
+  "createdAt": {
+    "$date": "2025-08-27T05:41:14.495Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T05:41:14.495Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ae9aa7513265abdfd4154e"
+  },
+  "title": "updated Impact of Tourism on Museum Research ",
+  "about": "updated Analysis of how tourism contributes to or hinders museum research.",
+  "abstract": "updated This paper discusses the positive and negative impacts of tourism on museum research activities, including funding, preservation challenges, and public engagement.",
+  "author": "updated Dr. Mariam Khan",
+  "co_authors": [
+    "Prof. Ali Zadran",
+    "Dr. John Smith"
+  ],
+  "institution": "updated Herat University",
+  "country": "updated Afghanistan",
+  "publishedBy": "updated Herat Cultural Studies Journal",
+  "publishedDate": {
+    "$date": "2023-09-25T00:00:00.000Z"
+  },
+  "start_date": {
+    "$date": "2022-05-01T00:00:00.000Z"
+  },
+  "end_date": {
+    "$date": "2023-06-30T00:00:00.000Z"
+  },
+  "status": "Published",
+  "content": "updated Detailed analysis of tourism's role in shaping museum research...",
+  "document_url": "https://example.com/research/tourism-museum.pdf",
+  "createdAt": {
+    "$date": "2025-08-27T05:41:59.761Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T05:45:29.730Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ae9ac2513265abdfd41550"
+  },
+  "title": "Impact of Tourism on Museum Research",
+  "about": "Analysis of how tourism contributes to or hinders museum research.",
+  "abstract": "This paper discusses the positive and negative impacts of tourism on museum research activities, including funding, preservation challenges, and public engagement.",
+  "author": "Dr. Mariam Khan",
+  "co_authors": [
+    "Prof. Ali Zadran",
+    "Dr. John Smith"
+  ],
+  "institution": "Herat University",
+  "country": "Afghanistan",
+  "publishedBy": "Herat Cultural Studies Journal",
+  "publishedDate": {
+    "$date": "2023-09-25T00:00:00.000Z"
+  },
+  "start_date": {
+    "$date": "2022-05-01T00:00:00.000Z"
+  },
+  "end_date": {
+    "$date": "2023-06-30T00:00:00.000Z"
+  },
+  "status": "Published",
+  "content": "Detailed analysis of tourism's role in shaping museum research...",
+  "document_url": "https://example.com/research/tourism-museum.pdf",
+  "createdAt": {
+    "$date": "2025-08-27T05:42:26.262Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T05:42:26.262Z"
+  },
+  "__v": 0
+}]

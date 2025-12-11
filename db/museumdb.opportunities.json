@@ -1,0 +1,60 @@
+[{
+  "_id": {
+    "$oid": "68ac4040551135d9db763867"
+  },
+  "title": "title",
+  "type": "volunteer",
+  "position": "position",
+  "description": "some description",
+  "department": "administration",
+  "requirements": [
+    "some requirements"
+  ],
+  "responsibilities": [
+    "job responsibilities"
+  ],
+  "Participants": 5,
+  "duration": "6 month duration",
+  "location": " job location",
+  "startDate": null,
+  "endDate": null,
+  "compensation": "amount of money with currency",
+  "status": "active",
+  "createdAt": {
+    "$date": "2025-08-25T10:51:44.464Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-25T10:51:44.464Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ac406405dfb8653620208f"
+  },
+  "title": "title",
+  "type": "volunteer",
+  "position": "position",
+  "description": "some description",
+  "department": "administration",
+  "requirements": [
+    "some requirements"
+  ],
+  "responsibilities": [
+    "job responsibilities"
+  ],
+  "Participants": 5,
+  "duration": "6 month duration",
+  "location": " job location",
+  "startDate": null,
+  "endDate": null,
+  "compensation": "amount of money with currency",
+  "status": "Active",
+  "createdAt": {
+    "$date": "2025-08-25T10:52:20.235Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-25T10:52:20.235Z"
+  },
+  "__v": 0
+}]

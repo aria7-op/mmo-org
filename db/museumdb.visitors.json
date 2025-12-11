@@ -1,0 +1,73 @@
+[{
+  "_id": {
+    "$oid": "68aee3ff634bbff7dbabd316"
+  },
+  "fullName": "Ahmad Zahir",
+  "gender": "Male",
+  "category": "Adult",
+  "mobile": "+93700011234",
+  "idType": "Passport",
+  "purposeOfVisit": "Accessing historical archives for academic research",
+  "visitingDate": {
+    "$date": "2025-08-25T00:00:00.000Z"
+  },
+  "entryTime": "09:15",
+  "exitTime": "13:45",
+  "ticketNumber": "TCK-20250825-001",
+  "createdAt": {
+    "$date": "2025-08-27T10:54:55.435Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T10:54:55.435Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68aee4a65ab5ecd885d964bf"
+  },
+  "fullName": "Ahmad Zahir",
+  "gender": "Male",
+  "category": "Adult",
+  "mobile": "+93700011234",
+  "idType": "Passport",
+  "purposeOfVisit": "Accessing historical archives for academic research",
+  "visitingDate": {
+    "$date": "2025-08-25T00:00:00.000Z"
+  },
+  "entryTime": "09:15",
+  "exitTime": "13:45",
+  "ticketNumber": "TCK-20250825-001",
+  "createdAt": {
+    "$date": "2025-08-27T10:57:42.570Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T10:57:42.570Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68aee4c25ab5ecd885d964c2"
+  },
+  "fullName": "update Maryam Wahidi",
+  "gender": "Female",
+  "category": "Adult",
+  "mobile": "+93700022345",
+  "idType": "Student Card",
+  "purposeOfVisit": "Completing assignment on modern literature",
+  "visitingDate": {
+    "$date": "2025-08-26T00:00:00.000Z"
+  },
+  "entryTime": "10:00",
+  "exitTime": "14:20",
+  "ticketNumber": "TCK-20250826-002",
+  "createdAt": {
+    "$date": "2025-08-27T10:58:10.957Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T10:59:09.826Z"
+  },
+  "__v": 0,
+  "visitorImage": "https://example.com/images/visitors/maryam.png"
+}]

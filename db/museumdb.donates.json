@@ -1,0 +1,44 @@
+[{
+  "_id": {
+    "$oid": "68ad58ec49ac5a199df573b0"
+  },
+  "donorName": "test donorName",
+  "donorEmail": "test donoremail",
+  "mobile": "test mobile",
+  "country": "country",
+  "amount": 50000,
+  "currency": "Afghanis",
+  "donationDate": null,
+  "paymentMethod": "Bank Transfer",
+  "paymentStatus": "Completed",
+  "createdAt": {
+    "$date": "2025-08-26T06:49:16.533Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-26T06:49:16.533Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ad599249ac5a199df573b2"
+  },
+  "donorName": "test updated",
+  "donorEmail": "test donoremail  updated",
+  "mobile": "test mobile updated",
+  "country": "UK",
+  "amount": 500,
+  "currency": "Pounds",
+  "donationDate": {
+    "$date": "2025-08-26T07:30:00.000Z"
+  },
+  "paymentMethod": "Bank Transfer",
+  "paymentStatus": "Completed",
+  "createdAt": {
+    "$date": "2025-08-26T06:52:02.856Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-26T06:54:28.106Z"
+  },
+  "__v": 0
+}]

@@ -1,0 +1,54 @@
+[{
+  "_id": {
+    "$oid": "68ad70af696937028ae2c8b1"
+  },
+  "title": "Traditional Music of Afghanistan",
+  "description": "A comprehensive exhibition showcasing the rich musical heritage of Afghanistan, featuring traditional instruments, recordings, and cultural artifacts that tell the story of Afghan music through the ages.",
+  "category": "Cultural Heritage",
+  "location": "Main Gallery",
+  "start_date": {
+    "$date": "2025-01-15T00:00:00.000Z"
+  },
+  "end_date": {
+    "$date": "2025-06-15T23:59:59.000Z"
+  },
+  "organizer": "Afghan Cultural Foundation",
+  "participants": 1000,
+  "status": "Open",
+  "views": 150,
+  "likes": 25,
+  "featured": true,
+  "tags": ["music", "culture", "afghanistan", "heritage"],
+  "createdAt": {
+    "$date": "2025-08-26T08:30:39.659Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-26T08:30:39.659Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ad70d7696937028ae2c8b3"
+  },
+  "title": "test update title",
+  "description": "test update description",
+  "category": "test update category",
+  "location": "test update location",
+  "start_date": {
+    "$date": "2025-08-26T07:30:00.000Z"
+  },
+  "end_date": {
+    "$date": "2025-08-26T07:30:00.000Z"
+  },
+  "organizer": "test update organizer",
+  "participants": 400,
+  "status": "test update status",
+  "createdAt": {
+    "$date": "2025-08-26T08:31:19.791Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-26T08:32:56.280Z"
+  },
+  "__v": 0
+}]

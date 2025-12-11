@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../../admin-panel"
+		},
+		{
+			"path": "../../src"
+		},
+		{
+			"path": "../.."
+		}
+	],
+	"settings": {}
+}

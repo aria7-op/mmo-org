@@ -1,0 +1,92 @@
+[{
+  "_id": {
+    "$oid": "68b5306c6b111c118f648c3f"
+  },
+  "image": {
+    "url": "https://example.com/images/sunset-beach.jpg"
+  },
+  "type": "Photography",
+  "knownDate": {
+    "$date": "2023-07-12T18:30:00.000Z"
+  },
+  "knownBy": "Alex Johnson",
+  "currentLocation": "West Wing Gallery",
+  "floor": "1",
+  "shelf": "B-7",
+  "createdAt": {
+    "$date": "2025-09-01T05:34:36.266Z"
+  },
+  "updatedAt": {
+    "$date": "2025-09-01T05:34:36.266Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68b5313a6b111c118f648c43"
+  },
+  "image": {
+    "url": "https://example.com/images/abstract-5.jpg"
+  },
+  "type": "Painting",
+  "knownDate": {
+    "$date": "2022-11-03T00:00:00.000Z"
+  },
+  "knownBy": "Maria Chen",
+  "currentLocation": "Modern Art Section",
+  "floor": "3",
+  "shelf": "C-12",
+  "createdAt": {
+    "$date": "2025-09-01T05:38:02.630Z"
+  },
+  "updatedAt": {
+    "$date": "2025-09-01T05:38:02.630Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68b531536b111c118f648c45"
+  },
+  "image": {
+    "url": "https://example.com/images/roman-coins.jpg"
+  },
+  "type": "Archaeology",
+  "knownDate": {
+    "$date": "2021-05-18T00:00:00.000Z"
+  },
+  "knownBy": "Professor Williams",
+  "currentLocation": "Ancient History Wing",
+  "floor": "2",
+  "shelf": "D-3",
+  "createdAt": {
+    "$date": "2025-09-01T05:38:27.180Z"
+  },
+  "updatedAt": {
+    "$date": "2025-09-01T05:38:27.180Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68b531896b111c118f648c47"
+  },
+  "image": {
+    "url": "https://example.com/images/typewriter.jpg"
+  },
+  "type": "Historical Artifact",
+  "knownDate": {
+    "$date": "2023-01-30T00:00:00.000Z"
+  },
+  "knownBy": "Robert Miller",
+  "currentLocation": "20th Century Exhibit",
+  "floor": "1",
+  "shelf": "A-8",
+  "createdAt": {
+    "$date": "2025-09-01T05:39:21.834Z"
+  },
+  "updatedAt": {
+    "$date": "2025-09-01T05:39:21.834Z"
+  },
+  "__v": 0
+}]

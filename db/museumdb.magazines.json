@@ -1,0 +1,122 @@
+[{
+  "_id": {
+    "$oid": "68aebd2e8b0157438d029c0e"
+  },
+  "title": "Cultural Heritage Review",
+  "issueNumber": "12",
+  "volume": "Vol. 5",
+  "summary": "A quarterly magazine focusing on Afghanistan's cultural heritage and museum updates.",
+  "content": "This issue covers new museum exhibitions, preservation techniques, and interviews with cultural experts.",
+  "coverImage": "https://example.com/images/magazine1.jpg",
+  "category": "Culture",
+  "editor": "Dr. Layla Sadat",
+  "contributors": [
+    "Ahmad Khan",
+    "Sara Noori",
+    "Omar Rahimi"
+  ],
+  "publishedBy": "National Museum Press Office",
+  "publishedDate": {
+    "$date": "2025-08-10T00:00:00.000Z"
+  },
+  "status": "Published",
+  "document_url": "https://example.com/docs/magazine1.pdf",
+  "createdAt": {
+    "$date": "2025-08-27T08:09:18.580Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T08:09:18.580Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68aebd9cb6acb95a34e459ed"
+  },
+  "title": "Cultural Heritage Review",
+  "issueNumber": "12",
+  "volume": "Vol. 5",
+  "summary": "A quarterly magazine focusing on Afghanistan's cultural heritage and museum updates.",
+  "content": "This issue covers new museum exhibitions, preservation techniques, and interviews with cultural experts.",
+  "coverImage": "https://example.com/images/magazine1.jpg",
+  "category": "Culture",
+  "editor": "Dr. Layla Sadat",
+  "contributors": [
+    "Ahmad Khan",
+    "Sara Noori",
+    "Omar Rahimi"
+  ],
+  "publishedBy": "National Museum Press Office",
+  "publishedDate": {
+    "$date": "2025-08-10T00:00:00.000Z"
+  },
+  "status": "Published",
+  "document_url": "https://example.com/docs/magazine1.pdf",
+  "createdAt": {
+    "$date": "2025-08-27T08:11:08.110Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T08:11:08.110Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68aebdb3b6acb95a34e459ef"
+  },
+  "title": "Art & History Journal",
+  "issueNumber": "07",
+  "volume": "Vol. 3",
+  "summary": "Exploring the intersection of art and history in Central Asia.",
+  "content": "Articles include in-depth analysis of ancient artifacts, paintings, and newly discovered historical sites.",
+  "coverImage": "https://example.com/images/magazine2.jpg",
+  "category": "Art",
+  "editor": "Prof. Ahmad Rahimi",
+  "contributors": [
+    "Layla Sadat",
+    "Farid Azizi"
+  ],
+  "publishedBy": "Museum Research Division",
+  "publishedDate": {
+    "$date": "2025-07-20T00:00:00.000Z"
+  },
+  "status": "Published",
+  "document_url": "https://example.com/docs/magazine2.pdf",
+  "createdAt": {
+    "$date": "2025-08-27T08:11:31.036Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T08:11:31.036Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68aebdd6b6acb95a34e459f1"
+  },
+  "title": "update Science & Museum Quarterly",
+  "issueNumber": "03",
+  "volume": "Vol. 1",
+  "summary": "Magazine dedicated to science exhibitions and research conducted in museums.",
+  "content": "Covers research papers, upcoming science exhibitions, and interviews with museum scientists.",
+  "coverImage": "https://example.com/images/magazine3.jpg",
+  "category": "Science",
+  "editor": "Dr. Mariam Khan",
+  "contributors": [
+    "Omar Rahimi",
+    "Sara Noori"
+  ],
+  "publishedBy": "Museum Science Department",
+  "publishedDate": {
+    "$date": "2025-06-15T00:00:00.000Z"
+  },
+  "status": "Published",
+  "document_url": "https://example.com/docs/magazine3.pdf",
+  "createdAt": {
+    "$date": "2025-08-27T08:12:06.680Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T08:13:18.843Z"
+  },
+  "__v": 0
+}]

@@ -1,0 +1,58 @@
+[{
+  "_id": {
+    "$oid": "68ac0019ada128f34867dcd6"
+  },
+  "orgName": "qwerojiuyt",
+  "orgType": "sdfghjyrew",
+  "currentPresident": "wertyuioiuytr",
+  "yearOfEstablish": "1995",
+  "location": "Kabul",
+  "country": "Afghanistan",
+  "email": "test@test.com",
+  "mobile": "23456787654",
+  "maleEmp": 50,
+  "femaleEmp": 50,
+  "status": "active",
+  "logo": "logi",
+  "imageUrl": "test",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ac007cada128f34867dcd8"
+  },
+  "orgName": "qwerojiuyt",
+  "orgType": "sdfghjyrew",
+  "currentPresident": "wertyuioiuytr",
+  "yearOfEstablish": "1950",
+  "location": "Kabul",
+  "country": "Afghanistan",
+  "email": "test@test.com",
+  "mobile": "23456787654",
+  "maleEmp": 30,
+  "femaleEmp": 10,
+  "status": "active",
+  "logo": "logi",
+  "imageUrl": "test",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ac20c8dc99a669be04b818"
+  },
+  "orgName": "abcabc",
+  "orgType": "abcxyz",
+  "currentPresident": "wertyuioiuytr",
+  "yearOfEstablish": "1950",
+  "location": "Kabul",
+  "country": "Afghanistan",
+  "email": "test@test.com",
+  "mobile": "23456787654",
+  "maleEmp": 30,
+  "femaleEmp": 10,
+  "totalEmp": 40,
+  "status": "active",
+  "logo": "logi",
+  "imageUrl": "test",
+  "__v": 0
+}]

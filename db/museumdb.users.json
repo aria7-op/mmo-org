@@ -1,0 +1,52 @@
+[{
+  "_id": {
+    "$oid": "68ada57ba44bb7da75082cfb"
+  },
+  "firstName": "Ahmad",
+  "lastName": "Khan",
+  "email": "ahmad.khan@example.com",
+  "password": "$2b$15$eJ91KX0vU.IuLdHo9wlpAOYha7shMoVvOAjbzrYktpUpXOcBcKLv.",
+  "userImage": "https://example.com/users/ahmad.jpg",
+  "createdAt": {
+    "$date": "2025-08-26T12:15:55.413Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-26T12:15:55.413Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ada5ada44bb7da75082cff"
+  },
+  "firstName": "Omar",
+  "lastName": "Rahimi",
+  "email": "omar.rahimi@example.com",
+  "password": "$2b$15$pDGliJzi0vdgmqjWOu3N5uB4nYkJF/rXQK/cGLQMcK0VYoFYavKb2",
+  "userImage": "https://example.com/users/omar.png",
+  "createdAt": {
+    "$date": "2025-08-26T12:16:45.554Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-26T12:16:45.554Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ada5c7a44bb7da75082d02"
+  },
+  "firstName": "Farid update",
+  "lastName": "Azizi update",
+  "email": "farid.azizi@example.com",
+  "password": "$2b$15$SuWggKT9yiw9V.Ekk0dCeeGNHLnf1TYzLTUQusd5hUm7/dW6Wivey",
+  "userImage": "https://example.com/users/farid.jpg",
+  "createdAt": {
+    "$date": "2025-08-26T12:17:11.653Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-26T12:26:29.862Z"
+  },
+  "__v": 0,
+  "gender": "Male"
+}]

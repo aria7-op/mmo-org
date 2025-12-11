@@ -1,0 +1,72 @@
+[{
+  "_id": {
+    "$oid": "68aeb00ee6c8212b0714c5db"
+  },
+  "title": "Museum Launches Mobile App",
+  "summary": "A new app makes exploring the museum easier and more interactive.",
+  "content": "Visitors can now use the museum’s mobile app to access guided tours, 3D artifact models, and real-time event updates. The app is available on both iOS and Android platforms.",
+  "image": "https://example.com/images/mobile-app.jpg",
+  "category": "Technology",
+  "author": "Museum IT Department",
+  "publishedBy": "Museum Digital Team",
+  "publishedDate": {
+    "$date": "2025-08-01T00:00:00.000Z"
+  },
+  "status": "Published",
+  "document_url": "https://example.com/docs/museum-app-guide.pdf",
+  "createdAt": {
+    "$date": "2025-08-27T07:13:18.594Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T07:13:18.594Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68aeb030e6c8212b0714c5dd"
+  },
+  "title": "Museum Hosts International Research Conference",
+  "summary": "Top historians and archaeologists gather to discuss cultural heritage preservation.",
+  "content": "The International Research Conference on Cultural Heritage Preservation brought together experts from 15 countries. Discussions focused on new methods of artifact conservation, digital archiving, and community engagement.",
+  "image": "https://example.com/images/conference.jpg",
+  "category": "Research",
+  "author": "Prof. Laila Samimi",
+  "publishedBy": "Museum Research Division",
+  "publishedDate": {
+    "$date": "2025-07-22T00:00:00.000Z"
+  },
+  "status": "Published",
+  "document_url": "https://example.com/docs/research-conference.pdf",
+  "createdAt": {
+    "$date": "2025-08-27T07:13:52.450Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T07:13:52.450Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68aeb04ae6c8212b0714c5df"
+  },
+  "title": "update Ancient Manuscripts Exhibition Opens",
+  "summary": "update A new exhibition highlights rare manuscripts preserved for centuries.",
+  "content": "update The museum is proud to announce the opening of an exhibition featuring over 50 rare manuscripts dating back to the 12th century. These works cover subjects from astronomy to poetry, offering a glimpse into the intellectual life of past civilizations.",
+  "image": "https://example.com/images/manuscripts.jpg",
+  "category": "update Exhibition",
+  "author": "update Dr. Ahmad Rahimi",
+  "publishedBy": "update National Museum Press Office",
+  "publishedDate": {
+    "$date": "2025-08-10T00:00:00.000Z"
+  },
+  "status": "Published",
+  "document_url": "https://example.com/docs/manuscripts-exhibition.pdf",
+  "createdAt": {
+    "$date": "2025-08-27T07:14:18.809Z"
+  },
+  "updatedAt": {
+    "$date": "2025-08-27T07:16:28.714Z"
+  },
+  "__v": 0
+}]
