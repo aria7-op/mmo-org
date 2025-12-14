@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "thumb": "acdo-slider-1.jpg",
+        "subTitle": "Mission Mind Organization - Empowering Communities",
+        "title": "Food Security & Agriculture Programs in Afghanistan",
+        "btn1": "donate now",
+        "btn2": "learn more"
+    },
+    {
+        "id": 2,
+        "thumb": "acdo-slider-2.jpg",
+        "subTitle": "Leading Humanitarian Organization in Afghanistan",
+        "title": "WASH - Water, Sanitation and Hygiene Programs",
+        "btn1": "donate now",
+        "btn2": "learn more"
+    },
+    {
+        "id": 3,
+        "thumb": "acdo-slider-3.jpg",
+        "subTitle": "Emergency Response & Humanitarian Aid",
+        "title": "Emergency Response to Flood-Affected Communities",
+        "btn1": "donate now",
+        "btn2": "learn more"
+    },
+    {
+        "id": 4,
+        "thumb": "acdo-slider-4.jpg",
+        "subTitle": "Education for Bright Future",
+        "title": "Equal Education Opportunity For Everyone",
+        "btn1": "donate now",
+        "btn2": "learn more"
+    },
+    {
+        "id": 5,
+        "thumb": "acdo-slider-5.jpg",
+        "subTitle": "Building Schools, Shaping Futures",
+        "title": "General Assembly 2024 - Annual Review",
+        "btn1": "donate now",
+        "btn2": "learn more"
+    }
+]

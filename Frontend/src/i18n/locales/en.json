@@ -1,0 +1,553 @@
+{
+  "common": {
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact",
+    "donate": "Donate",
+    "volunteer": "Volunteer",
+    "readMore": "Read More",
+    "learnMore": "Learn More",
+    "viewAll": "View All",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "close": "Close",
+    "search": "Search",
+    "menu": "Menu",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success"
+  },
+  "navigation": {
+    "home": "Home",
+    "about": "About Us",
+    "whatWeDo": "What We Do",
+    "programs": "Programs",
+    "resources": "Resources",
+    "news": "News & Events",
+    "reports": "Reports",
+    "jobs": "Jobs",
+    "gallery": "Gallery",
+    "contact": "Contact Us",
+    "getInvolved": "Get Involved",
+    "additionalSections": "Additional Sections",
+    "submenu": {
+      "aboutMMO": "About MMO",
+      "missionVisionStory": "Mission, Vision, Story",
+      "organizationProfile": "Organization Profile",
+      "strategicUnits": "Strategic Units",
+      "boardDirectorsExecutiveTeam": "Board of Directors & Executive Team",
+      "organizationalStructure": "Organizational Structure",
+      "focusAreas": "Focus Areas (Education, WASH, Nutrition, Livelihood, GBV Protection, Food Security, Agriculture, etc.)",
+      "workIn15Provinces": "Description of work in 15 provinces",
+      "sitc": "SITC (individual page)",
+      "taaban": "TAABAN (individual page)",
+      "stayInAfghanistan": "Stay in Afghanistan Program (individual page)",
+      "newsEvents": "News & Events",
+      "reportsPublications": "Reports & Publications",
+      "policies": "Policies",
+      "rfqRfp": "RFQs / RFPs",
+      "jobsFormAttachment": "Jobs Form + Attachment",
+      "gallery": "Gallery (Images + Videos)",
+      "annualReports": "Annual Reports",
+      "successStories": "Success Stories",
+      "caseStudies": "Case Studies",
+      "volunteerSection": "Volunteer Section",
+      "complaintsFeedback": "Complaints & Feedback Mechanism",
+      "ethicsCompliance": "Ethics & Compliance",
+      "termsOfUse": "Terms of Use",
+      "privacyPolicy": "Privacy Policy",
+      "cookiesSettings": "Cookies Settings"
+    }
+  },
+  "header": {
+    "logoAlt": "Mission Mind Organization MMO logo",
+    "phone": "phone",
+    "email": "email"
+  },
+  "homepage": {
+    "welcome": "Welcome to Mission Mind Organization",
+    "tagline": "Empowering Communities, Building Futures",
+    "mission": "We are a leading humanitarian organization in Afghanistan dedicated to providing education, WASH, food security, and emergency shelter programs.",
+    "needHelp": "Need Help?",
+    "contactUs": "Contact Us",
+    "ourPrograms": "Our Programs",
+    "successStories": "Success Stories",
+    "projects": "Our Projects",
+    "recentCauses": {
+      "title": "Recent Causes",
+      "description": "Mission Mind Organization works across 15 provinces in Afghanistan to provide humanitarian assistance and community development. Through our programs in education, WASH, food security, and emergency response, we strive to empower vulnerable communities and build sustainable futures.",
+      "joinUs": "Join us in supporting thousands of beneficiaries across Afghanistan",
+      "causes": {
+        "1": {
+          "title": "WASH - Clean Water & Sanitation",
+          "text": "Providing WASH facilities and clean water access for the most vulnerable individuals and communities across Afghanistan"
+        },
+        "2": {
+          "title": "Community-Based Education",
+          "text": "Supporting equal education opportunities through community-based education programs for children in rural areas"
+        },
+        "3": {
+          "title": "Emergency Response & Relief",
+          "text": "Rapid emergency response to natural disasters, floods, and humanitarian crises affecting communities in Afghanistan"
+        },
+        "4": {
+          "title": "Food Security & Nutrition",
+          "text": "Ensuring food security and nutrition support for vulnerable families and communities across Afghanistan"
+        }
+      },
+      "raised": "Raised",
+      "goal": "Goal",
+      "donate": "donate",
+      "viewMore": "view more"
+    },
+    "counter": {
+      "totalDonor": "TOTAL DONOR",
+      "volunteer": "VOLUNTEER",
+      "donation": "DONATION"
+    },
+    "event": {
+      "title": "upcoming event",
+      "featuredEvent": {
+        "title": "General Assembly 2024 - Annual Review",
+        "location": "Kabul, Afghanistan",
+        "date": "10 Dec 2024",
+        "time": "10:00 AM",
+        "learnMore": "Learn More"
+      },
+      "projectsStats": "we have organized more than",
+      "projectsStatsSuffix": "projects across",
+      "provinces": "provinces",
+      "events": {
+        "1": {
+          "title": "Community-Based Education Program Launch",
+          "location": "Baghlan Province",
+          "date": "15 Jan 2025",
+          "time": "09:00 AM"
+        },
+        "2": {
+          "title": "WASH Infrastructure Workshop",
+          "location": "Nangarhar Province",
+          "date": "20 Jan 2025",
+          "time": "02:00 PM"
+        },
+        "3": {
+          "title": "School Construction Ceremony",
+          "location": "Paktia Province",
+          "date": "25 Jan 2025",
+          "time": "11:00 AM"
+        }
+      }
+    },
+    "volunteer": {
+      "title": "meet our volunteer",
+      "description": "Mission Mind Organization is supported by dedicated volunteers and staff members working across 15 provinces in Afghanistan. Our team includes field coordinators, program officers, technical advisors, and community mobilizers who are committed to making a difference in the lives of vulnerable communities.",
+      "impact": "We have helped over 224,780 people",
+      "volunteers": {
+        "1": {
+          "name": "Community Development Team",
+          "designation": "Field Coordinator"
+        },
+        "2": {
+          "name": "Education Support Staff",
+          "designation": "Program Officer"
+        },
+        "3": {
+          "name": "WASH Program Team",
+          "designation": "Technical Advisor"
+        },
+        "4": {
+          "name": "Emergency Response Unit",
+          "designation": "Response Coordinator"
+        }
+      }
+    },
+    "testimonial": {
+      "subtitle": "Trusted by communities across Afghanistan",
+      "title": "what our donors say about us",
+      "description": "Mission Mind Organization has built strong relationships with donors, partners, and communities across Afghanistan. Read what our supporters and beneficiaries say about our impact and commitment to humanitarian excellence.",
+      "readMore": "read more",
+      "testimonials": {
+        "1": {
+          "name": "Waisullah Sadqi",
+          "designation": "President, MMO",
+          "text": "Mission Mind Organization has been at the forefront of humanitarian work in Afghanistan. Our commitment to providing education, WASH facilities, and emergency response has transformed thousands of lives across 15 provinces."
+        },
+        "2": {
+          "name": "Community Leader",
+          "designation": "Balkh Province",
+          "text": "MMO's community-based education programs have given our children hope for a better future. Their dedication to quality education and infrastructure development is truly remarkable."
+        },
+        "3": {
+          "name": "Program Beneficiary",
+          "designation": "Nangarhar Province",
+          "text": "The WASH projects implemented by MMO have brought clean water and sanitation to our village. This has significantly improved the health and well-being of our community members."
+        },
+        "4": {
+          "name": "Partner Organization",
+          "designation": "Kabul, Afghanistan",
+          "text": "Working with Mission Mind Organization has been a privilege. Their transparent operations, dedication to beneficiaries, and impact-driven approach make them a trusted partner in humanitarian work."
+        }
+      }
+    },
+    "blog": {
+      "title": "our blog post",
+      "description": "Stay updated with Mission Mind Organization's latest news, events, and program updates. Read about our humanitarian work across 15 provinces in Afghanistan, including education programs, WASH projects, emergency response, and community development initiatives.",
+      "impact": "We have helped over 224,780 people",
+      "filters": {
+        "all": "All",
+        "topNews": "Top News",
+        "latestNews": "Latest News",
+        "eventNews": "Event News",
+        "others": "Others"
+      },
+      "posts": {
+        "1": {
+          "title": "MMO General Assembly 2024 - Annual Review",
+          "date": "10 Dec 2024"
+        },
+        "2": {
+          "title": "Community-Based Education Program Launch in Baghlan",
+          "date": "15 Jan 2025"
+        },
+        "3": {
+          "title": "WASH Infrastructure Workshop Completed in Nangarhar",
+          "date": "20 Jan 2025"
+        },
+        "4": {
+          "title": "School Construction Ceremony in Paktia Province",
+          "date": "25 Jan 2025"
+        },
+        "5": {
+          "title": "Child Protection and Education Support Programs",
+          "date": "28 Jan 2025"
+        }
+      }
+    },
+    "donationBox": {
+      "title": "Support for Vulnerable Children",
+      "donation": "Donation",
+      "donateNow": "Donate Now"
+    },
+    "howToHelp": {
+      "title": "How To Help Us",
+      "sendDonation": {
+        "title": "Send Donation",
+        "text": "Support our mission by making a donation. Your contribution helps us provide essential services and support to vulnerable communities across Afghanistan."
+      },
+      "becomeVolunteer": {
+        "title": "Become Volunteer",
+        "text": "Join our team of dedicated volunteers and make a difference in the lives of those in need. We welcome individuals passionate about humanitarian work."
+      },
+      "shareMedia": {
+        "title": "Share Media",
+        "text": "Help spread awareness about our programs and initiatives. Share our stories and connect us with potential supporters and partners."
+      }
+    },
+    "hero": {
+      "slider1": {
+        "subTitle": "Mission Mind Organization - Empowering Communities",
+        "title": "Food Security & Agriculture Programs in Afghanistan",
+        "btn1": "Donate Now",
+        "btn2": "Learn More"
+      },
+      "slider2": {
+        "subTitle": "Leading Humanitarian Organization in Afghanistan",
+        "title": "WASH - Water, Sanitation and Hygiene Programs",
+        "btn1": "Donate Now",
+        "btn2": "Learn More"
+      },
+      "slider3": {
+        "subTitle": "Emergency Response & Humanitarian Aid",
+        "title": "Emergency Response to Flood-Affected Communities",
+        "btn1": "Donate Now",
+        "btn2": "Learn More"
+      },
+      "slider4": {
+        "subTitle": "Education for Bright Future",
+        "title": "Equal Education Opportunity For Everyone",
+        "btn1": "Donate Now",
+        "btn2": "Learn More"
+      },
+      "slider5": {
+        "subTitle": "Building Schools, Shaping Futures",
+        "title": "General Assembly 2024 - Annual Review",
+        "btn1": "Donate Now",
+        "btn2": "Learn More"
+      }
+    }
+  },
+  "about": {
+    "mission": "Mission",
+    "vision": "Vision",
+    "story": "Our Story",
+    "boardOfDirectors": "Board of Directors",
+    "executiveTeam": "Executive Team",
+    "organizationalStructure": "Organizational Structure",
+    "strategicUnits": "Strategic Units",
+    "transparency": "Transparency & Accountability"
+  },
+  "programs": {
+    "sitc": "SITC Program",
+    "taaban": "TAABAN Program",
+    "stayInAfghanistan": "Stay In Afghanistan Program",
+    "education": "Education",
+    "wash": "WASH",
+    "nutrition": "Nutrition",
+    "livelihood": "Livelihood",
+    "gbv": "GBV Protection",
+    "foodSecurity": "Food Security",
+    "agriculture": "Agriculture"
+  },
+  "resources": {
+    "title": "Resources",
+    "newsEvents": "News & Events",
+    "reportsPublications": "Reports & Publications",
+    "policies": "Policies",
+    "rfqRfp": "RFQs / RFPs",
+    "jobs": "Job Vacancies",
+    "annualReports": "Annual Reports",
+    "successStories": "Success Stories",
+    "caseStudies": "Case Studies",
+    "download": "Download",
+    "view": "View",
+    "apply": "Apply Now"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "sendMessage": "Send Message",
+    "name": "Your Name",
+    "message": "Message",
+    "subject": "Subject"
+  },
+  "volunteer": {
+    "subtitle": "give your hand",
+    "title": "become a volunteer",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "E-mail",
+    "city": "City",
+    "submit": "submit now",
+    "checkboxLabel": "I agree to the terms and conditions and privacy policy of Mission Mind Organization.",
+    "successMessage": "Thanks for your Email"
+  },
+  "footer": {
+    "logoAlt": "Mission Mind Organization MMO footer logo",
+    "description": "Mission Mind Organization (MMO) is dedicated to empowering communities and building futures in Afghanistan. We work towards creating positive change and supporting those in need through various charitable initiatives and community development programs.",
+    "quickLinks": "quick links",
+    "supportForums": "support forums",
+    "faqHelpCenter": "faq & help center",
+    "aboutUs": "about us",
+    "registerAccount": "register and account",
+    "serviceHelp": "service and help",
+    "contactInfo": "Contact Info",
+    "needHelp": "Need Help?",
+    "whatsAppBusiness": "WhatsApp Business",
+    "facebookMessenger": "Facebook Messenger",
+    "email": "Email",
+    "newsletter": "Newsletter",
+    "signUp": "Sign up for our mailing list to get latest updates and offers",
+    "emailPlaceholder": "Email Address",
+    "go": "Go",
+    "respectAdvice": "We respect your advice",
+    "newsletterSubscribed": "Subscribed to our Newsletter",
+    "subscribe": "Subscribe",
+    "poweredBy": "Powered by",
+    "rightsReserved": "All rights reserved",
+    "termsOfUse": "Terms of Use",
+    "privacyPolicy": "Privacy Policy",
+    "cookiesSettings": "Cookies Settings",
+    "ethicsCompliance": "Ethics & Compliance"
+  },
+  "legal": {
+    "termsOfUse": "Terms of Use",
+    "privacyPolicy": "Privacy Policy",
+    "cookiesSettings": "Cookies Settings",
+    "ethicsCompliance": "Ethics & Compliance",
+    "complaintsFeedback": "Complaints & Feedback"
+  },
+  "whatWeDo": {
+    "pageTitle": "What We Do",
+    "breadcrumb": "what-we-do",
+    "intro": "Mission Mind Organization (MMO) is a leading humanitarian organization working across Afghanistan to provide essential services and support to vulnerable communities. Our programs span multiple sectors and reach communities in 15 provinces.",
+    "focusAreas": {
+      "title": "Our Focus Areas",
+      "education": {
+        "title": "Education",
+        "description": "Community-based education programs, literacy initiatives, and educational infrastructure development."
+      },
+      "wash": {
+        "title": "WASH",
+        "description": "Water, Sanitation, and Hygiene infrastructure projects, improving access to clean water and sanitation facilities."
+      },
+      "nutrition": {
+        "title": "Nutrition",
+        "description": "Nutrition programs for children and vulnerable populations, malnutrition prevention and treatment."
+      },
+      "livelihood": {
+        "title": "Livelihood",
+        "description": "Livelihood support programs, vocational training, and income-generating activities."
+      },
+      "gbvProtection": {
+        "title": "GBV Protection",
+        "description": "Gender-based violence protection services, safe spaces, and support for survivors."
+      },
+      "foodSecurity": {
+        "title": "Food Security",
+        "description": "Food security and agriculture programs, supporting farmers and improving food availability."
+      },
+      "agriculture": {
+        "title": "Agriculture",
+        "description": "Agricultural development projects, farmer training, and sustainable farming practices."
+      },
+      "emergencyShelter": {
+        "title": "Emergency Shelter",
+        "description": "Emergency shelter programs and Non-Food Items (NFIs) distribution for displaced populations."
+      }
+    },
+    "geographicCoverage": {
+      "title": "Our Geographic Coverage",
+      "description": "We operate programs across 15 provinces in Afghanistan, reaching both urban and rural communities:",
+      "provinces": {
+        "kabul": "Kabul",
+        "herat": "Herat",
+        "nangarhar": "Nangarhar",
+        "balkh": "Balkh",
+        "kandahar": "Kandahar",
+        "kunduz": "Kunduz",
+        "jalalabad": "Jalalabad",
+        "mazarESharif": "Mazar-e-Sharif",
+        "baghlan": "Baghlan",
+        "badakhshan": "Badakhshan",
+        "khost": "Khost",
+        "parwan": "Parwan",
+        "kapisa": "Kapisa",
+        "logar": "Logar",
+        "wardak": "Wardak"
+      }
+    }
+  },
+  "programs": {
+    "breadcrumb": "programs",
+    "sitc": {
+      "pageTitle": "SITC Program",
+      "subtitle": "Stay In The Country - Education Initiative",
+      "description": "The SITC (Stay In The Country) program is a comprehensive education initiative designed to provide quality community-based education to children and youth in Afghanistan. Our program focuses on building educational infrastructure and supporting communities to ensure sustainable access to education.",
+      "objectives": {
+        "title": "Program Objectives",
+        "items": {
+          "1": "Provide access to quality education in underserved communities",
+          "2": "Build and strengthen educational infrastructure",
+          "3": "Support community-based learning centers",
+          "4": "Train and empower local educators",
+          "5": "Promote literacy and numeracy skills"
+        }
+      },
+      "impact": {
+        "title": "Program Impact",
+        "description": "Through the SITC program, we have established multiple community learning centers across Afghanistan, providing educational opportunities to thousands of children who otherwise would not have access to formal education."
+      },
+      "targetBeneficiaries": {
+        "title": "Target Beneficiaries",
+        "description": "The program primarily targets children and youth aged 6-18 in rural and underserved areas of Afghanistan, with special focus on girls' education."
+      },
+      "howToSupport": {
+        "title": "How to Support",
+        "description": "You can support the SITC program through donations, volunteering, or partnering with us. Contact us to learn more about how you can contribute to education initiatives in Afghanistan."
+      }
+    }
+  },
+  "breadcrumb": {
+    "home": "Home"
+  },
+  "admin": {
+    "dashboard": "Dashboard",
+    "logout": "Logout",
+    "viewWebsite": "View Website",
+    "language": "Language",
+    "english": "English",
+    "dari": "Dari",
+    "pashto": "Pashto",
+    "news": "News",
+    "events": "Events",
+    "articles": "Articles",
+    "programs": "Programs",
+    "focusAreas": "Focus Areas",
+    "team": "Team Members",
+    "successStories": "Success Stories",
+    "caseStudies": "Case Studies",
+    "annualReports": "Annual Reports",
+    "policies": "Policies",
+    "rfqs": "RFQs/RFPs",
+    "gallery": "Gallery",
+    "faqs": "FAQs",
+    "contacts": "Contacts",
+    "donations": "Donations",
+    "volunteers": "Volunteers",
+    "jobApplications": "Job Applications",
+    "complaints": "Complaints & Feedback",
+    "newsletter": "Newsletter Subscribers",
+    "organization": "Organization Profile",
+    "settings": "Settings",
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "update": "Update",
+    "saving": "Saving...",
+    "submitting": "Submitting...",
+    "loading": "Loading...",
+    "noData": "No data found",
+    "actions": "Actions",
+    "search": "Search",
+    "filter": "Filter",
+    "status": "Status",
+    "allStatus": "All Status",
+    "published": "Published",
+    "draft": "Draft",
+    "archived": "Archived",
+    "upcoming": "Upcoming",
+    "ongoing": "Ongoing",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "management": "Management",
+    "image": "Image",
+    "title": "Title",
+    "date": "Date",
+    "created": "Created",
+    "description": "Description",
+    "location": "Location",
+    "time": "Time",
+    "welcomeBack": "Welcome back",
+    "totalNews": "Total News",
+    "totalEvents": "Total Events",
+    "totalPrograms": "Total Programs",
+    "totalBeneficiaries": "Total Beneficiaries",
+    "totalVolunteers": "Total Volunteers",
+    "totalDonations": "Total Donations",
+    "pendingContacts": "Pending Contacts",
+    "pendingApplications": "Pending Applications",
+    "quickActions": "Quick Actions",
+    "createNews": "Create News",
+    "createEvent": "Create Event",
+    "createProgram": "Create Program",
+    "addTeamMember": "Add Team Member",
+    "newsManagement": "News Management",
+    "deleteNewsConfirm": "Are you sure you want to delete this news?",
+    "newsDeleted": "News deleted successfully",
+    "errorLoadingNews": "Error loading news",
+    "noNewsFound": "No news found",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page",
+    "of": "of",
+    "views": "Views",
+    "newsUpdated": "News updated successfully",
+    "newsCreated": "News created successfully",
+    "edit": "Edit"
+  }
+}
+
