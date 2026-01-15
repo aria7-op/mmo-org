@@ -1,14 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { Consent } from './consent';
+import { useTranslation } from 'react-i18next';
 
 const CookieConsent = () => {
+    const { t } = useTranslation();
     const [show, setShow] = useState(false);
 
     useEffect(() => {
         const consent = localStorage.getItem('cookieConsent');
+        // Show banner if no consent yet
         if (!consent) {
             setShow(true);
+        } else {
+            // If consent exists but categories allow only necessary, we still hide the banner.
+            setShow(false);
         }
     }, []);
 
@@ -19,10 +26,9 @@ const CookieConsent = () => {
             marketing: true,
             functional: true
         };
-        localStorage.setItem('cookieConsent', 'accepted');
-        localStorage.setItem('cookiePreferences', JSON.stringify(preferences));
+        Consent.setPreferences(preferences);
         setShow(false);
-        toast.success('Cookie preferences saved');
+        toast.success(t('cookies.saved'));
     };
 
     const acceptNecessary = () => {
@@ -32,9 +38,9 @@ const CookieConsent = () => {
             marketing: false,
             functional: false
         };
-        localStorage.setItem('cookieConsent', 'accepted');
-        localStorage.setItem('cookiePreferences', JSON.stringify(preferences));
+        Consent.setPreferences(preferences);
         setShow(false);
+        toast.success(t('cookies.saved'));
     };
 
     const customize = () => {
@@ -57,31 +63,27 @@ const CookieConsent = () => {
             <div className="container">
                 <div className="row align-items-center">
                     <div className="col-lg-8">
-                        <h5>We use cookies</h5>
-                        <p className="mb-0">
-                            This website uses cookies to enhance your browsing experience and analyze 
-                            website traffic. By clicking "Accept All", you consent to our use of cookies. 
-                            <Link to="/privacy-policy" className="ms-2">Learn more</Link>
-                        </p>
+                        <h5>{t('cookies.bannerTitle')}</h5>
+                        <p className="mb-0">{t('cookies.bannerText')}<Link to="/privacy-policy" className="ms-2">{t('cookies.learnMore')}</Link></p>
                     </div>
                     <div className="col-lg-4 text-end">
                         <button 
                             onClick={acceptNecessary} 
                             className="btn btn-outline-secondary me-2"
                         >
-                            Necessary Only
+                            {t('cookies.necessaryOnly')}
                         </button>
                         <button 
                             onClick={customize} 
                             className="btn btn-outline-primary me-2"
                         >
-                            Customize
+                            {t('cookies.customize')}
                         </button>
                         <button 
                             onClick={acceptAll} 
                             className="btn btn-primary"
                         >
-                            Accept All
+                            {t('cookies.acceptAll')}
                         </button>
                     </div>
                 </div>
@@ -91,6 +93,7 @@ const CookieConsent = () => {
 };
 
 export default CookieConsent;
+
 
 
 

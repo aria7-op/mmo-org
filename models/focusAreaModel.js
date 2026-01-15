@@ -88,6 +88,11 @@ const focusAreaSchema = new Schema({
     featured: {
         type: Boolean,
         default: false
+    },
+    status: {
+        type: String,
+        enum: ['Draft', 'Published', 'Archived'],
+        default: 'Draft'
     }
 }, {
     timestamps: true

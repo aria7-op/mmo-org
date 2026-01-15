@@ -8,9 +8,48 @@ export const getAllGallery = async (req, res) => {
     try{
         const getGalleryData = await galleryModel.find({});
         
-        // Ensure video field is included even if null
+        // Transform image URLs to full URLs
+        const transformImageUrl = (imagePath) => {
+            if (!imagePath) return null;
+            if (typeof imagePath !== 'string') return null;
+            if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) return imagePath;
+            if (imagePath.startsWith('/')) return `${req.protocol}://${req.get('host')}${imagePath}`;
+            return imagePath;
+        };
+        
+        // Ensure video field is included even if null and transform image URLs
         const processedData = getGalleryData.map(item => {
             const itemObj = item.toObject ? item.toObject() : item;
+            
+            // Transform image.url if it exists
+            if (itemObj.image && itemObj.image.url) {
+                itemObj.image = {
+                    ...itemObj.image,
+                    url: transformImageUrl(itemObj.image.url)
+                };
+            }
+            
+            // Transform images array URLs
+            if (itemObj.images && Array.isArray(itemObj.images)) {
+                itemObj.images = itemObj.images.map(img => {
+                    if (img && img.url) {
+                        return {
+                            ...img,
+                            url: transformImageUrl(img.url)
+                        };
+                    }
+                    return img;
+                });
+            }
+            
+            // Transform video.url if it exists
+            if (itemObj.video && itemObj.video.url) {
+                itemObj.video = {
+                    ...itemObj.video,
+                    url: transformImageUrl(itemObj.video.url)
+                };
+            }
+            
             return {
                 ...itemObj,
                 video: itemObj.video || null
@@ -117,6 +156,7 @@ export const postGallery = async (req, res) => {
             title,
             type,
             description,
+            category,
             knownDate,
             knownBy,
             currentLocation,
@@ -124,13 +164,20 @@ export const postGallery = async (req, res) => {
             shelf,
             heroImage,
             mediaType,
-            videoExternalUrl
+            videoExternalUrl,
+            program,
+            project,
+            event,
+            province,
+            featured,
+            status
         } = galleryData;
         
         const doc = new galleryModel({
             title: normalizeML(title),
             type: normalizeML(type),
             description: normalizeML(description),
+            category: normalizeML(category),
             knownDate,
             knownBy: normalizeML(knownBy),
             currentLocation: normalizeML(currentLocation),
@@ -140,7 +187,13 @@ export const postGallery = async (req, res) => {
             mediaType: (mediaType === 'video' || videoData || videoExternalUrl) ? 'video' : 'image',
             image: imageData,
             video: videoData || (videoExternalUrl ? { externalUrl: videoExternalUrl } : null),
-            images: imagesData
+            images: imagesData,
+            program: program || undefined,
+            project: project || undefined,
+            event: event || undefined,
+            province: province || undefined,
+            featured: featured === true || featured === 'true',
+            status: status || 'published'
         });
 
         const galleryInfo = await doc.save();
@@ -385,6 +438,10 @@ export const updateGallery = async (req, res) => {
         let imagesData = existingData.images || [];
 
         if (req.files && req.files.video && Array.isArray(req.files.video) && req.files.video[0]) {
+            // Delete old video if it exists
+            if (existingData.video && existingData.video.url) {
+                deleteImage(existingData.video.url);
+            }
             const file = req.files.video[0];
             videoData = {
                 url: getImagePath('gallery', file.filename),
@@ -395,7 +452,12 @@ export const updateGallery = async (req, res) => {
             };
         }
 
+        // Handle image upload from req.file (single file)
         if (req.file) {
+            // Delete old image if it exists
+            if (existingData.image && existingData.image.url) {
+                deleteImage(existingData.image.url);
+            }
             imageData = {
                 url: getImagePath('gallery', req.file.filename),
                 filename: req.file.filename,
@@ -403,6 +465,77 @@ export const updateGallery = async (req, res) => {
                 size: req.file.size,
                 mimetype: req.file.mimetype
             };
+        }
+
+        // Handle images from req.files (uploadFields puts files in req.files as object or array)
+        if (req.files) {
+            // Check if req.files is an array (from upload.any())
+            if (Array.isArray(req.files) && req.files.length > 0) {
+                // Filter out video files
+                const imageFiles = req.files.filter(f => f.fieldname !== 'video' && f.mimetype && f.mimetype.startsWith('image/'));
+                if (imageFiles.length > 0) {
+                    // Delete old image if it exists (single image update)
+                    if (existingData.image && existingData.image.url) {
+                        deleteImage(existingData.image.url);
+                    }
+                    // Delete old images if they exist (multiple images update)
+                    if (existingData.images && Array.isArray(existingData.images)) {
+                        existingData.images.forEach(img => {
+                            if (img.url) deleteImage(img.url);
+                        });
+                    }
+                    // Use first image as main image, rest as images array
+                    imageData = {
+                        url: getImagePath('gallery', imageFiles[0].filename),
+                        filename: imageFiles[0].filename,
+                        originalName: imageFiles[0].originalname,
+                        size: imageFiles[0].size,
+                        mimetype: imageFiles[0].mimetype
+                    };
+                    if (imageFiles.length > 1) {
+                        imagesData = imageFiles.slice(1).map(file => ({
+                            url: getImagePath('gallery', file.filename),
+                            filename: file.filename,
+                            originalName: file.originalname,
+                            size: file.size,
+                            mimetype: file.mimetype
+                        }));
+                    }
+                }
+            } else if (typeof req.files === 'object' && !Array.isArray(req.files)) {
+                // Handle req.files as object (from uploadFields)
+                // Check for 'image' field
+                if (req.files.image && Array.isArray(req.files.image) && req.files.image.length > 0) {
+                    // Delete old image if it exists
+                    if (existingData.image && existingData.image.url) {
+                        deleteImage(existingData.image.url);
+                    }
+                    const file = req.files.image[0];
+                    imageData = {
+                        url: getImagePath('gallery', file.filename),
+                        filename: file.filename,
+                        originalName: file.originalname,
+                        size: file.size,
+                        mimetype: file.mimetype
+                    };
+                }
+                // Check for 'images' field (multiple images)
+                if (req.files.images && Array.isArray(req.files.images) && req.files.images.length > 0) {
+                    // Delete old images if they exist
+                    if (existingData.images && Array.isArray(existingData.images)) {
+                        existingData.images.forEach(img => {
+                            if (img.url) deleteImage(img.url);
+                        });
+                    }
+                    imagesData = req.files.images.map(file => ({
+                        url: getImagePath('gallery', file.filename),
+                        filename: file.filename,
+                        originalName: file.originalname,
+                        size: file.size,
+                        mimetype: file.mimetype
+                    }));
+                }
+            }
         }
 
         if (req.body.data) {
@@ -431,22 +564,90 @@ export const updateGallery = async (req, res) => {
                     videoData = { externalUrl: videoExternalUrl };
                 }
             }
+            const {
+                title: updateTitle,
+                type: updateType,
+                description: updateDescription,
+                category: updateCategory,
+                knownBy: updateKnownBy,
+                currentLocation: updateCurrentLocation,
+                floor: updateFloor,
+                shelf: updateShelf,
+                program: updateProgram,
+                project: updateProject,
+                event: updateEvent,
+                province: updateProvince,
+                featured: updateFeatured,
+                status: updateStatus,
+                ...otherFields
+            } = galleryData;
+            
             const updateRow = {
-                ...galleryData,
-                title: normalizeML(galleryData.title),
-                type: normalizeML(galleryData.type),
-                description: normalizeML(galleryData.description),
-                knownBy: normalizeML(galleryData.knownBy),
-                currentLocation: normalizeML(galleryData.currentLocation),
-                floor: normalizeML(galleryData.floor),
-                shelf: normalizeML(galleryData.shelf),
+                ...otherFields,
+                title: normalizeML(updateTitle),
+                type: normalizeML(updateType),
+                description: normalizeML(updateDescription),
+                category: normalizeML(updateCategory),
+                knownBy: normalizeML(updateKnownBy),
+                currentLocation: normalizeML(updateCurrentLocation),
+                floor: normalizeML(updateFloor),
+                shelf: normalizeML(updateShelf),
                 mediaType: mediaType || (videoData ? 'video' : 'image'),
                 image: imageData,
                 video: videoData,
                 images: imagesData
             };
+            
+            // Only update these fields if they are provided
+            if (updateProgram !== undefined) updateRow.program = updateProgram || null;
+            if (updateProject !== undefined) updateRow.project = updateProject || null;
+            if (updateEvent !== undefined) updateRow.event = updateEvent || null;
+            if (updateProvince !== undefined) updateRow.province = updateProvince || null;
+            if (updateFeatured !== undefined) updateRow.featured = updateFeatured === true || updateFeatured === 'true';
+            if (updateStatus !== undefined) updateRow.status = updateStatus;
             const updateData = await galleryModel.findByIdAndUpdate(id, updateRow, { new: true });
-            return res.status(200).json({ success: true, data: updateData, message: 'Gallery item updated successfully' });
+            
+            // Transform image URLs to full URLs in response
+            const transformImageUrl = (imagePath) => {
+                if (!imagePath) return null;
+                if (typeof imagePath !== 'string') return null;
+                if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) return imagePath;
+                if (imagePath.startsWith('/')) return `${req.protocol}://${req.get('host')}${imagePath}`;
+                return imagePath;
+            };
+            
+            const responseObj = updateData.toObject ? updateData.toObject() : updateData;
+            
+            // Transform image.url if it exists
+            if (responseObj.image && responseObj.image.url) {
+                responseObj.image = {
+                    ...responseObj.image,
+                    url: transformImageUrl(responseObj.image.url)
+                };
+            }
+            
+            // Transform images array URLs
+            if (responseObj.images && Array.isArray(responseObj.images)) {
+                responseObj.images = responseObj.images.map(img => {
+                    if (img && img.url) {
+                        return {
+                            ...img,
+                            url: transformImageUrl(img.url)
+                        };
+                    }
+                    return img;
+                });
+            }
+            
+            // Transform video.url if it exists
+            if (responseObj.video && responseObj.video.url) {
+                responseObj.video = {
+                    ...responseObj.video,
+                    url: transformImageUrl(responseObj.video.url)
+                };
+            }
+            
+            return res.status(200).json({ success: true, data: responseObj, message: 'Gallery item updated successfully' });
         }
 
         return res.status(400).json({ success: false, message: 'No data provided' });

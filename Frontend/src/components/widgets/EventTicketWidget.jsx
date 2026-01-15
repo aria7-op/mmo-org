@@ -1,7 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
-const EventTicketWidget = () => {
+const EventTicketWidget = ({ location, date, time, showWidget = true }) => {
+    const { t } = useTranslation();
+    
+    // Only render the widget if showWidget is true
+    if (!showWidget) {
+        return null;
+    }
+    
     return (
         <>
             <div className="event-ticket-widget">
@@ -20,15 +28,21 @@ const EventTicketWidget = () => {
                         <div className="col-xl-6 col-12">
                             <div className="event-meta">
                                 <ul>
-                                    <li><i className="fa fa-map-marker"></i>Kabul, Afghanistan</li>
-                                    <li><i className="fa fa-calendar"></i>10 Dec 2024</li>
-                                    <li><i className="fa-regular fa-clock"></i>10:00 AM</li>
+                                    {location && (
+                                        <li><i className="fa fa-map-marker"></i>{t('contact.widget.location', location)}</li>
+                                    )}
+                                    {date && (
+                                        <li><i className="fa fa-calendar"></i>{t('contact.widget.date', date)}</li>
+                                    )}
+                                    {time && (
+                                        <li><i className="fa-regular fa-clock"></i>{t('contact.widget.time', time)}</li>
+                                    )}
                                 </ul>
                             </div>
                         </div>
                         <div className="col-xl-6 col-12">
                             <div className="event-button">
-                                <Link to="/donation">Learn More</Link>
+                                <Link to="/donation">{t('common.learnMore', 'Learn More')}</Link>
                             </div>
                         </div>
                     </div>

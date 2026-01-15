@@ -3,54 +3,54 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 const ResourcesContent = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
 
     const resourceCategories = [
         {
-            title: 'News & Events',
-            description: 'Stay updated with our latest news, events, and activities.',
+            titleKey: 'resources.newsEventsCardTitle',
+            descriptionKey: 'resources.newsEventsCardDescription',
             link: '/resources/news-events',
             icon: 'fa-newspaper'
         },
         {
-            title: 'Reports & Publications',
-            description: 'Access our annual reports, project reports, and publications.',
+            titleKey: 'resources.reportsPublicationsCardTitle',
+            descriptionKey: 'resources.reportsPublicationsCardDescription',
             link: '/resources/reports',
             icon: 'fa-file-alt'
         },
         {
-            title: 'Annual Reports',
-            description: 'Download our annual reports and learn about our impact.',
+            titleKey: 'resources.annualReportsCardTitle',
+            descriptionKey: 'resources.annualReportsCardDescription',
             link: '/resources/annual-reports',
             icon: 'fa-calendar-alt'
         },
         {
-            title: 'Success Stories',
-            description: 'Read inspiring success stories from our beneficiaries.',
+            titleKey: 'resources.successStoriesCardTitle',
+            descriptionKey: 'resources.successStoriesCardDescription',
             link: '/resources/success-stories',
             icon: 'fa-heart'
         },
         {
-            title: 'Case Studies',
-            description: 'Explore detailed case studies of our programs and impact.',
+            titleKey: 'resources.caseStudiesCardTitle',
+            descriptionKey: 'resources.caseStudiesCardDescription',
             link: '/resources/case-studies',
             icon: 'fa-book'
         },
         {
-            title: 'Job Vacancies',
-            description: 'View current job openings and apply for positions.',
+            titleKey: 'resources.jobVacanciesCardTitle',
+            descriptionKey: 'resources.jobVacanciesCardDescription',
             link: '/resources/jobs',
             icon: 'fa-briefcase'
         },
         {
-            title: 'RFQs / RFPs',
-            description: 'Access Requests for Quotations and Proposals.',
+            titleKey: 'resources.rfqRfpCardTitle',
+            descriptionKey: 'resources.rfqRfpCardDescription',
             link: '/resources/rfq-rfp',
             icon: 'fa-handshake'
         },
         {
-            title: 'Policies',
-            description: 'Review our organizational policies and procedures.',
+            titleKey: 'resources.policiesCardTitle',
+            descriptionKey: 'resources.policiesCardDescription',
             link: '/resources/policies',
             icon: 'fa-clipboard-list'
         }
@@ -62,9 +62,9 @@ const ResourcesContent = () => {
                 <div className="row">
                     <div className="col-lg-12">
                         <div className="page-header mb-5">
-                            <h1>Resources</h1>
+                            <h1>{t('resources.resourcesPageTitle', 'Resources')}</h1>
                             <p className="lead">
-                                Access our reports, publications, job opportunities, and other resources.
+                                {t('resources.resourcesPageDescription', 'Access our reports, publications, job opportunities, and other resources.')}
                             </p>
                         </div>
                     </div>
@@ -77,10 +77,10 @@ const ResourcesContent = () => {
                                 <div className="resource-icon">
                                     <i className={`fa ${category.icon}`}></i>
                                 </div>
-                                <h3>{category.title}</h3>
-                                <p>{category.description}</p>
+                                <h3>{t(category.titleKey)}</h3>
+                                <p>{t(category.descriptionKey)}</p>
                                 <Link to={category.link} className="btn btn-primary">
-                                    View More <i className="fa fa-arrow-right ms-2"></i>
+                                    {t('common.viewAll', 'View All')} <i className={`fa ${(i18n.dir() === 'rtl' || i18n.language === 'dr' || i18n.language === 'ps') ? 'fa-arrow-left' : 'fa-arrow-right'} ms-2`}></i>
                                 </Link>
                             </div>
                         </div>
@@ -92,6 +92,7 @@ const ResourcesContent = () => {
 };
 
 export default ResourcesContent;
+
 
 
 

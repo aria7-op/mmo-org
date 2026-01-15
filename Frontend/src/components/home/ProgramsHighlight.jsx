@@ -1,96 +1,110 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { usePrograms } from '../../hooks/usePrograms';
+import { formatMultilingualContent, getImageUrlFromObject } from '../../utils/apiUtils';
 
 const ProgramsHighlight = () => {
     const { t, i18n } = useTranslation();
     const isRTL = i18n.language === 'dr' || i18n.language === 'ps';
 
-    const programs = [
-        {
-            id: 1,
-            title: 'SITC',
-            description: t('homepage.programs.sitc.description', { defaultValue: 'Supporting Individual Training and Capacity building program focused on empowering individuals through skills development.' }),
-            link: '/programs/sitc',
-            icon: 'fa-graduation-cap'
-        },
-        {
-            id: 2,
-            title: 'TAABAN',
-            description: t('homepage.programs.taaban.description', { defaultValue: 'Community resilience and livelihood support program building sustainable communities across Afghanistan.' }),
-            link: '/programs/taaban',
-            icon: 'fa-hands-helping'
-        },
-        {
-            id: 3,
-            title: 'Stay in Afghanistan',
-            description: t('homepage.programs.stayInAfghanistan.description', { defaultValue: 'Comprehensive program supporting communities to remain and thrive in Afghanistan through various interventions.' }),
-            link: '/programs/stay-in-afghanistan',
-            icon: 'fa-home'
-        },
-        {
-            id: 4,
-            title: t('homepage.programs.emergencyResponse.title', { defaultValue: 'Emergency Response' }),
-            description: t('homepage.programs.emergencyResponse.description', { defaultValue: 'Rapid emergency response and disaster relief programs providing immediate assistance to affected communities.' }),
-            link: '/what-we-do#focus-areas',
-            icon: 'fa-hands-helping'
-        }
-    ];
+    // Fetch dynamic flagship programs (limit to 4 for preview)
+    const { programs, loading, error } = usePrograms({ limit: 100, status: 'Active' });
+
+    if (loading && (!programs || programs.length === 0)) {
+        return (
+            <div className="section-padding text-center">
+                <div className="spinner-border text-primary" role="status">
+                    <span className="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        );
+    }
+
+    const allPrograms = programs || [];
+    const displayPrograms = allPrograms.slice(0, 4);
 
     return (
-        <div className={`programs-highlight-sec pt-120 pb-90 ${isRTL ? 'rtl-direction' : ''}`} style={{ direction: isRTL ? 'rtl' : 'ltr' }}>
+        <div className={`programs-highlight-sec section-padding ${isRTL ? 'rtl-direction' : ''}`} style={{
+            direction: isRTL ? 'rtl' : 'ltr',
+            backgroundColor: '#ffffff'
+        }}>
             <div className="container">
-                <div className="row">
-                    <div className="col-lg-12">
-                        <div className={`sec-title text-center mb-5 ${isRTL ? 'rtl-direction' : ''}`}>
-                            <h1>{t('homepage.programs.title', { defaultValue: 'Our Programs' })}</h1>
-                            <div className="border-shape mx-auto"></div>
-                            <p className="mt-3">{t('homepage.programs.description', { 
-                                defaultValue: 'Our flagship programs designed to create lasting impact in education, livelihoods, and community development.' 
-                            })}</p>
-                        </div>
-                    </div>
-                </div>
                 <div className="row justify-content-center">
-                    {programs.map(program => (
-                        <div className="col-lg-3 col-md-6 mb-4" key={program.id} style={{ display: 'flex' }}>
-                            <div className="program-card w-100" style={{
-                                background: '#fff',
-                                borderRadius: '10px',
-                                padding: '15px',
-                                boxShadow: '0 5px 20px rgba(0,0,0,0.1)',
-                                transition: 'all 0.3s ease',
-                                height: '100%',
-                                display: 'flex',
-                                flexDirection: 'column'
-                            }}
-                            onMouseEnter={(e) => {
-                                e.currentTarget.style.transform = 'translateY(-5px)';
-                                e.currentTarget.style.boxShadow = '0 10px 30px rgba(15, 104, 187, 0.2)';
-                            }}
-                            onMouseLeave={(e) => {
-                                e.currentTarget.style.transform = 'translateY(0)';
-                                e.currentTarget.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
-                            }}>
-                                <div className="program-icon mb-2" style={{ fontSize: '36px', color: '#0f68bb' }}>
-                                    <i className={`fa ${program.icon}`}></i>
-                                </div>
-                                <h3 className="mb-2" style={{ color: '#292929', fontSize: '18px' }}>{program.title}</h3>
-                                <p className="mb-3" style={{ color: '#666', flex: 1, fontSize: '12px', lineHeight: '1.3', maxHeight: '50px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical' }}>{program.description}</p>
-                                <Link to={program.link} className="btn btn-outline-primary" style={{ borderColor: '#0f68bb', color: '#0f68bb' }}>
-                                    {t('common.learnMore', { defaultValue: 'Learn More' })} <i className="fa fa-arrow-right ms-2"></i>
-                                </Link>
-                            </div>
+                    <div className="col-lg-10 text-center">
+                        <div className="sec-title mb-resp">
+                            <h6 className="sub-title color-primary fw-bold text-uppercase mb-3" style={{ letterSpacing: '2px' }}>
+                                {t('homepage.programs.tag', { defaultValue: 'Our Impact' })}
+                            </h6>
+                            <h1 className="fluid-h1 fw-bold">
+                                {t('homepage.programs.title', { defaultValue: 'Flagship Programs' })}
+                            </h1>
+                            <div className="border-shape mx-auto" style={{ width: '80px', height: '4px', background: 'var(--primary-blue)', marginTop: '20px' }}></div>
+                            <p className="mt-4 mx-auto fluid-p" style={{ maxWidth: '800px', color: 'var(--text-muted)' }}>
+                                {t('homepage.programs.description', {
+                                    defaultValue: 'Our core initiatives designed to create lasting positive change and empower communities across Afghanistan.'
+                                })}
+                            </p>
                         </div>
-                    ))}
-                </div>
-                <div className="row mt-4">
-                    <div className="col-lg-12 text-center">
-                        <Link to="/what-we-do" className="btn btn-primary" style={{ backgroundColor: '#0f68bb', padding: '12px 40px' }}>
-                            {t('homepage.programs.viewAll', { defaultValue: 'View All Programs' })} <i className="fa fa-arrow-right ms-2"></i>
-                        </Link>
                     </div>
                 </div>
+
+                <div className="row g-4">
+                    {displayPrograms.length > 0 ? (
+                        displayPrograms.map(program => (
+                            <div className="col-lg-3 col-md-6 col-sm-6" key={program._id}>
+                                <div className="premium-card">
+                                    <div className="card-image-wrapper">
+                                        {program.heroImage?.url ? (
+                                            <img src={getImageUrlFromObject(program.heroImage)} alt={formatMultilingualContent(program.name)} />
+                                        ) : (
+                                            <div style={{ width: '100%', height: 180, background: '#f7f9fb' }} />
+                                        )}
+                                        <div className="category-icon" style={{
+                                            position: 'absolute', bottom: '10px', [isRTL ? 'left' : 'right']: '25px',
+                                            width: '50px', height: '50px', background: '#fff', borderRadius: '12px',
+                                            display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary-blue)',
+                                            fontSize: '20px', boxShadow: '0 5px 15px rgba(0,0,0,0.1)', zIndex: 10
+                                        }}>
+                                            <i className={`fa ${program.icon || 'fa-star'}`}></i>
+                                        </div>
+                                    </div>
+                                    <div className="card-body p-4 pt-5 d-flex flex-column">
+                                        <h4 className="fw-bold mb-3" style={{ fontSize: '18px' }}>
+                                            {formatMultilingualContent(program.name)}
+                                        </h4>
+                                        <p className="mb-4 flex-grow-1" style={{ fontSize: '14px', lineHeight: '1.6', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                                            {formatMultilingualContent(program.shortDescription || program.description)}
+                                        </p>
+                                        <Link to={`/programs/${program.slug || program._id}`} className="fw-bold text-uppercase text-decoration-none d-flex align-items-center" style={{ color: 'var(--primary-blue)', fontSize: '13px' }}>
+                                            {t('common.learnMore', { defaultValue: 'DISCOVER MORE' })}
+                                            <i className={`fa ${isRTL ? 'fa-arrow-left me-2' : 'fa-arrow-right ms-2'}`} style={{ fontSize: '11px' }}></i>
+                                        </Link>
+                                    </div>
+                                </div>
+                            </div>
+                        ))
+                    ) : (
+                        <div className="col-12 text-center py-5">
+                            <p className="text-muted">{t('homepage.programs.noPrograms', { defaultValue: 'No flagship programs found.' })}</p>
+                        </div>
+                    )}
+                </div>
+
+                {allPrograms.length > 4 && (
+                    <div className="row mt-5 pt-4">
+                        <div className="col-lg-12 text-center">
+                            <Link to="/what-we-do" className="btn btn-primary px-5 py-3 rounded-pill fw-bold" style={{
+                                backgroundColor: 'var(--primary-blue)',
+                                border: 'none',
+                                boxShadow: '0 10px 20px rgba(15, 104, 187, 0.2)'
+                            }}>
+                                {t('common.readMore', { defaultValue: 'Read More' })}
+                                <i className={`fa ${isRTL ? 'fa-arrow-right ms-2' : 'fa-arrow-right ms-2'}`}></i>
+                            </Link>
+                        </div>
+                    </div>
+                )}
             </div>
         </div>
     );

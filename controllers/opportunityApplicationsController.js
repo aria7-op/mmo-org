@@ -1,5 +1,5 @@
 import opportunityApplication from '../models/opportunityApplication.js';
-import { uploadSingle, handleUploadError, getImagePath } from '../middleware/imageUpload.js';
+import { getDocumentPath } from '../middleware/imageUpload.js';
 import mongoose from 'mongoose';
 
 export const submitApplication = async (req, res) => {
@@ -30,7 +30,7 @@ export const submitApplication = async (req, res) => {
     }
 
     // Get resume URL from uploaded file if available
-    const finalResumeUrl = req.file ? req.file.actualPath || getImagePath('applications', req.file.filename) : resumeUrl;
+    const finalResumeUrl = req.file ? req.file.actualPath || getDocumentPath('applications', req.file.filename) : resumeUrl;
 
     const applicationData = {
       opportunityId: opportunityId || null, // Optional for general applications
@@ -74,3 +74,50 @@ export const listApplications = async (req, res) => {
   }
 };
 
+export const getApplicationById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ success: false, message: 'Invalid application id' });
+    }
+    const doc = await opportunityApplication.findById(id);
+    if (!doc) return res.status(404).json({ success: false, message: 'Application not found' });
+    return res.json({ success: true, data: doc });
+  } catch (err) {
+    console.error('getApplicationById error', err);
+    return res.status(500).json({ success: false, message: 'Failed to fetch application' });
+  }
+};
+
+export const updateApplicationStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body || {};
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ success: false, message: 'Invalid application id' });
+    }
+
+    const allowed = ['pending', 'reviewed', 'shortlisted', 'accepted', 'rejected'];
+    if (!status || !allowed.includes(String(status).toLowerCase())) {
+      return res.status(400).json({ success: false, message: `Invalid status. Allowed: ${allowed.join(', ')}` });
+    }
+
+    const normalized = String(status).toLowerCase();
+
+    const updated = await opportunityApplication.findByIdAndUpdate(
+      id,
+      { $set: { status: normalized } },
+      { new: true }
+    );
+
+    if (!updated) {
+      return res.status(404).json({ success: false, message: 'Application not found' });
+    }
+
+    return res.json({ success: true, data: updated });
+  } catch (err) {
+    console.error('updateApplicationStatus error', err);
+    return res.status(500).json({ success: false, message: 'Failed to update application status' });
+  }
+};

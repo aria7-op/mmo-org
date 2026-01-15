@@ -459,3 +459,47 @@ export const verifyAdminToken = async (req, res) => {
     });
   }
 };
+
+// Get current user (me endpoint)
+export const getCurrentUser = async (req, res) => {
+  try {
+    // User should be set by requireAuth middleware
+    if (!req.user || !req.user.id) {
+      return res.status(401).json({
+        success: false,
+        message: 'Not authenticated'
+      });
+    }
+
+    // Get fresh user data from database
+    const user = await usersModel.findById(req.user.id).select('username role firstName lastName email image createdAt');
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found'
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      user: {
+        id: user._id,
+        username: user.username,
+        name: `${user.firstName?.en || user.firstName} ${user.lastName?.en || user.lastName}`,
+        role: user.role,
+        email: user.email,
+        image: user.image,
+        createdAt: user.createdAt
+      }
+    });
+
+  } catch (error) {
+    console.error('Get current user error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to get user information',
+      error: error.message
+    });
+  }
+};

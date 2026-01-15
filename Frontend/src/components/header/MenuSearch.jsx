@@ -1,19 +1,49 @@
 import React, { useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 const MenuSearch = () => {
     const { t, i18n } = useTranslation();
+    const navigate = useNavigate();
     const isRTL = i18n.language === 'dr' || i18n.language === 'ps';
     const [isOpen, setIsOpen] = useState(false);
+    const [searchTerm, setSearchTerm] = useState('');
 
     const handleSearch = (event) => {
-        event.preventDefault()
-        event.target.reset()
-    }
+        event.preventDefault();
+        const trimmedTerm = searchTerm.trim();
+        if (trimmedTerm) {
+            // Close the search form
+            setIsOpen(false);
+            // Navigate to search results page with query parameter
+            navigate(`/search?q=${encodeURIComponent(trimmedTerm)}`);
+        }
+    };
 
     const handleSearchIconClick = () => {
-        setIsOpen(!isOpen)
-    }
+        if (isOpen && searchTerm.trim()) {
+            // If form is open and has content, submit the search
+            const trimmedTerm = searchTerm.trim();
+            if (trimmedTerm) {
+                setIsOpen(false);
+                navigate(`/search?q=${encodeURIComponent(trimmedTerm)}`);
+            }
+        } else {
+            // Toggle the search form
+            setIsOpen(!isOpen);
+        }
+    };
+
+    const handleInputChange = (event) => {
+        setSearchTerm(event.target.value);
+    };
+
+    const handleKeyDown = (event) => {
+        if (event.key === 'Escape') {
+            setIsOpen(false);
+            setSearchTerm('');
+        }
+    };
 
     return (
         <>
@@ -44,9 +74,12 @@ const MenuSearch = () => {
                     <input 
                         placeholder={t('common.search', 'Search...')} 
                         type="text" 
-                        name='search' 
+                        name="search"
                         autoComplete='off'
                         autoFocus={isOpen}
+                        value={searchTerm}
+                        onChange={handleInputChange}
+                        onKeyDown={handleKeyDown}
                         style={{ 
                             flex: 1,
                             border: 'none',
@@ -54,10 +87,7 @@ const MenuSearch = () => {
                             fontSize: '14px',
                             color: '#333',
                             background: 'transparent',
-                            padding: '0 12px',
-                            '::placeholder': {
-                                color: '#999'
-                            }
+                            padding: '0 12px'
                         }}
                     />
                 </form>

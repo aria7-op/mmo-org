@@ -4,7 +4,7 @@
  */
 
 import { useState, useEffect } from 'react';
-import { getAllTeamMembers, getTeamMemberById, getBoardMembers, getExecutiveTeam, getVolunteers } from '../services/team.service';
+import { getAllTeamMembers, getTeamMemberById, getVolunteers, getBoardMembers } from '../services/team.service';
 
 /**
  * useTeamMembers Hook
@@ -50,8 +50,8 @@ export const useTeamMembers = (params = {}, immediate = true) => {
 };
 
 /**
- * useBoardMembers Hook
- * Fetches board directors
+ * useBoardMembers Hook (via team-members endpoint)
+ * Fetches board directors using role=Board, active=1, status=Published
  * @returns {object} - { boardMembers, loading, error, refetch }
  */
 export const useBoardMembers = () => {
@@ -65,8 +65,9 @@ export const useBoardMembers = () => {
 
     try {
       const result = await getBoardMembers();
-      setBoardMembers(result || []);
-      return result;
+      const onlyBoard = Array.isArray(result) ? result.filter(m => (m.role || '').toLowerCase() === 'board') : [];
+      setBoardMembers(onlyBoard);
+      return onlyBoard;
     } catch (err) {
       setError(err);
       setBoardMembers([]);
@@ -165,6 +166,7 @@ export const useVolunteers = () => {
     refetch: fetchVolunteers,
   };
 };
+
 
 
 

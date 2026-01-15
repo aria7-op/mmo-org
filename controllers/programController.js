@@ -1,79 +1,304 @@
-import Program from '../models/programModel.js';
-import { uploadSingle, getImagePath } from '../middleware/imageUpload.js';
+import { createRequire } from 'module';
+import multer from 'multer';
+import path from 'path';
+import fs from 'fs';
+import Program from '../models/Program.js';
 
-export const getPrograms = async (req, res) => {
-    try {
-        const programs = await Program.find().populate('focusAreas provinces programManager').sort({ createdAt: -1 });
-        res.status(200).json({ success: true, data: programs });
-    } catch (error) {
-        res.status(500).json({ success: false, message: 'Failed to fetch programs' });
-    }
-};
-
-export const getProgram = async (req, res) => {
-    try {
-        const program = await Program.findById(req.params.id).populate('focusAreas provinces programManager');
-        if (!program) {
-            return res.status(404).json({ success: false, message: 'Program not found' });
+// Configure multer for file uploads
+const storage = multer.diskStorage({
+    destination: function (req, file, cb) {
+        const uploadPath = path.join(__dirname, '../uploads/programs');
+        if (!fs.existsSync(uploadPath)) {
+            fs.mkdirSync(uploadPath, { recursive: true });
         }
-        res.status(200).json({ success: true, data: program });
+        cb(null, uploadPath);
+    },
+    filename: function (req, file, cb) {
+        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+        cb(null, file.fieldname + '-' + uniqueSuffix + path.extname(file.originalname));
+    }
+});
+
+const upload = multer({
+    storage: storage,
+    limits: {
+        fileSize: 5 * 1024 * 1024 // 5MB limit
+    },
+    fileFilter: function (req, file, cb) {
+        // Allow images only
+        if (file.mimetype.startsWith('image/')) {
+            cb(null, true);
+        } else {
+            cb(new Error('Only image files are allowed'), false);
+        }
+    }
+});
+
+// Get all programs
+export const getAllPrograms = async (req, res) => {
+    try {
+        const { page = 1, limit = 10, search = '', lang = 'en' } = req.query;
+        
+        // Build search query
+        const searchQuery = search ? {
+            $or: [
+                { [`title.${lang}`]: { $regex: search, $options: 'i' } },
+                { [`description.${lang}`]: { $regex: search, $options: 'i' } },
+                { [`overview.${lang}`]: { $regex: search, $options: 'i' } }
+            ]
+        } : {};
+
+        const programs = await Program.find({
+            ...searchQuery,
+            isActive: true
+        })
+        .sort({ order: 1, createdAt: -1 })
+        .limit(limit * 1)
+        .skip((page - 1) * limit)
+        .populate('createdBy', 'name email')
+        .populate('updatedBy', 'name email');
+
+        const total = await Program.countDocuments({
+            ...searchQuery,
+            isActive: true
+        });
+
+        res.json({
+            success: true,
+            data: programs,
+            pagination: {
+                current: parseInt(page),
+                pageSize: parseInt(limit),
+                total: total,
+                pages: Math.ceil(total / limit)
+            }
+        });
     } catch (error) {
-        res.status(500).json({ success: false, message: 'Failed to fetch program' });
+        console.error('Error fetching programs:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Error fetching programs',
+            error: error.message
+        });
     }
 };
 
+// Get program by slug
+export const getProgramBySlug = async (req, res) => {
+    try {
+        const { slug } = req.params;
+        const { lang = 'en' } = req.query;
+
+        const program = await Program.findOne({ 
+            slug, 
+            isActive: true 
+        })
+        .populate('createdBy', 'name email')
+        .populate('updatedBy', 'name email');
+
+        if (!program) {
+            return res.status(404).json({
+                success: false,
+                message: 'Program not found'
+            });
+        }
+
+        res.json({
+            success: true,
+            data: program
+        });
+    } catch (error) {
+        console.error('Error fetching program:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Error fetching program',
+            error: error.message
+        });
+    }
+};
+
+// Create new program
 export const createProgram = async (req, res) => {
     try {
-        const data = JSON.parse(req.body.data || '{}');
-        if (req.file) {
-            data.heroImage = {
-                url: getImagePath('programs', req.file.filename),
-                filename: req.file.filename,
-                originalName: req.file.originalname,
-                size: req.file.size,
-                mimetype: req.file.mimetype
-            };
+        const programData = {
+            ...req.body,
+            createdBy: req.user.id,
+            order: await Program.countDocuments() // Auto-increment order
+        };
+
+        // Handle file uploads
+        if (req.files) {
+            if (req.files.heroImage) {
+                programData.heroImage = {
+                    url: `/uploads/programs/${req.files.heroImage[0].filename}`,
+                    filename: req.files.heroImage[0].filename,
+                    mimetype: req.files.heroImage[0].mimetype,
+                    size: req.files.heroImage[0].size
+                };
+            }
+
+            if (req.files.logo) {
+                programData.logo = {
+                    url: `/uploads/programs/${req.files.logo[0].filename}`,
+                    filename: req.files.logo[0].filename,
+                    mimetype: req.files.logo[0].mimetype,
+                    size: req.files.logo[0].size
+                };
+            }
         }
-        const program = new Program(data);
+
+        const program = new Program(programData);
         await program.save();
-        res.status(201).json({ success: true, data: program });
+
+        const populatedProgram = await Program.findById(program._id)
+            .populate('createdBy', 'name email');
+
+        res.status(201).json({
+            success: true,
+            message: 'Program created successfully',
+            data: populatedProgram
+        });
     } catch (error) {
-        res.status(500).json({ success: false, message: 'Failed to create program' });
+        console.error('Error creating program:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Error creating program',
+            error: error.message
+        });
     }
 };
 
+// Update program
 export const updateProgram = async (req, res) => {
     try {
-        const data = JSON.parse(req.body.data || '{}');
-        if (req.file) {
-            data.heroImage = {
-                url: getImagePath('programs', req.file.filename),
-                filename: req.file.filename,
-                originalName: req.file.originalname,
-                size: req.file.size,
-                mimetype: req.file.mimetype
-            };
+        const { slug } = req.params;
+        const updateData = {
+            ...req.body,
+            updatedBy: req.user.id,
+            updatedAt: new Date()
+        };
+
+        // Handle file uploads
+        if (req.files) {
+            if (req.files.heroImage) {
+                updateData.heroImage = {
+                    url: `/uploads/programs/${req.files.heroImage[0].filename}`,
+                    filename: req.files.heroImage[0].filename,
+                    mimetype: req.files.heroImage[0].mimetype,
+                    size: req.files.heroImage[0].size
+                };
+            }
+
+            if (req.files.logo) {
+                updateData.logo = {
+                    url: `/uploads/programs/${req.files.logo[0].filename}`,
+                    filename: req.files.logo[0].filename,
+                    mimetype: req.files.logo[0].mimetype,
+                    size: req.files.logo[0].size
+                };
+            }
         }
-        const program = await Program.findByIdAndUpdate(req.params.id, data, { new: true, runValidators: true });
+
+        const program = await Program.findOneAndUpdate(
+            { slug },
+            updateData,
+            { new: true, runValidators: true }
+        )
+        .populate('createdBy', 'name email')
+        .populate('updatedBy', 'name email');
+
         if (!program) {
-            return res.status(404).json({ success: false, message: 'Program not found' });
+            return res.status(404).json({
+                success: false,
+                message: 'Program not found'
+            });
         }
-        res.status(200).json({ success: true, data: program });
+
+        res.json({
+            success: true,
+            message: 'Program updated successfully',
+            data: program
+        });
     } catch (error) {
-        res.status(500).json({ success: false, message: 'Failed to update program' });
+        console.error('Error updating program:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Error updating program',
+            error: error.message
+        });
     }
 };
 
+// Delete program
 export const deleteProgram = async (req, res) => {
     try {
-        const program = await Program.findByIdAndDelete(req.params.id);
+        const { slug } = req.params;
+
+        const program = await Program.findOneAndDelete({ slug });
+
         if (!program) {
-            return res.status(404).json({ success: false, message: 'Program not found' });
+            return res.status(404).json({
+                success: false,
+                message: 'Program not found'
+            });
         }
-        res.status(200).json({ success: true, message: 'Program deleted successfully' });
+
+        // Delete associated image files
+        if (program.heroImage && program.heroImage.filename) {
+            const heroImagePath = path.join(__dirname, '../uploads/programs', program.heroImage.filename);
+            if (fs.existsSync(heroImagePath)) {
+                fs.unlinkSync(heroImagePath);
+            }
+        }
+
+        if (program.logo && program.logo.filename) {
+            const logoImagePath = path.join(__dirname, '../uploads/programs', program.logo.filename);
+            if (fs.existsSync(logoImagePath)) {
+                fs.unlinkSync(logoImagePath);
+            }
+        }
+
+        res.json({
+            success: true,
+            message: 'Program deleted successfully'
+        });
     } catch (error) {
-        res.status(500).json({ success: false, message: 'Failed to delete program' });
+        console.error('Error deleting program:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Error deleting program',
+            error: error.message
+        });
     }
 };
 
+// Upload middleware for handling multiple files
+export const uploadProgramFiles = upload.fields([
+    { name: 'heroImage', maxCount: 1 },
+    { name: 'logo', maxCount: 1 }
+]);
 
+// Reorder programs
+export const reorderPrograms = async (req, res) => {
+    try {
+        const { programs } = req.body; // Array of { id, order }
+
+        const updatePromises = programs.map(({ id, order }) =>
+            Program.findByIdAndUpdate(id, { order })
+        );
+
+        await Promise.all(updatePromises);
+
+        res.json({
+            success: true,
+            message: 'Programs reordered successfully'
+        });
+    } catch (error) {
+        console.error('Error reordering programs:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Error reordering programs',
+            error: error.message
+        });
+    }
+};

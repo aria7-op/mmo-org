@@ -5,17 +5,18 @@ const LanguageSwitcher = () => {
   const { i18n } = useTranslation();
 
   const languages = [
-    { code: 'en', name: 'English' },
-    { code: 'dr', name: 'Dari' },
-    { code: 'ps', name: 'Pashto' }
+    { code: 'en', name: 'EN' },
+    { code: 'dr', name: 'دری' },
+    { code: 'ps', name: 'پښتو' }
   ];
 
-  const currentLanguageName = languages.find(lang => lang.code === i18n.language)?.name || 'English';
+  const currentLanguageName = languages.find(lang => lang.code === i18n.language)?.name || 'EN';
 
   const changeLanguage = (langCode) => {
     i18n.changeLanguage(langCode);
-    // Update HTML lang attribute
+    // Update HTML lang and dir attributes
     document.documentElement.lang = langCode;
+    document.documentElement.dir = (langCode === 'dr' || langCode === 'ps') ? 'rtl' : 'ltr';
     // Store preference
     localStorage.setItem('i18nextLng', langCode);
   };
@@ -25,15 +26,20 @@ const LanguageSwitcher = () => {
       <div style={{
         display: 'flex',
         alignItems: 'center',
-        gap: '6px',
-        padding: '4px 8px',
-        background: 'transparent',
+        gap: '3px',
+        padding: '3px 6px',
+        background: 'rgba(255, 255, 255, 0.1)',
+        borderRadius: '12px',
         cursor: 'pointer',
-        fontSize: '13px',
+        fontSize: '10px',
         fontWeight: '500',
-        color: '#333'
+        color: '#ffffff',
+        border: '1px solid rgba(255, 255, 255, 0.2)',
+        transition: 'all 0.3s ease',
+        minWidth: 'auto',
+        width: 'auto'
       }}>
-        <i className="fas fa-globe" style={{ fontSize: '14px', color: '#0f68bb' }}></i>
+        <i className="fas fa-globe" style={{ fontSize: '9px', color: '#ffffff' }}></i>
         <select 
           value={i18n.language || 'en'} 
           onChange={(e) => changeLanguage(e.target.value)}
@@ -43,9 +49,9 @@ const LanguageSwitcher = () => {
             border: 'none',
             background: 'transparent',
             cursor: 'pointer',
-            fontSize: '13px',
+            fontSize: '10px',
             fontWeight: '500',
-            color: '#333',
+            color: '#ffffff',
             padding: '0',
             appearance: 'none',
             WebkitAppearance: 'none',
@@ -53,7 +59,7 @@ const LanguageSwitcher = () => {
           }}
         >
           {languages.map((lang) => (
-            <option key={lang.code} value={lang.code}>
+            <option key={lang.code} value={lang.code} style={{ color: '#333' }}>
               {lang.name}
             </option>
           ))}

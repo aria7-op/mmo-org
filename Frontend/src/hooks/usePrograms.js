@@ -1,81 +1,100 @@
 /**
  * Programs Hook
- * Hook for fetching programs, focus areas, and provinces data
+ * Hook for fetching programs data
  */
 
-import { useApi } from './useApi';
-import { getAllPrograms, getProgramById, getFocusAreas, getProvinces } from '../services/programs.service';
+import { useState, useEffect } from 'react';
+import { getAllPrograms, getProgramById } from '../services/programs.service';
 
 /**
  * usePrograms Hook
- * Fetches all programs
+ * Fetches programs list with filters
+ * @param {object} params - Query parameters
+ * @param {boolean} immediate - Fetch immediately (default: true)
  * @returns {object} - { programs, loading, error, refetch }
  */
-export const usePrograms = () => {
-  const { data, loading, error, refetch } = useApi(getAllPrograms, [], true);
+export const usePrograms = (params = {}, immediate = true) => {
+  const [programs, setPrograms] = useState([]);
+  const [loading, setLoading] = useState(immediate);
+  const [error, setError] = useState(null);
+
+  const fetchPrograms = async () => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      const result = await getAllPrograms(params);
+      setPrograms(result.data || []);
+      return result;
+    } catch (err) {
+      setError(err);
+      setPrograms([]);
+      // Do not rethrow: allow callers (effects/components) to continue
+      // rendering fallback UI when the API fails.
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (immediate) {
+      fetchPrograms();
+    }
+  }, [JSON.stringify(params), immediate]);
 
   return {
-    programs: data || [],
+    programs,
     loading,
     error,
-    refetch,
+    refetch: fetchPrograms,
   };
 };
 
 /**
  * useSingleProgram Hook
- * Fetches single program by ID
- * @param {string} id - Program ID
+ * Fetches single program by ID or slug
+ * @param {string} idOrSlug - Program ID or slug
  * @param {boolean} immediate - Fetch immediately (default: true)
  * @returns {object} - { program, loading, error, refetch }
  */
-export const useSingleProgram = (id, immediate = true) => {
+export const useSingleProgram = (idOrSlug, immediate = true) => {
+  const [program, setProgram] = useState(null);
+  const [loading, setLoading] = useState(immediate && !!idOrSlug);
+  const [error, setError] = useState(null);
+
   const fetchProgram = async () => {
-    if (!id) return null;
-    return getProgramById(id);
+    if (!idOrSlug) {
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+
+    try {
+      const result = await getProgramById(idOrSlug);
+      setProgram(result);
+      return result;
+    } catch (err) {
+      setError(err);
+      setProgram(null);
+      // Do not rethrow here either; return null so callers can handle missing data.
+      return null;
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const { data, loading, error, refetch } = useApi(fetchProgram, [id], immediate && !!id);
+  useEffect(() => {
+    if (immediate && idOrSlug) {
+      fetchProgram();
+    }
+  }, [idOrSlug, immediate]);
 
   return {
-    program: data,
+    program,
     loading,
     error,
-    refetch,
+    refetch: fetchProgram,
   };
 };
-
-/**
- * useFocusAreas Hook
- * Fetches all focus areas
- * @returns {object} - { focusAreas, loading, error, refetch }
- */
-export const useFocusAreas = () => {
-  const { data, loading, error, refetch } = useApi(getFocusAreas, [], true);
-
-  return {
-    focusAreas: data || [],
-    loading,
-    error,
-    refetch,
-  };
-};
-
-/**
- * useProvinces Hook
- * Fetches all provinces
- * @returns {object} - { provinces, loading, error, refetch }
- */
-export const useProvinces = () => {
-  const { data, loading, error, refetch } = useApi(getProvinces, [], true);
-
-  return {
-    provinces: data || [],
-    loading,
-    error,
-    refetch,
-  };
-};
-
-
-

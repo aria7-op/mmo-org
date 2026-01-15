@@ -21,7 +21,7 @@ router.get('/:param', findTeamMemberOrSearch);
 // Create new team member
 router.post('/', 
   requireAuth, 
-  uploadTeamMemberImage, 
+  ...uploadTeamMemberImage, 
   handleTeamMemberUploadError, 
   createTeamMember
 );
@@ -30,8 +30,7 @@ router.post('/',
 router.put('/:id', 
   requireAuth, 
   validate([paramValidations.objectId('id')]), 
-  fileValidations.imageFile('imageFile'),
-  uploadTeamMemberImage, 
+  ...uploadTeamMemberImage, 
   handleTeamMemberUploadError, 
   updateTeamMember
 );

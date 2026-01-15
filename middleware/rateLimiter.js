@@ -61,6 +61,16 @@ const isAttackPattern = (ip, method) => {
 const setCorsHeaders = (req, res) => {
   const origin = req.headers.origin;
   const allowedOrigins = [
+    'https://mmo.org.af',
+    'http://mmo.org.af',
+    'https://backend.mmo.org.af',
+    'http://backend.mmo.org.af',
+    'https://mmo.arg.af',
+    'http://mmo.arg.af',
+    'https://admin.mmo.org.af',
+    'http://admin.mmo.org.af',
+    'https://www.mmo.org.af',
+    'http://www.mmo.org.af',
     'https://nationalmuseum.af',
     'http://nationalmuseum.af',
     'https://sms.ariadelta.af',
@@ -73,8 +83,12 @@ const setCorsHeaders = (req, res) => {
     'http://31.97.70.79',
     'http://localhost:3000',
     'http://localhost:3001',
+    'http://localhost:5173',
+    'http://localhost:6548',
     'http://127.0.0.1:3000',
     'http://127.0.0.1:3001',
+    'http://127.0.0.1:5173',
+    'http://127.0.0.1:6548',
   ];
   
   // Add environment origins

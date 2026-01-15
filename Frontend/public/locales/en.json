@@ -1,37 +1,56 @@
 {
   "common": {
-    "home": "Home",
-    "about": "About",
-    "contact": "Contact",
-    "donate": "Donate",
-    "volunteer": "Volunteer",
-    "readMore": "Read More",
-    "learnMore": "Learn More",
-    "viewAll": "View All",
-    "submit": "Submit",
-    "cancel": "Cancel",
-    "close": "Close",
-    "search": "Search",
-    "menu": "Menu",
-    "loading": "Loading...",
-    "error": "Error",
-    "success": "Success"
-  },
+     "previous": "Previous",
+     "next": "Next",
+     "backToList": "Back to list",
+     "previousPage": "Previous page",
+     "nextPage": "Next page",
+     "goToPage": "Go to page",
+     "home": "Home",
+     "about": "About",
+     "contact": "Contact",
+     "donate": "Donate",
+     "volunteer": "Volunteer",
+     "readMore": "Read More",
+     "learnMore": "Learn More",
+     "viewAll": "View All",
+     "seeMore": "See More Programs",
+     "submit": "Submit",
+     "cancel": "Cancel",
+     "close": "Close",
+     "search": "Search",
+     "menu": "Menu",
+     "loading": "Loading...",
+     "error": "Error",
+     "success": "Success",
+     "back": "Back"
+   },
   "navigation": {
     "home": "Home",
     "about": "About Us",
     "whatWeDo": "What We Do",
     "programs": "Programs",
+    "navigationProjects": "Navigation Projects",
     "resources": "Resources",
+    "contact": "Quick Links",
+    "donate": "Donate",
     "news": "News & Events",
     "reports": "Reports",
     "jobs": "Jobs",
     "gallery": "Gallery",
-    "contact": "Contact Us",
     "getInvolved": "Get Involved",
     "additionalSections": "Additional Sections",
+    "focusAreas": "Focus Areas",
+    "education": "Education",
+    "wash": "WASH",
+    "nutrition": "Nutrition",
+    "livelihood": "Livelihood",
+    "gbvProtection": "GBV Protection",
+    "foodSecurity": "Food Security",
+    "agriculture": "Agriculture",
+    "emergencyShelter": "Emergency Shelter",
     "submenu": {
-      "aboutMMO": "About MMO",
+      "aboutMMO": "About Mission Mind Organization",
       "missionVisionStory": "Mission, Vision, Story",
       "organizationProfile": "Organization Profile",
       "strategicUnits": "Strategic Units",
@@ -39,9 +58,6 @@
       "organizationalStructure": "Organizational Structure",
       "focusAreas": "Focus Areas (Education, WASH, Nutrition, Livelihood, GBV Protection, Food Security, Agriculture, etc.)",
       "workIn15Provinces": "Description of work in 15 provinces",
-      "sitc": "SITC (individual page)",
-      "taaban": "TAABAN (individual page)",
-      "stayInAfghanistan": "Stay in Afghanistan Program (individual page)",
       "newsEvents": "News & Events",
       "reportsPublications": "Reports & Publications",
       "policies": "Policies",
@@ -50,6 +66,7 @@
       "gallery": "Gallery (Images + Videos)",
       "annualReports": "Annual Reports",
       "successStories": "Success Stories",
+      "certificates": "Graduate Certificates",
       "caseStudies": "Case Studies",
       "volunteerSection": "Volunteer Section",
       "complaintsFeedback": "Complaints & Feedback Mechanism",
@@ -60,7 +77,7 @@
     }
   },
   "header": {
-    "logoAlt": "Mission Mind Organization MMO logo",
+    "logoAlt": "Mission Mind Organization logo",
     "phone": "phone",
     "email": "email"
   },
@@ -165,18 +182,18 @@
       "testimonials": {
         "1": {
           "name": "Waisullah Sadqi",
-          "designation": "President, MMO",
+          "designation": "President, Mission Mind Organization",
           "text": "Mission Mind Organization has been at the forefront of humanitarian work in Afghanistan. Our commitment to providing education, WASH facilities, and emergency response has transformed thousands of lives across 15 provinces."
         },
         "2": {
           "name": "Community Leader",
           "designation": "Balkh Province",
-          "text": "MMO's community-based education programs have given our children hope for a better future. Their dedication to quality education and infrastructure development is truly remarkable."
+          "text": "Mission Mind Organization's community-based education programs have given our children hope for a better future. Their dedication to quality education and infrastructure development is truly remarkable."
         },
         "3": {
           "name": "Program Beneficiary",
           "designation": "Nangarhar Province",
-          "text": "The WASH projects implemented by MMO have brought clean water and sanitation to our village. This has significantly improved the health and well-being of our community members."
+          "text": "The WASH projects implemented by Mission Mind Organization have brought clean water and sanitation to our village. This has significantly improved the health and well-being of our community members."
         },
         "4": {
           "name": "Partner Organization",
@@ -197,10 +214,6 @@
         "others": "Others"
       },
       "posts": {
-        "1": {
-          "title": "MMO General Assembly 2024 - Annual Review",
-          "date": "10 Dec 2024"
-        },
         "2": {
           "title": "Community-Based Education Program Launch in Baghlan",
           "date": "15 Jan 2025"
@@ -270,6 +283,22 @@
         "btn1": "Donate Now",
         "btn2": "Learn More"
       }
+    },
+    "competencies": {
+      "tag": "Our Expertise",
+      "title": "Core Competencies",
+      "description": "We leverage our specialized knowledge and operational excellence to deliver high-impact humanitarian and development solutions.",
+      "readMore": "Read More Competencies"
+    },
+    "stakeholders": {
+      "tag": "Global Network",
+      "title": "Our Valued Stakeholders",
+      "description": "We collaborate with a diverse range of donors, partners, and community leaders to drive sustainable impact across Afghanistan.",
+      "loading": "Loading stakeholders...",
+      "noStakeholders": "No stakeholders to display yet.",
+      "readMore": "Read more",
+      "visitSite": "Visit site",
+      "readMoreStakeholders": "Read More Stakeholders"
     }
   },
   "about": {
@@ -283,16 +312,61 @@
     "transparency": "Transparency & Accountability"
   },
   "programs": {
-    "sitc": "SITC Program",
-    "taaban": "TAABAN Program",
-    "stayInAfghanistan": "Stay In Afghanistan Program",
-    "education": "Education",
-    "wash": "WASH",
-    "nutrition": "Nutrition",
-    "livelihood": "Livelihood",
-    "gbv": "GBV Protection",
-    "foodSecurity": "Food Security",
-    "agriculture": "Agriculture"
+    "breadcrumb": "programs",
+    "listing": { "title": "Programs" },
+    "noPrograms": "No programs found",
+    "errorLoading": "Error loading programs",
+    "noDescription": "No description available",
+    "readMore": "Read More",
+    "tag": "Our Impact",
+    "title": "Flagship Programs",
+    "description": "Our core initiatives designed to create lasting positive change and empower communities across Afghanistan.",
+    "viewAll": "View All Programs",
+    "stayInAfghanistan": {
+      "pageTitle": "Stay in Afghanistan Program",
+      "description": "Comprehensive support for returnees and IDPs to successfully reintegrate and access essential services across Afghanistan."
+    },
+    "focusAreas": {
+      "keywords": "NGO focus areas Afghanistan, education programs Afghanistan, WASH projects Afghanistan, food security Afghanistan",
+      "title": "Our Focus Areas",
+      "intro": "Organization focuses on key areas to create sustainable impact in communities across Afghanistan.",
+      "seoTitle": "Focus Areas - Organization",
+      "seoDescription": "Learn about Organization's focus areas including Education, WASH, Nutrition, Livelihood, GBV Protection, Food Security, and Agriculture.",
+      "cardLead": "Learn about our key focus areas including Education, WASH, Nutrition, Livelihood, GBV Protection, Food Security, and Agriculture.",
+      "noFocusAreasFound": "No focus areas found",
+      "education": {
+        "title": "Education",
+        "description": "Community-based education programs, literacy initiatives, and educational infrastructure development."
+      },
+      "wash": {
+        "title": "WASH",
+        "description": "Water, Sanitation, and Hygiene infrastructure projects, improving access to clean water and sanitation facilities."
+      },
+      "nutrition": {
+        "title": "Nutrition",
+        "description": "Nutrition programs for children and vulnerable populations, malnutrition prevention and treatment."
+      },
+      "livelihood": {
+        "title": "Livelihood",
+        "description": "Livelihood support programs, vocational training, and income-generating activities."
+      },
+      "gbvProtection": {
+        "title": "GBV Protection",
+        "description": "Gender-based violence protection services, safe spaces, and support for survivors."
+      },
+      "foodSecurity": {
+        "title": "Food Security",
+        "description": "Food security and agriculture programs, supporting farmers and improving food availability."
+      },
+      "agriculture": {
+        "title": "Agriculture",
+        "description": "Agricultural development projects, farmer training, and sustainable farming practices."
+      },
+      "emergencyShelter": {
+        "title": "Emergency Shelter",
+        "description": "Emergency shelter programs and Non-Food Items (NFIs) distribution for displaced populations."
+      }
+    }
   },
   "resources": {
     "title": "Resources",
@@ -306,7 +380,28 @@
     "caseStudies": "Case Studies",
     "download": "Download",
     "view": "View",
-    "apply": "Apply Now"
+    "apply": "Apply Now",
+    "newsEventsMetaTitle": "News & Events - Mission Mind Organization",
+    "newsEventsMetaDescription": "Stay updated with Mission Mind Organization's latest news, events, and activities in Afghanistan.",
+    "newsHeading": "News",
+    "newsDescription": "Latest news and updates from our programs and operations.",
+    "newsLabel": "News",
+    "eventsHeading": "Events",
+    "eventsDescription": "Upcoming and recent events",
+    "reportsMetaTitle": "Reports & Publications - Mission Mind Organization",
+    "reportsPublicationsTitle": "Reports & Publications",
+    "reportsBreadcrumb": "reports",
+    "reportsIntro": "Access our reports and publications.",
+    "errorLoadingReports": "Error loading reports",
+    "downloadPdf": "Download PDF",
+    "noFile": "No file available",
+    "noReports": "No reports available at the moment."
+  },
+  "pagination": {
+    "previous": "Previous page",
+    "next": "Next page",
+    "previousEvents": "Previous events page",
+    "nextEvents": "Next events page"
   },
   "contact": {
     "title": "Contact Us",
@@ -316,7 +411,47 @@
     "sendMessage": "Send Message",
     "name": "Your Name",
     "message": "Message",
-    "subject": "Subject"
+    "subject": "Subject",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "city": "City",
+    "submit": "Submit",
+    "reset": "Reset",
+    "successMessage": "Your message has been sent successfully!",
+    "errorMessage": "There was an error sending your message. Please try again.",
+    "requiredField": "This field is required",
+    "invalidEmail": "Please enter a valid email address",
+    "officeLocation": "Office Location",
+    "workingHours": "Working Hours",
+    "callUs": "Call Us",
+    "emailUs": "Email Us",
+    "visitUs": "Visit Us",
+    "getInTouch": "Get in Touch",
+    "contactInfo": "Contact Information",
+    "headOffice": "Head Office",
+    "branchOffice": "Branch Office",
+    "fax": "Fax",
+    "website": "Website",
+    "socialMedia": "Social Media",
+    "facebook": "Facebook",
+    "twitter": "Twitter",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "youtube": "YouTube",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "mapDirections": "Get Directions",
+    "contactForm": "Contact Form",
+    "quickContact": "Quick Contact",
+    "emergencyContact": "Emergency Contact",
+    "generalInquiry": "General Inquiry",
+    "supportRequest": "Support Request",
+    "feedback": "Feedback",
+    "complaint": "Complaint",
+    "partnership": "Partnership",
+    "mediaInquiry": "Media Inquiry",
+    "volunteerInquiry": "Volunteer Inquiry",
+    "donationInquiry": "Donation Inquiry"
   },
   "volunteer": {
     "subtitle": "give your hand",
@@ -326,12 +461,12 @@
     "email": "E-mail",
     "city": "City",
     "submit": "submit now",
-    "checkboxLabel": "I agree to the terms and conditions and privacy policy of Mission Mind Organization.",
+    "checkboxLabel": "I agree to terms and conditions and privacy policy of Mission Mind Organization.",
     "successMessage": "Thanks for your Email"
   },
   "footer": {
-    "logoAlt": "Mission Mind Organization MMO footer logo",
-    "description": "Mission Mind Organization (MMO) is dedicated to empowering communities and building futures in Afghanistan. We work towards creating positive change and supporting those in need through various charitable initiatives and community development programs.",
+    "logoAlt": "Mission Mind Organization footer logo",
+    "description": "Mission Mind Organization is dedicated to empowering communities and building futures in Afghanistan. We work towards creating positive change and supporting those in need through various charitable initiatives and community development programs.",
     "quickLinks": "quick links",
     "supportForums": "support forums",
     "faqHelpCenter": "faq & help center",
@@ -367,9 +502,15 @@
   "whatWeDo": {
     "pageTitle": "What We Do",
     "breadcrumb": "what-we-do",
-    "intro": "Mission Mind Organization (MMO) is a leading humanitarian organization working across Afghanistan to provide essential services and support to vulnerable communities. Our programs span multiple sectors and reach communities in 15 provinces.",
+    "intro": "Mission Mind Organization is a leading humanitarian organization working across Afghanistan to provide essential services and support to vulnerable communities. Our programs span multiple sectors and reach communities in 15 provinces.",
     "focusAreas": {
+      "keywords": "NGO focus areas Afghanistan, education programs Afghanistan, WASH projects Afghanistan, food security Afghanistan",
       "title": "Our Focus Areas",
+      "intro": "Organization focuses on key areas to create sustainable impact in communities across Afghanistan.",
+      "seoTitle": "Focus Areas - Organization",
+      "seoDescription": "Learn about Organization's focus areas including Education, WASH, Nutrition, Livelihood, GBV Protection, Food Security, and Agriculture.",
+      "cardLead": "Learn about our key focus areas including Education, WASH, Nutrition, Livelihood, GBV Protection, Food Security, and Agriculture.",
+      "noFocusAreasFound": "No focus areas found",
       "education": {
         "title": "Education",
         "description": "Community-based education programs, literacy initiatives, and educational infrastructure development."
@@ -405,6 +546,12 @@
     },
     "geographicCoverage": {
       "title": "Our Geographic Coverage",
+      "intro": "Our programs are implemented across multiple provinces in Afghanistan to maximize impact and reach.",
+      "listLead": "Mission Mind Organization operates in the following provinces across Afghanistan:",
+      "noData": "No geographic data found",
+      "seoTitle": "Geographic Coverage - Mission Mind Organization",
+      "seoDescription": "Discover the provinces across Afghanistan where Mission Mind Organization implements its humanitarian programs and initiatives.",
+      "keywords": "NGO geographic coverage Afghanistan, humanitarian programs Afghanistan, NGO provinces Afghanistan",
       "description": "We operate programs across 15 provinces in Afghanistan, reaching both urban and rural communities:",
       "provinces": {
         "kabul": "Kabul",
@@ -422,36 +569,6 @@
         "kapisa": "Kapisa",
         "logar": "Logar",
         "wardak": "Wardak"
-      }
-    }
-  },
-  "programs": {
-    "breadcrumb": "programs",
-    "sitc": {
-      "pageTitle": "SITC Program",
-      "subtitle": "Stay In The Country - Education Initiative",
-      "description": "The SITC (Stay In The Country) program is a comprehensive education initiative designed to provide quality community-based education to children and youth in Afghanistan. Our program focuses on building educational infrastructure and supporting communities to ensure sustainable access to education.",
-      "objectives": {
-        "title": "Program Objectives",
-        "items": {
-          "1": "Provide access to quality education in underserved communities",
-          "2": "Build and strengthen educational infrastructure",
-          "3": "Support community-based learning centers",
-          "4": "Train and empower local educators",
-          "5": "Promote literacy and numeracy skills"
-        }
-      },
-      "impact": {
-        "title": "Program Impact",
-        "description": "Through the SITC program, we have established multiple community learning centers across Afghanistan, providing educational opportunities to thousands of children who otherwise would not have access to formal education."
-      },
-      "targetBeneficiaries": {
-        "title": "Target Beneficiaries",
-        "description": "The program primarily targets children and youth aged 6-18 in rural and underserved areas of Afghanistan, with special focus on girls' education."
-      },
-      "howToSupport": {
-        "title": "How to Support",
-        "description": "You can support the SITC program through donations, volunteering, or partnering with us. Contact us to learn more about how you can contribute to education initiatives in Afghanistan."
       }
     }
   },
@@ -543,7 +660,6 @@
     "views": "Views",
     "newsUpdated": "News updated successfully",
     "newsCreated": "News created successfully",
-    "edit": "Edit",
     "name": "Name",
     "startDate": "Start Date",
     "active": "Active",
@@ -556,7 +672,6 @@
     "englishDescription": "English Description",
     "dariDescription": "Dari Description",
     "pashtoDescription": "Pashto Description",
-    "createProgram": "Create Program",
     "editProgram": "Edit Program",
     "programUpdated": "Program updated successfully",
     "programCreated": "Program created successfully",
@@ -621,9 +736,6 @@
     "englishAnswer": "English Answer",
     "dariAnswer": "Dari Answer",
     "pashtoAnswer": "Pashto Answer",
-    "englishDescription": "English Description",
-    "dariDescription": "Dari Description",
-    "pashtoDescription": "Pashto Description",
     "createPolicy": "Create Policy",
     "editPolicy": "Edit Policy",
     "policyUpdated": "Policy updated successfully",
@@ -696,6 +808,177 @@
     "failedToSaveAnnualReport": "Failed to save annual report",
     "deleteAnnualReportConfirm": "Are you sure you want to delete this annual report?",
     "noAnnualReportsFound": "No annual reports found"
+  },
+  "complaintsPage": {
+    "validation": {
+      "nameRequired": "Your name is required",
+      "nameLength": "Name must be between 2 and 100 characters",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email address",
+      "typeRequired": "Please select a type",
+      "subjectRequired": "Subject is required",
+      "subjectMin": "Subject must be at least 5 characters",
+      "subjectMax": "Subject must be at most 150 characters",
+      "messageRequired": "Message is required",
+      "messageMin": "Message must be at least 20 characters",
+      "messageMax": "Message must be at most 2000 characters",
+      "honeypotDetected": "Spam detected. If you are human, please leave the hidden field empty.",
+      "tooFast": "You are submitting too fast. Please wait a few seconds and try again.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "metaTitle": "Complaints & Feedback - Organization",
+    "metaDescription": "Submit complaints or feedback to Organization. We value your input and are committed to addressing your concerns.",
+    "title": "Complaints & Feedback",
+    "breadcrumb": "complaints-feedback",
+    "heading": "Complaints & Feedback Mechanism",
+    "intro": "We value your feedback and are committed to addressing your concerns. Please use this form to submit complaints, suggestions, or feedback.",
+    "form": {
+      "name": "Your Name",
+      "namePlaceholder": "Enter your name",
+      "email": "Email Address",
+      "emailPlaceholder": "Enter your email address",
+      "type": "Type",
+      "typeOptions": {
+        "feedback": "Feedback",
+        "complaint": "Complaint",
+        "suggestion": "Suggestion",
+        "other": "Other"
+      },
+      "subject": "Subject",
+      "subjectPlaceholder": "Enter a subject",
+      "message": "Message",
+      "messagePlaceholder": "Please provide details...",
+      "submit": "Submit"
+    },
+    "success": "Thank you for your feedback. We will review and respond soon."
+  },
+  "validation": {},
+  "ethicsCompliancePage": {
+    "breadcrumb": "ethics-compliance",
+    "title": "Ethics & Compliance",
+    "metaTitle": "Ethics & Compliance - Organization",
+    "metaDescription": "Organization's commitment to ethics, transparency, and compliance. Learn about our ethical standards and compliance policies.",
+    "commitment": {
+      "title": "Our Commitment",
+      "body": "Organization is committed to maintaining the highest standards of ethics, integrity, and compliance in all our operations. We operate with transparency and accountability."
+    },
+    "codeOfConduct": {
+      "title": "Code of Conduct",
+      "intro": "Our code of conduct includes:",
+      "items": [
+        "Integrity and honesty in all dealings",
+        "Respect for human rights and dignity",
+        "Transparency in financial management",
+        "Accountability to stakeholders",
+        "Compliance with all applicable laws and regulations"
+      ]
+    },
+    "transparency": {
+      "title": "Transparency & Accountability",
+      "body": "We maintain transparency through regular reporting, financial audits, and open communication with stakeholders."
+    },
+    "compliance": {
+      "title": "Compliance Framework",
+      "body": "Mission Mind Organization adheres to all applicable laws and regulations in Afghanistan, including those related to NGO operations, financial management, and humanitarian work."
+    },
+    "reporting": {
+      "title": "Reporting Concerns",
+      "body": "If you have concerns about ethics or compliance, please contact us through our complaints and feedback mechanism."
+    }
+  },
+  "programStay": {
+    "metaTitle": "Stay In Afghanistan Program - Mission Mind Organization | Reintegration Support",
+    "metaDescription": "Stay In Afghanistan program by Mission Mind Organization provides support and reintegration services for returnees and IDPs in Afghanistan.",
+    "metaKeywords": "Stay In Afghanistan program support, Stay In Afghanistan reintegration programs, Stay In Afghanistan program Mission Mind Organization",
+    "title": "Stay In Afghanistan Program",
+    "subtitle": "Reintegration & Support Services",
+    "intro": "The Stay In Afghanistan program provides comprehensive support services for returnees, internally displaced persons (IDPs), and vulnerable populations seeking to rebuild their lives in Afghanistan. The program focuses on facilitating successful reintegration and providing essential support services.",
+    "objectivesTitle": "Program Objectives",
+    "objectives": [
+      "Support successful reintegration of returnees and IDPs",
+      "Provide essential services and assistance",
+      "Facilitate access to housing and basic needs",
+      "Support access to education and healthcare",
+      "Promote social cohesion and community integration"
+    ],
+    "servicesTitle": "Services Provided",
+    "services": [
+      "Temporary shelter and housing support",
+      "Emergency assistance (food, non-food items)",
+      "Education and training opportunities",
+      "Healthcare referrals and support",
+      "Legal assistance and documentation support",
+      "Psychosocial support services"
+    ],
+    "reachTitle": "Program Reach",
+    "reachBody": "The Stay In Afghanistan program operates in multiple provinces across Afghanistan, providing critical support to thousands of families and individuals in need of reintegration assistance.",
+    "partnershipsTitle": "Partnerships",
+    "partnershipsBody": "We work closely with UN agencies, government institutions, and other humanitarian organizations to coordinate support services and ensure comprehensive assistance for program beneficiaries."
+  },
+  "partners": {
+    "tag": "Our Partners",
+    "title": "Trusted By Organizations",
+    "subtitle": "Working together with local and global partners to deliver sustainable impact.",
+    "loading": "Loading partners...",
+    "noPartners": "No partners to display.",
+    "ariaLabel": "Partners",
+    "visitWebsite": "Visit website of"
+  },
+  "gallery": {
+    "view": "View",
+    "title": "Gallery",
+    "metaTitle": "Gallery - Mission Mind Organization | Photos & Videos",
+    "metaDescription": "View Mission Mind Organization gallery - photos and videos from our programs and activities across Afghanistan.",
+    "metaKeywords": "Mission Mind Organization gallery photos videos, Mission Mind Organization gallery Afghanistan",
+    "prev": "Prev",
+    "next": "Next",
+    "loading": "Loading...",
+    "loadMore": "Load More",
+    "all": "All",
+    "noItems": "No gallery items found",
+    "causes": "Causes",
+    "event": "Event",
+    "donation": "Donation",
+    "close": "Close",
+    "imageNotFound": "Image not found"
+  },
+  "cookies": {
+    "bannerTitle": "We use cookies",
+    "bannerText": "This website uses cookies to enhance your browsing experience and analyze website traffic.",
+    "learnMore": "Learn more",
+    "necessaryOnly": "Necessary Only",
+    "customize": "Customize",
+    "acceptAll": "Accept All",
+    "saved": "Cookie preferences saved",
+    "savedAll": "All cookie preferences saved successfully!",
+    "pageTitle": "Cookie Settings",
+    "pageLead": "Manage your cookie preferences. You can enable or disable different types of cookies below.",
+    "necessaryTitle": "Necessary Cookies",
+    "necessaryDesc": "These cookies are essential for the website to function properly. They cannot be disabled.",
+    "analyticsTitle": "Analytics Cookies",
+    "analyticsDesc": "These cookies help us understand how visitors interact with our website by collecting and reporting information anonymously.",
+    "marketingTitle": "Marketing Cookies",
+    "marketingDesc": "These cookies are used to deliver advertisements and track campaign performance.",
+    "functionalTitle": "Functional Cookies",
+    "functionalDesc": "These cookies enable enhanced functionality and personalization, such as remembering your language preference.",
+    "savePreferences": "Save Preferences"
+  },
+  "certificates": {
+    "pageTitle": "Graduate Certificates",
+    "pageDescription": "View certificates awarded to graduates of MMO programs",
+    "breadcrumb": "Graduate Certificates",
+    "title": "Graduate Certificates",
+    "description": "Certificates awarded to program graduates recognizing their achievements and skills",
+    "searchPlaceholder": "Search certificates...",
+    "recipient": "Recipient",
+    "program": "Program",
+    "date": "Date",
+    "viewCertificate": "View Certificate",
+    "noResults": "No certificates found matching your criteria.",
+    "allCategories": "All Categories",
+    "leadership": "Leadership",
+    "vocationalTraining": "Vocational Training",
+    "health": "Health",
+    "education": "Education"
   }
 }
-

@@ -7,6 +7,7 @@ import SearchWidget from '../others/SearchWidget';
 import CategoriesWidget from '../widgets/CategoriesWidget';
 import RecentPostWidget from '../widgets/RecentPostWidget';
 import TagsWidget from '../widgets/TagsWidget';
+import { IMAGE_BASE_URL } from '../../config/api.config';
 
 const BlogDetailsContent = () => {
     return (
@@ -18,7 +19,7 @@ const BlogDetailsContent = () => {
                             <div className="media">
                                 <div className="single-post">
                                     <div className="blog-classic-img">
-                                        <img src="/img/blog/blog-classic-1.jpg" alt="Mission Mind Organization blog post education program Afghanistan" />
+                                        <img src={`${IMAGE_BASE_URL}/blog/blog-classic-1.jpg`} alt="Mission Mind Organization blog post education program Afghanistan" />
                                     </div>
                                     <div className="media-body">
                                         <div className="single-post-text">

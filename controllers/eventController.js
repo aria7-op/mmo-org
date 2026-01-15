@@ -1,59 +1,121 @@
 import eventModel from '../models/eventModel.js';
 import mongoose from 'mongoose';
 
-import { uploadSingle, uploadMultiple, uploadFields, handleUploadError, getImagePath } from '../middleware/imageUpload.js';
+import { uploadSingle, uploadMultiple, uploadFields, handleUploadError, getImagePath, setCollectionName } from '../middleware/imageUpload.js';
+import upload from '../middleware/imageUpload.js';
 import { deleteImage } from '../utils/imageUtils.js';
 import { findContentBySlug, getLocalizedText, createSlug } from '../utils/slugUtils.js';
 export const getAllEvents = async (req, res) => {
-    try{
-        // Get pagination parameters from query
-        const page = parseInt(req.query.page) || 1;
-        const limit = parseInt(req.query.limit) || 6;
-        const status = req.query.status; // 'upcoming', 'past', 'ongoing', or undefined for all
+    try {
+        // Pagination
+        const page = Math.max(parseInt(req.query.page) || 1, 1);
+        const limit = Math.max(parseInt(req.query.limit) || 20, 1);
         const skip = (page - 1) * limit;
 
-        // Build query based on status filter
-        let query = {};
-        if (status) {
+        // Filters from query
+        const {
+            status = 'all',
+            search = '',
+            category = 'all',
+            featured = 'all',
+            startDate = '',
+            endDate = ''
+        } = req.query;
+
+        // Build query
+        const query = {};
+
+        // Status filter
+        if (status && status !== 'all') {
             if (status === 'upcoming') {
-                query = {
-                    $or: [
-                        { status: 'upcoming' },
-                        { status: 'ongoing' },
-                        { 
-                            eventDate: { $gte: new Date() },
-                            status: { $ne: 'past' }
-                        }
-                    ]
-                };
+                query.$or = [
+                    { status: 'upcoming' },
+                    { status: 'ongoing' },
+                    { eventDate: { $gte: new Date() }, status: { $ne: 'past' } }
+                ];
             } else if (status === 'past') {
-                query = {
-                    $or: [
-                        { status: 'past' },
-                        { 
-                            eventDate: { $lt: new Date() },
-                            status: { $ne: 'upcoming' }
-                        }
-                    ]
-                };
+                query.$or = [
+                    { status: 'past' },
+                    { eventDate: { $lt: new Date() }, status: { $ne: 'upcoming' } }
+                ];
             } else {
-                query = { status: status };
+                // exact match for provided status (e.g., ongoing, cancelled)
+                query.status = status;
             }
         }
 
-        // Get total count for pagination
-        const totalItems = await eventModel.countDocuments(query);
-        const totalPages = Math.ceil(totalItems / limit);
+        // Featured filter
+        if (featured && featured !== 'all') {
+            if (featured === 'true' || featured === true) query.featured = true;
+            else if (featured === 'false' || featured === false) query.featured = false;
+        }
 
-        // Get paginated data
+        // Category filter maps to eventType (multi-lingual)
+        if (category && category !== 'all') {
+            const catRegex = new RegExp(category, 'i');
+            query.$or = (query.$or || []).concat([
+                { 'eventType.en': { $regex: catRegex } },
+                { 'eventType.per': { $regex: catRegex } },
+                { 'eventType.ps': { $regex: catRegex } }
+            ]);
+        }
+
+        // Date range filter
+        const dateRange = {};
+        if (startDate) {
+            const sd = new Date(startDate);
+            if (!isNaN(sd)) dateRange.$gte = sd;
+        }
+        if (endDate) {
+            // include end of day
+            const ed = new Date(endDate);
+            if (!isNaN(ed)) ed.setHours(23, 59, 59, 999);
+            if (!isNaN(ed)) dateRange.$lte = ed;
+        }
+        if (Object.keys(dateRange).length) {
+            const dateOr = [
+                { eventDate: dateRange },
+                { endDate: dateRange },
+                { startTime: dateRange },
+                { endTime: dateRange }
+            ];
+            query.$or = (query.$or || []).concat(dateOr);
+        }
+
+        // Text search across key fields
+        if (search && String(search).trim() !== '') {
+            const escaped = String(search).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(escaped, 'i');
+            const searchOr = [
+                { 'title.en': { $regex: regex } },
+                { 'title.per': { $regex: regex } },
+                { 'title.ps': { $regex: regex } },
+                { 'description.en': { $regex: regex } },
+                { 'description.per': { $regex: regex } },
+                { 'description.ps': { $regex: regex } },
+                { 'location.en': { $regex: regex } },
+                { 'location.per': { $regex: regex } },
+                { 'location.ps': { $regex: regex } },
+                { 'organizeBy.en': { $regex: regex } },
+                { 'organizeBy.per': { $regex: regex } },
+                { 'organizeBy.ps': { $regex: regex } }
+            ];
+            query.$or = (query.$or || []).concat(searchOr);
+        }
+
+        // If $or got added but we also have other top-level filters, ensure they AND together
+        // Mongo will AND top-level fields with $or automatically (implicit AND), so no special handling needed.
+
+        // Count and fetch
+        const totalItems = await eventModel.countDocuments(query);
+        const totalPages = Math.ceil(totalItems / limit) || 0;
+
         const getEventData = await eventModel.find(query)
             .sort({ createdAt: -1 })
             .skip(skip)
             .limit(limit);
 
-        console.log('Fetched events from database:', JSON.stringify(getEventData, null, 2));
-        
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
             data: getEventData,
             pagination: {
@@ -66,9 +128,8 @@ export const getAllEvents = async (req, res) => {
             },
             message: 'Event data fetched successfully'
         });
-    } 
-    catch(error){
-        res.status(500).json({
+    } catch (error) {
+        return res.status(500).json({
             success: false,
             message: 'failed to fetch event from database',
             error: error.message
@@ -78,10 +139,11 @@ export const getAllEvents = async (req, res) => {
 
 export const postEvent = async (req, res) => {
     try {
-        // Handle image upload
+        // Handle image upload - support both 'image' and 'imageFile' field names
         let imageData = null;
         let imagesData = [];
         
+        // Check for single file upload (backward compatibility)
         if (req.file) {
             imageData = {
                 url: getImagePath('events', req.file.filename),
@@ -92,29 +154,42 @@ export const postEvent = async (req, res) => {
             };
         }
         
-        if (req.files) {
-            if (Array.isArray(req.files)) {
-                imagesData = req.files.map(file => ({
+        // Check for files from upload.any() - files come as an array
+        if (req.files && Array.isArray(req.files) && req.files.length > 0) {
+            // upload.any() puts all files in req.files as an array
+            // Take the first file as the main image
+            const firstFile = req.files[0];
+            imageData = {
+                url: getImagePath('events', firstFile.filename),
+                filename: firstFile.filename,
+                originalName: firstFile.originalname,
+                size: firstFile.size,
+                mimetype: firstFile.mimetype
+            };
+            // Remaining files go to images array
+            if (req.files.length > 1) {
+                imagesData = req.files.slice(1).map(file => ({
                     url: getImagePath('events', file.filename),
                     filename: file.filename,
                     originalName: file.originalname,
                     size: file.size,
                     mimetype: file.mimetype
                 }));
-            } else {
-                // Handle multiple fields
-                Object.keys(req.files).forEach(fieldName => {
-                    const files = req.files[fieldName];
-                    if (Array.isArray(files)) {
-                        imagesData = files.map(file => ({
+            }
+        } else if (req.files && !Array.isArray(req.files)) {
+            // Handle object format (from uploadFields) - backward compatibility
+            // Check for 'image' field first, then 'imageFile', then any other field
+            const imageField = req.files['image'] || req.files['imageFile'] || 
+                              Object.values(req.files).find(files => Array.isArray(files) && files.length > 0);
+            if (imageField && Array.isArray(imageField) && imageField.length > 0) {
+                const file = imageField[0];
+                imageData = {
                             url: getImagePath('events', file.filename),
                             filename: file.filename,
                             originalName: file.originalname,
                             size: file.size,
                             mimetype: file.mimetype
-                        }));
-                    }
-                });
+                };
             }
         }
 
@@ -413,10 +488,11 @@ export const updateEvent = async (req, res) => {
             });
         }
 
-        // Handle image upload
+        // Handle image upload - support both 'image' and 'imageFile' field names
         let imageData = null;
         let imagesData = [];
         
+        // Check for single file upload (backward compatibility)
         if (req.file) {
             // Delete old image if it exists
             if (existingData.image && existingData.image.url) {
@@ -432,7 +508,12 @@ export const updateEvent = async (req, res) => {
             };
         }
         
-        if (req.files) {
+        // Check for files from upload.any() - files come as an array
+        if (req.files && Array.isArray(req.files) && req.files.length > 0) {
+            // Delete old image if it exists
+            if (existingData.image && existingData.image.url) {
+                deleteImage(existingData.image.url);
+            }
             // Delete old images if they exist
             if (existingData.images && Array.isArray(existingData.images)) {
                 existingData.images.forEach(img => {
@@ -440,14 +521,50 @@ export const updateEvent = async (req, res) => {
                 });
             }
             
-            if (Array.isArray(req.files)) {
-                imagesData = req.files.map(file => ({
+            // upload.any() puts all files in req.files as an array
+            // Take the first file as the main image
+            const firstFile = req.files[0];
+            imageData = {
+                url: getImagePath('events', firstFile.filename),
+                filename: firstFile.filename,
+                originalName: firstFile.originalname,
+                size: firstFile.size,
+                mimetype: firstFile.mimetype
+            };
+            // Remaining files go to images array
+            if (req.files.length > 1) {
+                imagesData = req.files.slice(1).map(file => ({
                     url: getImagePath('events', file.filename),
                     filename: file.filename,
                     originalName: file.originalname,
                     size: file.size,
                     mimetype: file.mimetype
                 }));
+            }
+        } else if (req.files && !Array.isArray(req.files)) {
+            // Handle object format (from uploadFields) - backward compatibility
+            // Delete old images if they exist
+            if (existingData.images && Array.isArray(existingData.images)) {
+                existingData.images.forEach(img => {
+                    if (img.url) deleteImage(img.url);
+                });
+            }
+            // Check for 'image' field first, then 'imageFile', then any other field
+            const imageField = req.files['image'] || req.files['imageFile'] || 
+                              Object.values(req.files).find(files => Array.isArray(files) && files.length > 0);
+            if (imageField && Array.isArray(imageField) && imageField.length > 0) {
+                // Delete old image if it exists
+                if (existingData.image && existingData.image.url) {
+                    deleteImage(existingData.image.url);
+                }
+                const file = imageField[0];
+                imageData = {
+                    url: getImagePath('events', file.filename),
+                    filename: file.filename,
+                    originalName: file.originalname,
+                    size: file.size,
+                    mimetype: file.mimetype
+                };
             }
         }
 
@@ -738,5 +855,10 @@ export const incrementEventShare = async (req, res) => {
 };
 
 // Export upload middleware for this controller
-export const uploadEventsImage = uploadSingle('image', 'events');
+// Accept any field name for maximum compatibility with admin panel
+// Use upload.any() to accept files from any field name (image, imageFile, etc.)
+export const uploadEventsImage = [
+  setCollectionName('events'),
+  upload.any() // Accept any field name - handles 'image', 'imageFile', or any other name
+];
 export const handleEventsUploadError = handleUploadError;

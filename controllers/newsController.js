@@ -47,39 +47,130 @@ export const updateNewsStatus = async (req, res) => {
 };
 export const getAllNews = async(req, res) => {
     try{
-        // Get pagination parameters from query
-        const page = parseInt(req.query.page) || 1;
-        const limit = parseInt(req.query.limit) || 6;
-        const skip = (page - 1) * limit;
+        // Extract query parameters for filtering
+        const {
+            page = 1,
+            limit = 20,
+            status,
+            search,
+            category,
+            featured,
+            startDate,
+            endDate,
+            ageGroup,
+            sortBy = 'createdAt',
+            sortOrder = 'desc'
+        } = req.query;
 
-        // Get total count for pagination - count all news (admin panel needs to see all statuses)
-        const totalItems = await newsModel.countDocuments({});
-        const totalPages = Math.ceil(totalItems / limit);
+        // Build filter object
+        let filter = {};
+        let orConditions = [];
+        
+        // Status filter
+        if (status && status !== 'all') {
+            // Database stores status as capitalized (Published, Draft, Archived)
+            const capitalizedStatus = status.charAt(0).toUpperCase() + status.slice(1).toLowerCase();
+            filter.status = capitalizedStatus;
+            console.log('Status filter applied:', { original: status, capitalized: capitalizedStatus, filter });
+        }
+        
+        // Category filter
+        if (category && category !== 'all') {
+            const capitalizedCategory = category.charAt(0).toUpperCase() + category.slice(1).toLowerCase();
+            orConditions.push(
+                { 'category.en': capitalizedCategory },
+                { 'category.per': capitalizedCategory },
+                { 'category.ps': capitalizedCategory }
+            );
+            console.log('Category filter applied:', { original: category, capitalized: capitalizedCategory });
+        }
+        
+        // Featured filter
+        if (featured === 'true') {
+            filter.featured = true;
+        } else if (featured === 'false') {
+            filter.featured = false;
+        }
+        
+        // Age group filter
+        if (ageGroup && ageGroup !== 'all') {
+            filter.targetAgeGroup = ageGroup;
+        }
+        
+        // Date range filter
+        if (startDate || endDate) {
+            filter.createdAt = {};
+            if (startDate) {
+                filter.createdAt.$gte = new Date(startDate);
+            }
+            if (endDate) {
+                filter.createdAt.$lte = new Date(endDate);
+            }
+        }
+        
+        // Search filter (search in title and content)
+        if (search) {
+            orConditions.push(
+                { 'title.en': { $regex: search, $options: 'i' } },
+                { 'title.dr': { $regex: search, $options: 'i' } },
+                { 'title.ps': { $regex: search, $options: 'i' } },
+                { 'content.en': { $regex: search, $options: 'i' } },
+                { 'content.dr': { $regex: search, $options: 'i' } },
+                { 'content.ps': { $regex: search, $options: 'i' } },
+                { 'summary.en': { $regex: search, $options: 'i' } },
+                { 'summary.dr': { $regex: search, $options: 'i' } },
+                { 'summary.ps': { $regex: search, $options: 'i' } }
+            );
+        }
 
-        // Get paginated data - show all news (admin panel needs to see all statuses)
-        const getNewData = await newsModel.find({})
-            .sort({ createdAt: -1 })
-            .skip(skip)
-            .limit(limit);
+        // Apply OR conditions if any exist
+        if (orConditions.length > 0) {
+            filter.$or = orConditions;
+        }
 
-        console.log('Fetched news from database:', JSON.stringify(getNewData, null, 2));
+        // Pagination
+        const pageNum = parseInt(page);
+        const limitNum = parseInt(limit);
+        const skip = (pageNum - 1) * limitNum;
+
+        // Sort options
+        const sortOptions = {};
+        sortOptions[sortBy] = sortOrder === 'desc' ? -1 : 1;
+
+        // Execute query with pagination
+        console.log('Final filter object:', JSON.stringify(filter, null, 2));
+        const [news, totalCount] = await Promise.all([
+            newsModel.find(filter)
+                .sort(sortOptions)
+                .skip(skip)
+                .limit(limitNum)
+                .exec(),
+            newsModel.countDocuments(filter)
+        ]);
+
+        // Calculate pagination info
+        const totalPages = Math.ceil(totalCount / limitNum);
+        const pagination = {
+            current: pageNum,
+            pages: totalPages,
+            total: totalCount,
+            limit: limitNum,
+            hasNext: pageNum < totalPages,
+            hasPrev: pageNum > 1
+        };
+
+        console.log('Fetched news from database:', JSON.stringify(news, null, 2));
         
         res.status(200).json({
             success: true,
-            data: getNewData,
-            pagination: {
-                totalItems,
-                totalPages,
-                currentPage: page,
-                itemsPerPage: limit,
-                hasNextPage: page < totalPages,
-                hasPrevPage: page > 1
-            },
+            data: news,
+            pagination,
             message: 'News data fetched successfully'
         });
     }
     catch(err)
     {
+        console.error('Error in getAllNews:', err);
         res.status(500).json({
             success: false,
             message: 'failed to fetch news data',

@@ -19,7 +19,7 @@ const suspiciousEventSchema = new mongoose.Schema(
 const deviceSecuritySchema = new mongoose.Schema(
   {
     deviceId: { type: String, required: true, index: true },
-    hardwareSerial: { type: String, required: true, index: true },
+    hardwareSerial: { type: String, required: true }, // index removed to avoid duplicate with schema.index
     browserFingerprint: { type: String, required: true },
     deviceModel: { type: String, default: 'Unknown' },
     deviceSerial: { type: String, default: 'Not provided' },

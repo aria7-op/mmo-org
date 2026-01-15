@@ -67,6 +67,7 @@ export const requireAuth = async (req, res, next) => {
         // SECURITY: Require JWT_SECRET to be set - no default fallback
         if (!process.env.JWT_SECRET) {
             console.error('❌ JWT_SECRET is not set in environment variables. Authentication will fail.');
+            console.error('Auth error context', { path: req.originalUrl, method: req.method, hasAuthHeader: !!req.headers.authorization });
             return res.status(500).json({
                 success: false,
                 message: 'Server configuration error'

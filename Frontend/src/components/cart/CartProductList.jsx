@@ -1,5 +1,6 @@
 import React from 'react';
 import { HashLink as Link } from 'react-router-hash-link';
+import { IMAGE_BASE_URL } from '../../config/api.config';
 
 const CartProductList = () => {
     return (
@@ -20,7 +21,7 @@ const CartProductList = () => {
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td className="product-img"><Link to="#"><img src="/img/cart/cart-img-1.png" alt="cartThumb1" /></Link></td>
+                                    <td className="product-img"><Link to="#"><img src={`${IMAGE_BASE_URL}/cart/cart-img-1.png`} alt="cartThumb1" /></Link></td>
                                     <td className="product-name">
                                         <Link to="#">Mug</Link>
                                     </td>
@@ -32,7 +33,7 @@ const CartProductList = () => {
                                     <td className="product-delete"><Link to="#">×</Link></td>
                                 </tr>
                                 <tr>
-                                    <td className="product-img"><Link to="#"><img src="/img/cart/cart-img-2.png" alt="cartThumb2" /></Link></td>
+                                    <td className="product-img"><Link to="#"><img src={`${IMAGE_BASE_URL}/cart/cart-img-2.png`} alt="cartThumb2" /></Link></td>
                                     <td className="product-name">
                                         <Link to="#">Bag</Link>
                                     </td>

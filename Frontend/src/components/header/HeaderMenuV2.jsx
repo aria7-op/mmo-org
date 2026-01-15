@@ -1,8 +1,9 @@
 import React from 'react';
 import MainMenu from './MainMenu';
-import { HashLink as Link } from 'react-router-hash-link';
+import { Link } from 'react-router-dom';
 import MenuSearch from './MenuSearch';
 import OffCanvasMenu from './OffCanvasMenu';
+import { IMAGE_BASE_URL } from '../../config/api.config';
 
 const HeaderMenuV2 = () => {
     return (
@@ -12,7 +13,7 @@ const HeaderMenuV2 = () => {
                     <div className="row align-items-center">
                         <div className="col-2">
                             <div className="home2-logo logo d-none d-lg-block">
-                                <Link to="/#"><img src="/img/logo/logo.png" alt="logo" /></Link>
+                                <Link to="/"><img src={`${IMAGE_BASE_URL}/logo/logo.png`} alt="logo" /></Link>
                             </div>
                         </div>
                         <div className="col-10">

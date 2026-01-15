@@ -20,7 +20,7 @@ const auditLogSchema = new Schema(
         action: {
             type: String,
             required: false,
-            enum: ['CREATE', 'UPDATE', 'DELETE', 'LOGIN', 'LOGOUT', 'FAILED_LOGIN', 'BULK_UPDATE', 'EXPORT', 'IMPORT', 'VIEW', 'SEARCH', 'APPROVE', 'REJECT', 'ACCEPT']
+            enum: ['CREATE', 'UPDATE', 'DELETE', 'LOGIN', 'LOGOUT', 'FAILED_LOGIN', 'BULK_UPDATE', 'EXPORT', 'IMPORT', 'VIEW', 'SEARCH', 'APPROVE', 'REJECT', 'ACCEPT', 'UNKNOWN']
         },
         resource: {
             type: String,
