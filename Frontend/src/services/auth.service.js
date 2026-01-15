@@ -163,5 +163,24 @@ export const getDashboardStats = async () => {
   }
 };
 
-
-
+/**
+ * Trigger server-side backfill for Focus Areas status fields (admin-only)
+ * @param {string|null} token - Auth token (optional; will send if provided)
+ * @returns {Promise<object>} - API response
+ */
+export const backfillFocusAreasStatus = async (token = null) => {
+  try {
+    const response = await post(
+      API_ENDPOINTS.FOCUS_AREAS_BACKFILL_STATUS,
+      {},
+      {
+        headers: {
+          Authorization: token ? `Bearer ${token}` : undefined,
+        },
+      }
+    );
+    return response;
+  } catch (error) {
+    throw error;
+  }
+};

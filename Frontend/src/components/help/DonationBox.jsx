@@ -2,14 +2,16 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
+import { IMAGE_BASE_URL } from '../../config/api.config';
+
 const DonationBox = () => {
     const { t, i18n } = useTranslation();
     const isRTL = i18n.language === 'dr' || i18n.language === 'ps';
-    
+
     return (
         <>
             <div className={`donate-box ${isRTL ? 'rtl-direction' : ''}`} style={{ direction: isRTL ? 'rtl' : 'ltr' }}>
-                <img src="/img/help/acdo-help-1.jpg" alt={t('homepage.donationBox.title')} />
+                <img src={`${IMAGE_BASE_URL}/help/acdo-help-1.jpg`} alt={t('homepage.donationBox.title')} />
                 <div className="donate-box-inner">
                     <div className="donate-box-text">
                         <h2>{t('homepage.donationBox.title')}</h2>

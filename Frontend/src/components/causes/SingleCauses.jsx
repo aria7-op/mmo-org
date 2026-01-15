@@ -1,47 +1,119 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { formatMultilingualContent, getImageUrlFromObject } from '../../utils/apiUtils';
 
 const SingleCauses = ({ cause }) => {
     const { t, i18n } = useTranslation();
     const isRTL = i18n.language === 'dr' || i18n.language === 'ps';
-    const { thumb, currentValue, minimumValue, maximumValue, width, count, id, raised, goal, title: causeTitle, text: causeText } = cause;
-    
-    // Get translation for this specific cause, fallback to cause data if translation doesn't exist
-    const translatedTitle = t(`homepage.recentCauses.causes.${id}.title`, { defaultValue: '' });
-    const translatedText = t(`homepage.recentCauses.causes.${id}.text`, { defaultValue: '' });
-    const title = translatedTitle || causeTitle || `Project ${id}`;
-    const text = translatedText || causeText || 'Project description';
+
+    // Dynamic properties from API (Program object)
+    // cause: { _id, slug, name, shortDescription, heroImage, status }
+    const { _id, slug, name, shortDescription, heroImage } = cause;
+
+    const title = formatMultilingualContent(name);
+    const description = formatMultilingualContent(shortDescription);
+    const thumbnailUrl = getImageUrlFromObject(heroImage);
+
+    // Standard routing for programs
+    const programLink = `/programs/${slug || _id}`;
 
     return (
-        <>
-            <div className={`single-causes ${isRTL ? 'rtl-direction' : ''}`} style={{ direction: isRTL ? 'rtl' : 'ltr' }}>
-                <div className="causes-thumb">
-                    <img src={`img/causes/${thumb}`} alt={`${title} program MMO Afghanistan`} />
-                    <div className="causes-thumb-overlay">
-                        <div className="fund-progress-bar">
-                            <div className="progress fund-progress">
-                                <div className="progress-bar fund-bar" role="progressbar" aria-valuenow={currentValue} aria-valuemin={minimumValue} aria-valuemax={maximumValue} style={{ width: width }}>
-                                </div>
-                            </div>
-                            <span className="progres_count">{count}%</span>
-                        </div>
-                    </div>
-                </div>
-                <div className="single-causes-text">
-                    <h2><Link to="/cause-details">{title}</Link></h2>
-                    <p>{text}</p>
-                    <div className="causes-fund">
-                        <span className="raised">{t('homepage.recentCauses.raised')} ${raised}</span>
-                        <span className="goal">{t('homepage.recentCauses.goal')} ${goal}</span>
-                    </div>
-                    <div className="causes-button">
-                        <span className="donate"><Link to="/donation">{t('homepage.recentCauses.donate')} </Link></span>
-                        <span className="view_more"><Link to="/cause-details">{t('homepage.recentCauses.viewMore')} </Link></span>
-                    </div>
+        <div className={`single-causes ${isRTL ? 'rtl-direction' : ''}`} style={{
+            direction: isRTL ? 'rtl' : 'ltr',
+            background: '#fff',
+            borderRadius: '15px',
+            overflow: 'hidden',
+            boxShadow: '0 10px 30px rgba(0,0,0,0.05)',
+            border: '1px solid rgba(0,0,0,0.03)',
+            height: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            transition: 'all 0.3s ease'
+        }}
+            onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-10px)';
+                e.currentTarget.style.boxShadow = '0 20px 40px rgba(15, 104, 187, 0.1)';
+            }}
+            onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 10px 30px rgba(0,0,0,0.05)';
+            }}>
+            <div className="causes-thumb" style={{
+                height: '220px',
+                overflow: 'hidden',
+                position: 'relative'
+            }}>
+                <img
+                    src={thumbnailUrl}
+                    alt={`${title} MMO Afghanistan`}
+                    style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        transition: 'transform 0.5s ease'
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.1)'}
+                    onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+                />
+            </div>
+
+            <div className="single-causes-text" style={{
+                padding: '25px',
+                flex: 1,
+                display: 'flex',
+                flexDirection: 'column'
+            }}>
+                <h2 style={{
+                    fontSize: '20px',
+                    fontWeight: '700',
+                    marginBottom: '15px',
+                    lineHeight: '1.4'
+                }}>
+                    <Link to={programLink} style={{
+                        color: '#292929',
+                        textDecoration: 'none',
+                        transition: 'color 0.3s'
+                    }}
+                        onMouseEnter={(e) => e.currentTarget.style.color = '#0f68bb'}
+                        onMouseLeave={(e) => e.currentTarget.style.color = '#292929'}>
+                        {title}
+                    </Link>
+                </h2>
+                <p style={{
+                    color: '#666',
+                    fontSize: '15px',
+                    lineHeight: '1.6',
+                    marginBottom: '20px',
+                    display: '-webkit-box',
+                    WebkitLineClamp: 3,
+                    WebkitBoxOrient: 'vertical',
+                    overflow: 'hidden'
+                }}>
+                    {description}
+                </p>
+
+                <div className="causes-button" style={{
+                    marginTop: 'auto',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between'
+                }}>
+                    <Link to={programLink} style={{
+                        fontSize: '14px',
+                        fontWeight: '700',
+                        color: '#0f68bb',
+                        textDecoration: 'none',
+                        display: 'flex',
+                        alignItems: 'center',
+                        textTransform: 'uppercase'
+                    }}>
+                        {t('homepage.recentCauses.viewMore', { defaultValue: 'Learn More' })}
+                        <i className={`fa ${isRTL ? 'fa-arrow-left me-2' : 'fa-arrow-right ms-2'}`}></i>
+                    </Link>
                 </div>
             </div>
-        </>
+        </div>
     );
 };
 

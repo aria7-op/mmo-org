@@ -9,7 +9,7 @@ const EventDetails = () => {
     return (
         <>
             <HeaderV1 />
-            <Breadcrumb pageTitle="event details" breadcrumb="event-details" />
+            <Breadcrumb pageTitle="event details" breadcrumb="event-details" pageName="/resources/news-events" />
             <EventDetailsContent />
             <Partner />
             <Footer />

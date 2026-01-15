@@ -1,8 +1,47 @@
 import teamMemberModel from '../models/teamMemberModel.js';
 import mongoose from 'mongoose';
-import { uploadSingle, handleUploadError, getImagePath } from '../middleware/imageUpload.js';
+import { uploadSingle, handleUploadError, getImagePath, uploadFields, setCollectionName, deleteImageFile } from '../middleware/imageUpload.js';
+import upload from '../middleware/imageUpload.js';
 import { deleteImage } from '../utils/imageUtils.js';
 import { findContentBySlug, getLocalizedText, createSlug } from '../utils/slugUtils.js';
+
+// Helper function to transform relative image URLs to full URLs
+const makeAbsoluteUrl = (url) => {
+    if (!url) return url;
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+        return url;
+    }
+    // Get base URL from environment or use default
+    const baseUrl = process.env.BACKEND_URL || 'https://backend.mmo.org.af';
+    return url.startsWith('/') ? `${baseUrl}${url}` : `${baseUrl}/${url}`;
+};
+
+// Transform team member image URLs in response
+const transformTeamMemberImages = (member) => {
+    if (!member) return member;
+    
+    const transformed = member.toObject ? member.toObject({ virtuals: true }) : member;
+    
+    // Transform image.url if it exists
+    if (transformed.image && transformed.image.url) {
+        transformed.image = {
+            ...transformed.image,
+            url: makeAbsoluteUrl(transformed.image.url)
+        };
+    }
+    
+    // Transform imageUrl if it exists
+    if (transformed.imageUrl) {
+        transformed.imageUrl = makeAbsoluteUrl(transformed.imageUrl);
+    }
+    
+    // Transform heroImage if it exists
+    if (transformed.heroImage) {
+        transformed.heroImage = makeAbsoluteUrl(transformed.heroImage);
+    }
+    
+    return transformed;
+};
 
 export const getTeamMembers = async (req, res) => {
     try {
@@ -52,7 +91,7 @@ export const getTeamMembers = async (req, res) => {
                     { 'department.en': { $regex: search, $options: 'i' } },
                     { 'department.per': { $regex: search, $options: 'i' } },
                     { 'department.ps': { $regex: search, $options: 'i' } },
-                    { email: { $regex: search, $options: 'i' } }
+                { email: { $regex: search, $options: 'i' } }
                 ]
             };
             
@@ -88,11 +127,14 @@ export const getTeamMembers = async (req, res) => {
         
         const teamMembers = await teamMemberModel.find(query).sort(sortOptions);
         
+        // Transform image URLs to full URLs
+        const transformedMembers = teamMembers.map(transformTeamMemberImages);
+        
         res.status(200).json({
             success: true,
-            data: teamMembers,
+            data: transformedMembers,
             message: 'Team members fetched successfully',
-            count: teamMembers.length
+            count: transformedMembers.length
         });
     } catch (error) {
         res.status(500).json({
@@ -123,9 +165,11 @@ export const getTeamMemberById = async (req, res) => {
             });
         }
         
+        const transformed = transformTeamMemberImages(teamMember);
+        
         res.status(200).json({
             success: true,
-            data: teamMember,
+            data: transformed,
             message: 'Team member fetched successfully'
         });
     } catch (error) {
@@ -230,11 +274,14 @@ export const findTeamMemberOrSearch = async (req, res) => {
       });
     }
 
+    // Transform image URLs to full URLs
+    const transformedResults = searchResults.map(transformTeamMemberImages);
+
     res.status(200).json({
       success: true,
       message: `Search results for "${param}"`,
-      count: searchResults.length,
-      data: searchResults,
+      count: transformedResults.length,
+      data: transformedResults,
     });
 
   } catch (err) {
@@ -262,15 +309,27 @@ export const createTeamMember = async (req, res) => {
             }
         }
 
-        // Handle image upload
+        // Handle image upload - support files from upload.any() (req.files array)
         let imageData = null;
-        if (req.file) {
+        let uploadedFile = null;
+        
+        // Check req.files first (from upload.any())
+        if (req.files && req.files.length > 0) {
+            // upload.any() puts all files in req.files as an array
+            uploadedFile = req.files[0];
+        }
+        // Fallback to req.file for backward compatibility
+        else if (req.file) {
+            uploadedFile = req.file;
+        }
+        
+        if (uploadedFile) {
             imageData = {
-                url: getImagePath('team', req.file.filename),
-                filename: req.file.filename,
-                originalName: req.file.originalname,
-                size: req.file.size,
-                mimetype: req.file.mimetype
+                url: getImagePath('team', uploadedFile.filename),
+                filename: uploadedFile.filename,
+                originalName: uploadedFile.originalname,
+                size: uploadedFile.size,
+                mimetype: uploadedFile.mimetype
             };
         }
 
@@ -347,9 +406,11 @@ export const createTeamMember = async (req, res) => {
 
         await teamMember.save();
 
+        const transformed = transformTeamMemberImages(teamMember);
+
         res.status(201).json({
             success: true,
-            data: teamMember,
+            data: transformed,
             message: 'Team member created successfully'
         });
     } catch (error) {
@@ -385,21 +446,37 @@ export const updateTeamMember = async (req, res) => {
             });
         }
 
-        // Handle image upload
+        // Handle image upload - support files from upload.any() (req.files array)
         let imageData = null;
-        if (req.file) {
-            console.log('Processing team member image upload:', req.file.filename);
+        let uploadedFile = null;
+        
+        // Check req.files first (from upload.any())
+        if (req.files && req.files.length > 0) {
+            // upload.any() puts all files in req.files as an array
+            uploadedFile = req.files[0];
+        }
+        // Fallback to req.file for backward compatibility
+        else if (req.file) {
+            uploadedFile = req.file;
+        }
+        
+        if (uploadedFile) {
+            console.log('Processing team member image upload:', uploadedFile.filename);
             // Delete old image if it exists
             if (existingMember.image && existingMember.image.url) {
-                deleteImage(existingMember.image.url);
+                try {
+                    deleteImageFile(existingMember.image.url);
+                } catch (deleteError) {
+                    console.warn('Failed to delete old team member image:', deleteError);
+                }
             }
             
             imageData = {
-                url: getImagePath('team', req.file.filename),
-                filename: req.file.filename,
-                originalName: req.file.originalname,
-                size: req.file.size,
-                mimetype: req.file.mimetype
+                url: getImagePath('team', uploadedFile.filename),
+                filename: uploadedFile.filename,
+                originalName: uploadedFile.originalname,
+                size: uploadedFile.size,
+                mimetype: uploadedFile.mimetype
             };
         }
 
@@ -493,9 +570,11 @@ export const updateTeamMember = async (req, res) => {
         );
 
         console.log('Team member update successful:', teamMember);
+        const transformed = transformTeamMemberImages(teamMember);
+        
         res.status(200).json({
             success: true,
-            data: teamMember,
+            data: transformed,
             message: 'Team member updated successfully'
         });
     } catch (error) {
@@ -530,7 +609,11 @@ export const deleteTeamMember = async (req, res) => {
 
         // Delete associated image if it exists
         if (existingMember.image && existingMember.image.url) {
-            deleteImage(existingMember.image.url);
+            try {
+                deleteImageFile(existingMember.image.url);
+            } catch (deleteError) {
+                console.warn('Failed to delete team member image:', deleteError);
+            }
         }
 
         await teamMemberModel.findByIdAndDelete(id);
@@ -548,8 +631,79 @@ export const deleteTeamMember = async (req, res) => {
     }
 };
 
-// Export upload middleware for this controller
-export const uploadTeamMemberImage = uploadSingle('image', 'team');
+// Export upload middleware for this controller - accept any field name (image, imageFile, photo, etc.)
+import multer from 'multer';
+import path from 'path';
+import fs from 'fs';
+
+// Create a dedicated multer instance for team members that accepts any field name
+const createTeamMemberUpload = () => {
+    const storage = multer.diskStorage({
+        destination: (req, file, cb) => {
+            try {
+                const baseImagesDir = path.join(process.cwd(), 'includes', 'images');
+                const collectionDir = path.join(baseImagesDir, 'team');
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const yearDir = path.join(collectionDir, year.toString());
+                const monthDir = path.join(yearDir, month);
+                
+                [baseImagesDir, collectionDir, yearDir, monthDir].forEach(dir => {
+                    if (!fs.existsSync(dir)) {
+                        fs.mkdirSync(dir, { recursive: true });
+                    }
+                });
+                
+                cb(null, monthDir);
+            } catch (error) {
+                cb(error);
+            }
+        },
+        filename: (req, file, cb) => {
+            try {
+                const timestamp = Date.now();
+                const randomString = Math.random().toString(36).substring(2, 15);
+                const ext = path.extname(file.originalname);
+                const nameWithoutExt = path.basename(file.originalname, ext);
+                const sanitizedName = nameWithoutExt.replace(/[^a-zA-Z0-9]/g, '_');
+                const uniqueFilename = `${sanitizedName}_${timestamp}_${randomString}${ext}`;
+                cb(null, uniqueFilename);
+            } catch (error) {
+                cb(error);
+            }
+        }
+    });
+    
+    const fileFilter = (req, file, cb) => {
+        const lowerExt = path.extname(file.originalname).toLowerCase().replace('.', '');
+        const mime = (file.mimetype || '').toLowerCase();
+        const allowedImages = /jpeg|jpg|png|gif|webp|svg/;
+        const allowedMimeTypes = /^image\/(jpeg|jpg|png|gif|webp|svg\+xml)$/;
+        const extname = allowedImages.test(lowerExt);
+        const mimetype = allowedMimeTypes.test(mime);
+        
+        if (mimetype && extname) {
+            return cb(null, true);
+        } else {
+            cb(new Error('Only image files (JPEG, JPG, PNG, GIF, WebP, SVG) are allowed!'));
+        }
+    };
+    
+    return multer({
+        storage: storage,
+        limits: {
+            fileSize: 100 * 1024 * 1024, // 100MB
+            files: 5
+        },
+        fileFilter: fileFilter
+    });
+};
+
+export const uploadTeamMemberImage = [
+    setCollectionName('team'),
+    createTeamMemberUpload().any() // Accept any field name - handles 'image', 'imageFile', or any other name
+];
 export const handleTeamMemberUploadError = handleUploadError;
 
 // Simple status update function that bypasses validation

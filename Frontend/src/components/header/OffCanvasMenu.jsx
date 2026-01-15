@@ -1,174 +1,421 @@
-import React, { useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { HashLink as Link } from 'react-router-hash-link';
+import React, { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { IMAGE_BASE_URL, API_BASE_URL, API_ENDPOINTS } from '../../config/api.config';
+import { getMenuConfig } from '../../config/menu.config';
 
 const OffCanvasMenu = () => {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'dr' || i18n.language === 'ps';
+  const location = useLocation();
+  const [logoUrl, setLogoUrl] = useState(`${IMAGE_BASE_URL}/logo/logo.png`);
+  const [loading, setLoading] = useState(true);
 
-    const [iconToggle1, setIconToggle1] = useState(true)
-    const [iconToggle2, setIconToggle2] = useState(true)
-    const [iconToggle4, setIconToggle4] = useState(true)
-    const [iconToggle5, setIconToggle5] = useState(true)
-    const [iconToggle6, setIconToggle6] = useState(true)
-    const [iconToggle7, setIconToggle7] = useState(true)
+  // Build the same menu used on desktop
+  const menu = getMenuConfig(t);
 
-    const location = useLocation();
+  // Track which parent menus are expanded
+  const [openIndexes, setOpenIndexes] = useState({});
+  const toggleIndex = (idx) => setOpenIndexes((prev) => ({ ...prev, [idx]: !prev[idx] }));
 
-    return (
-        <>
-            <Link className="offcanvas-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight"><i className="fa-solid fa-bars"></i></Link>
+  const isActivePath = (path) => location.pathname === path;
 
-            <div className="offcanvas offcanvas-end" tabIndex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
-                <div className="offcanvas-header">
-                    <Link to="/#"><img src="/img/logo/logo.png" alt="logo" /></Link>
-                    <button type="button" className='offcanvasClose' data-bs-dismiss="offcanvas" aria-label="Close"><i className="fa-solid fa-xmark"></i></button>
-                </div>
-                <div className="offcanvas-body">
-                    <nav className="navbar">
-                        <div className="container-fluid">
-                            <div className="collapse navbar-collapse show" id="navbarSupportedContent">
-                                <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-                                    <li className="nav-item dropdown">
-                                        <Link className="nav-link dropdown-toggle" aria-current="page" to="#" data-bs-toggle="dropdown" aria-expanded="false" onClick={() => setIconToggle1(!iconToggle1)}>
-                                            Home
-                                            {iconToggle1 ? <i className="fa-solid fa-plus"></i> : <i className="fa-solid fa-minus"></i>}
-                                        </Link>
-                                        <ul className="dropdown-menu">
-                                            <li>
-                                                <Link className={location.pathname === '/' ? 'dropdown-item active' : 'dropdown-item'} to="/#">Home Version 1</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/home-2' ? 'dropdown-item active' : 'dropdown-item'} to="/home-2#">Home Version 2</Link>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                    <li className="nav-item">
-                                        <Link className={location.pathname === '/about' ? 'nav-link active' : 'nav-link'} to="/about#">About</Link>
-                                    </li>
-                                    <li className="nav-item dropdown">
-                                        <Link className="nav-link dropdown-toggle" to="/event-sidebar#" role="button" data-bs-toggle="dropdown" aria-expanded="false" onClick={() => setIconToggle2(!iconToggle2)}>
-                                            Event
-                                            {iconToggle2 ? <i className="fa-solid fa-plus"></i> : <i className="fa-solid fa-minus"> </i>}
-                                        </Link>
-                                        <ul className="dropdown-menu">
-                                            <li>
-                                                <Link className={location.pathname === '/event-sidebar' ? 'dropdown-item active' : 'dropdown-item'} to="/event-sidebar#">Event</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/event-full' ? 'dropdown-item active' : 'dropdown-item'} to="/event-full#">Event Full</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/event-details' ? 'dropdown-item active' : 'dropdown-item'} to="/event-details#">Event Details</Link>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                    <li className="nav-item dropdown">
-                                        <Link className="nav-link dropdown-toggle" to="/cause-list#" role="button" data-bs-toggle="dropdown" aria-expanded="false" onClick={() => setIconToggle4(!iconToggle4)}>
-                                            Causes
-                                            {iconToggle4 ? <i className="fa-solid fa-plus"></i> : <i className="fa-solid fa-minus"></i>}
-                                        </Link>
-                                        <ul className="dropdown-menu">
-                                            <li>
-                                                <Link className={location.pathname === '/cause-list' ? 'dropdown-item active' : 'dropdown-item'} to="/cause-list#">Cause List</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/cause-2' ? 'dropdown-item active' : 'dropdown-item'} to="/cause-2#">Cause 2 Column</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/cause-3' ? 'dropdown-item active' : 'dropdown-item'} to="/cause-3#">Cause 3 Column</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/cause-details' ? 'dropdown-item active' : 'dropdown-item'} to="/cause-details#">Cause Details</Link>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                    <li className="nav-item dropdown">
-                                        <Link className="nav-link dropdown-toggle" to="/gallery-full#" role="button" data-bs-toggle="dropdown" aria-expanded="false" onClick={() => setIconToggle5(!iconToggle5)}>
-                                            Gallery
-                                            {iconToggle5 ? <i className="fa-solid fa-plus"></i> : <i className="fa-solid fa-minus"></i>}
-                                        </Link>
-                                        <ul className="dropdown-menu">
-                                            <li>
-                                                <Link className={location.pathname === '/gallery-full' ? 'dropdown-item active' : 'dropdown-item'} to="/gallery-full#">Gallery Full</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/gallery3-column' ? 'dropdown-item active' : 'dropdown-item'} to="/gallery3-column#">Gallery 3 Column</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/gallery4-column' ? 'dropdown-item active' : 'dropdown-item'} to="/gallery4-column#">Gallery 4 Column</Link>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                    <li className="nav-item dropdown">
-                                        <Link className="nav-link dropdown-toggle" to="/blog-classic#" role="button" data-bs-toggle="dropdown" aria-expanded="false" onClick={() => setIconToggle5(!iconToggle5)}>
-                                            Blog
-                                            {iconToggle5 ? <i className="fa-solid fa-plus"></i> : <i className="fa-solid fa-minus"></i>}
-                                        </Link>
-                                        <ul className="dropdown-menu">
-                                            <li>
-                                                <Link className={location.pathname === '/blog-classic' ? 'dropdown-item active' : 'dropdown-item'} to="/blog-classic#">Blog Classic</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/blog-2' ? 'dropdown-item active' : 'dropdown-item'} to="/blog-2#">Blog 2 Column</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/blog-3' ? 'dropdown-item active' : 'dropdown-item'} to="/blog-3#">Blog 3 Column</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/blog-details' ? 'dropdown-item active' : 'dropdown-item'} to="/blog-details#">Blog Details</Link>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                    <li className="nav-item dropdown">
-                                        <Link className="nav-link dropdown-toggle" to="/404#" role="button" data-bs-toggle="dropdown" aria-expanded="false" onClick={() => setIconToggle6(!iconToggle6)}>
-                                            Page
-                                            {iconToggle6 ? <i className="fa-solid fa-plus"></i> : <i className="fa-solid fa-minus"></i>}
-                                        </Link>
-                                        <ul className="dropdown-menu">
-                                            <li>
-                                                <Link className={location.pathname === '/404' ? 'dropdown-item active' : 'dropdown-item'} to="/404#">404 Page</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/volunteer' ? 'dropdown-item active' : 'dropdown-item'} to="/volunteer#">Volunteer</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/donation' ? 'dropdown-item active' : 'dropdown-item'} to="/donation#">Donation Page</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/account' ? 'dropdown-item active' : 'dropdown-item'} to="/account#">Account Page</Link>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                    <li className="nav-item dropdown">
-                                        <Link className="nav-link dropdown-toggle" to="/shop#" role="button" data-bs-toggle="dropdown" aria-expanded="false" onClick={() => setIconToggle7(!iconToggle7)}>
-                                            Shop
-                                            {iconToggle7 ? <i className="fa-solid fa-plus"></i> : <i className="fa-solid fa-minus"></i>}
-                                        </Link>
-                                        <ul className="dropdown-menu">
-                                            <li>
-                                                <Link className={location.pathname === '/shop' ? 'dropdown-item active' : 'dropdown-item'} to="/shop#">Shop Page</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/product-details' ? 'dropdown-item active' : 'dropdown-item'} to="/product-details#">Product Details</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/cart' ? 'dropdown-item active' : 'dropdown-item'} to="/cart#">Cart Page</Link>
-                                            </li>
-                                            <li>
-                                                <Link className={location.pathname === '/check-out' ? 'dropdown-item active' : 'dropdown-item'} to="/check-out#">check out</Link>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                    <li className="nav-item">
-                                        <Link className={location.pathname === '/contact' ? 'nav-link active' : 'nav-link'} to="/contact#">Contact</Link>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </nav>
-                </div>
+  useEffect(() => {
+    const fetchLogo = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}${API_ENDPOINTS.ABOUT}`);
+        const data = await response.json();
+        
+        if (data.success && data.data?.logoUrl) {
+          setLogoUrl(data.data.logoUrl);
+        }
+      } catch (error) {
+        console.error('Error fetching logo:', error);
+        // Keep default logo on error
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchLogo();
+  }, []);
+
+  return (
+    <>
+      <Link
+        className="offcanvas-btn"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasRight"
+        aria-controls="offcanvasRight"
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: '44px',
+          height: '44px',
+          backgroundColor: '#0A4F9D',
+          border: 'none',
+          borderRadius: '8px',
+          color: '#ffffff',
+          textDecoration: 'none',
+          transition: 'all 0.3s ease',
+          cursor: 'pointer',
+          boxShadow: '0 2px 8px rgba(10, 79, 157, 0.3)'
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.backgroundColor = '#0864d4';
+          e.currentTarget.style.transform = 'scale(1.05)';
+          e.currentTarget.style.boxShadow = '0 4px 12px rgba(10, 79, 157, 0.4)';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.backgroundColor = '#0A4F9D';
+          e.currentTarget.style.transform = 'scale(1)';
+          e.currentTarget.style.boxShadow = '0 2px 8px rgba(10, 79, 157, 0.3)';
+        }}
+      >
+        <i className="fa-solid fa-bars" style={{ fontSize: '16px' }}></i>
+      </Link>
+
+      <div
+        className={`offcanvas offcanvas-end ${isRTL ? 'rtl-direction' : ''}`}
+        tabIndex="-1"
+        id="offcanvasRight"
+        aria-labelledby="offcanvasRightLabel"
+        style={{ direction: isRTL ? 'rtl' : 'ltr' }}
+      >
+        <div className="offcanvas-header" style={{
+          borderBottom: '1px solid #e9ecef',
+          padding: '15px 20px',
+          backgroundColor: '#fff',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center'
+        }}>
+          <Link 
+            to="/" 
+            data-bs-dismiss="offcanvas"
+            style={{
+              textDecoration: 'none',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              flex: 1
+            }}
+          >
+            <img 
+              src={logoUrl} 
+              alt={t('header.logoAlt', 'MMO Logo')} 
+              style={{
+                maxHeight: '40px',
+                width: 'auto',
+                objectFit: 'contain',
+                transition: 'opacity 0.3s ease',
+                opacity: loading ? 0.7 : 1
+              }}
+              onError={(e) => {
+                // Fallback to default logo if API logo fails
+                e.target.src = `${IMAGE_BASE_URL}/logo/logo.png`;
+              }}
+              onLoad={() => setLoading(false)}
+            />
+            <div style={{
+              fontSize: '14px',
+              color: '#0A4F9D',
+              fontWeight: '600',
+              lineHeight: '1.2',
+              display: 'none' // Hide the MMO title
+            }}>
+              {t('header.organizationName', 'MMO')}
             </div>
-        </>
-    );
+          </Link>
+          <button 
+            type="button" 
+            className="offcanvasClose" 
+            data-bs-dismiss="offcanvas" 
+            aria-label="Close"
+            style={{
+              background: '#0A4F9D',
+              border: 'none',
+              borderRadius: '50%',
+              width: '36px',
+              height: '36px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              transition: 'all 0.3s ease',
+              flexShrink: 0,
+              marginLeft: 'auto'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = '#0864d4';
+              e.currentTarget.style.transform = 'scale(1.1)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = '#0A4F9D';
+              e.currentTarget.style.transform = 'scale(1)';
+            }}
+          >
+            <i className="fa-solid fa-xmark" style={{ color: '#fff', fontSize: '14px' }}></i>
+          </button>
+        </div>
+        <div className="offcanvas-body" style={{
+          padding: '0',
+          backgroundColor: '#f8f9fa'
+        }}>
+          <nav className="navbar">
+            <div className="container-fluid">
+              <div className="collapse navbar-collapse show" id="navbarSupportedContent">
+                <ul className="navbar-nav me-auto mb-2 mb-lg-0 w-100" style={{
+                  backgroundColor: '#fff',
+                  borderRight: isRTL ? '1px solid #e9ecef' : 'none',
+                  borderLeft: !isRTL ? '1px solid #e9ecef' : 'none'
+                }}>
+                  {menu.map((item, idx) => {
+                    const hasChildren = item.children && item.children.length > 0;
+                    const parentActive = isActivePath(item.path);
+
+                    return (
+                      <li key={item.path || idx} className={`nav-item ${hasChildren ? 'dropdown' : ''}`} style={{
+                        borderBottom: '1px solid #f1f3f5'
+                      }}>
+                        {hasChildren ? (
+                          <button
+                            className="nav-link dropdown-toggle d-flex justify-content-between align-items-center w-100"
+                            type="button"
+                            onClick={() => toggleIndex(idx)}
+                            aria-expanded={!!openIndexes[idx]}
+                            style={{
+                              padding: '15px 20px',
+                              color: parentActive ? '#0A4F9D' : '#2d3436',
+                              fontWeight: parentActive ? '600' : '500',
+                              fontSize: '15px',
+                              border: 'none',
+                              background: 'none',
+                              transition: 'all 0.3s ease',
+                              backgroundColor: parentActive ? '#f8f9ff' : 'transparent'
+                            }}
+                            onMouseEnter={(e) => {
+                              if (!parentActive) {
+                                e.currentTarget.style.backgroundColor = '#f8f9fa';
+                                e.currentTarget.style.color = '#0A4F9D';
+                              }
+                            }}
+                            onMouseLeave={(e) => {
+                              if (!parentActive) {
+                                e.currentTarget.style.backgroundColor = 'transparent';
+                                e.currentTarget.style.color = '#2d3436';
+                              }
+                            }}
+                          >
+                            <span className={parentActive ? 'active' : ''}>{item.label}</span>
+                          </button>
+                        ) : (
+                          <Link
+                            className={parentActive ? 'nav-link active' : 'nav-link'}
+                            to={item.path}
+                            data-bs-dismiss="offcanvas"
+                            style={{
+                              padding: '15px 20px',
+                              color: parentActive ? '#0A4F9D' : '#2d3436',
+                              fontWeight: parentActive ? '600' : '500',
+                              fontSize: '15px',
+                              transition: 'all 0.3s ease',
+                              backgroundColor: parentActive ? '#f8f9ff' : 'transparent',
+                              textDecoration: 'none'
+                            }}
+                            onMouseEnter={(e) => {
+                              if (!parentActive) {
+                                e.currentTarget.style.backgroundColor = '#f8f9fa';
+                                e.currentTarget.style.color = '#0A4F9D';
+                              }
+                            }}
+                            onMouseLeave={(e) => {
+                              if (!parentActive) {
+                                e.currentTarget.style.backgroundColor = 'transparent';
+                                e.currentTarget.style.color = '#2d3436';
+                              }
+                            }}
+                          >
+                            {item.label}
+                          </Link>
+                        )}
+
+                        {hasChildren && (
+                          <ul
+                            className={`dropdown-menu ${openIndexes[idx] ? 'show' : ''}`}
+                            style={{
+                              display: openIndexes[idx] ? 'block' : 'none',
+                              border: 'none',
+                              backgroundColor: '#f8f9fa',
+                              boxShadow: 'inset 0 3px 6px rgba(0,0,0,0.05)',
+                              padding: '0'
+                            }}
+                          >
+                            {item.children.map((child, childIdx) => (
+                              <li key={child.path} style={{
+                                borderBottom: childIdx < item.children.length - 1 ? '1px solid #e9ecef' : 'none'
+                              }}>
+                                <Link
+                                  className={isActivePath(child.path) ? 'dropdown-item active' : 'dropdown-item'}
+                                  to={child.path}
+                                  data-bs-dismiss="offcanvas"
+                                  style={{
+                                    padding: '12px 20px 12px 35px',
+                                    color: isActivePath(child.path) ? '#0A4F9D' : '#495057',
+                                    fontSize: '14px',
+                                    fontWeight: isActivePath(child.path) ? '600' : '400',
+                                    transition: 'all 0.3s ease',
+                                    backgroundColor: isActivePath(child.path) ? '#e8f0fe' : 'transparent',
+                                    textDecoration: 'none',
+                                    borderLeft: isActivePath(child.path) ? '3px solid #0A4F9D' : '3px solid transparent'
+                                  }}
+                                  onMouseEnter={(e) => {
+                                    if (!isActivePath(child.path)) {
+                                      e.currentTarget.style.backgroundColor = '#e9ecef';
+                                      e.currentTarget.style.color = '#0A4F9D';
+                                      e.currentTarget.style.paddingLeft = '38px';
+                                    }
+                                  }}
+                                  onMouseLeave={(e) => {
+                                    if (!isActivePath(child.path)) {
+                                      e.currentTarget.style.backgroundColor = 'transparent';
+                                      e.currentTarget.style.color = '#495057';
+                                      e.currentTarget.style.paddingLeft = '35px';
+                                    }
+                                  }}
+                                >
+                                  {child.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </div>
+          </nav>
+          
+          {/* Mobile Menu Footer */}
+          <div style={{
+            padding: '20px',
+            borderTop: '1px solid #e9ecef',
+            backgroundColor: '#fff',
+            marginTop: 'auto'
+          }}>
+            <div style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '15px'
+            }}>
+              {/* Contact Info */}
+              <div style={{
+                textAlign: 'center',
+                padding: '15px',
+                backgroundColor: '#f8f9fa',
+                borderRadius: '8px'
+              }}>
+                <h6 style={{
+                  margin: '0 0 10px 0',
+                  color: '#0A4F9D',
+                  fontSize: '14px',
+                  fontWeight: '600'
+                }}>
+                  {t('common.contactInfo', 'Contact Info')}
+                </h6>
+                <Link 
+                  to='/contact' 
+                  data-bs-dismiss="offcanvas"
+                  style={{
+                    display: 'inline-block',
+                    padding: '8px 16px',
+                    backgroundColor: '#0A4F9D',
+                    color: '#fff',
+                    textDecoration: 'none',
+                    borderRadius: '6px',
+                    fontSize: '13px',
+                    fontWeight: '500',
+                    transition: 'all 0.3s ease'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = '#0864d4';
+                    e.currentTarget.style.transform = 'translateY(-1px)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = '#0A4F9D';
+                    e.currentTarget.style.transform = 'translateY(0)';
+                  }}
+                >
+                  {t('navigation.quickLinks', 'Quick Links')}
+                </Link>
+              </div>
+              
+              {/* Quick Links */}
+              <div style={{
+                display: 'flex',
+                justifyContent: 'center',
+                gap: '15px',
+                flexWrap: 'wrap'
+              }}>
+                <Link 
+                  to='/donation' 
+                  data-bs-dismiss="offcanvas"
+                  style={{
+                    padding: '6px 12px',
+                    backgroundColor: '#f5b51e',
+                    color: '#fff',
+                    textDecoration: 'none',
+                    borderRadius: '4px',
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    transition: 'all 0.3s ease'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = '#f5a500';
+                    e.currentTarget.style.transform = 'translateY(-1px)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = '#f5b51e';
+                    e.currentTarget.style.transform = 'translateY(0)';
+                  }}
+                >
+                  {t('header.donate', 'Donate')}
+                </Link>
+                <Link 
+                  to='/volunteer' 
+                  data-bs-dismiss="offcanvas"
+                  style={{
+                    padding: '6px 12px',
+                    backgroundColor: '#28a745',
+                    color: '#fff',
+                    textDecoration: 'none',
+                    borderRadius: '4px',
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    transition: 'all 0.3s ease'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = '#218838';
+                    e.currentTarget.style.transform = 'translateY(-1px)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = '#28a745';
+                    e.currentTarget.style.transform = 'translateY(0)';
+                  }}
+                >
+                  {t('header.volunteer', 'Volunteer')}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
 };
 
 export default OffCanvasMenu;

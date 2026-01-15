@@ -1,30 +1,64 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { sanitizeByType } from '../../utils/inputSanitizer';
 
 const BillingForm = () => {
+    const [formData, setFormData] = useState({
+        firstName: '',
+        lastName: '',
+        company: '',
+        email: '',
+        address: '',
+        city: '',
+        country: '',
+        zip: '',
+        phone: ''
+    });
 
-    const handleForm = (event) => {
-        event.preventDefault()
-        event.target.reset()
-    }
+    const handleChange = (e) => {
+        const { name, value, type } = e.target;
+        const inputType = type === 'email' ? 'email' : type === 'tel' ? 'phone' : 'text';
+        const sanitizedValue = sanitizeByType(value, inputType);
+        setFormData(prev => ({ ...prev, [name]: sanitizedValue }));
+    };
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+
+        // Data is already sanitized and in state
+        console.log('Sanitized billing data:', formData);
+
+        // Reset form state
+        setFormData({
+            firstName: '',
+            lastName: '',
+            company: '',
+            email: '',
+            address: '',
+            city: '',
+            country: '',
+            zip: '',
+            phone: ''
+        });
+    };
 
     return (
         <>
             <div className="billing-form billing-details">
                 <h2>Billing details</h2>
-                <form onSubmit={handleForm}>
-                    <input type="text" placeholder="First Name *" name='firstName' autoComplete='off' required />
-                    <input type="text" placeholder="Last Name *" name='lastName' autoComplete='off' required />
-                    <input type="text" placeholder="Company Name " name='company' autoComplete='off' required />
-                    <input type="email" placeholder="Email Address" name='email' autoComplete='off' required />
-                    <input type="text" placeholder="Address" name='address' autoComplete='off' required />
+                <form onSubmit={handleSubmit}>
+                    <input type="text" placeholder="First Name *" name='firstName' value={formData.firstName} onChange={handleChange} autoComplete='off' required />
+                    <input type="text" placeholder="Last Name *" name='lastName' value={formData.lastName} onChange={handleChange} autoComplete='off' required />
+                    <input type="text" placeholder="Company Name " name='company' value={formData.company} onChange={handleChange} autoComplete='off' required />
+                    <input type="email" placeholder="Email Address" name='email' value={formData.email} onChange={handleChange} autoComplete='off' required />
+                    <input type="text" placeholder="Address" name='address' value={formData.address} onChange={handleChange} autoComplete='off' required />
                     <div className="one-column-single">
                         <div className="row">
                             <div className="col-md-6 two-column-input">
-                                <input type="text" placeholder="City" name='city' autoComplete='off' />
+                                <input type="text" placeholder="City" name='city' value={formData.city} onChange={handleChange} autoComplete='off' />
                             </div>
                             <div className="col-md-6 two-column-input">
                                 <div className="select-arrow">
-                                    <select name='country' autoComplete='true'>
+                                    <select name='country' value={formData.country} onChange={handleChange} autoComplete='true'>
                                         <option value="select country">select country</option>
                                         <option value="IRQ">Iraq</option>
                                         <option value="IRL">Ireland</option>
@@ -44,10 +78,10 @@ const BillingForm = () => {
                         <div className="one-column-single">
                             <div className="row">
                                 <div className="col-md-6 two-column-input">
-                                    <input type="text" placeholder="Zip/Postal Code" name='zip' autoComplete='off' required />
+                                    <input type="text" placeholder="Zip/Postal Code" name='zip' value={formData.zip} onChange={handleChange} autoComplete='off' required />
                                 </div>
                                 <div className="col-md-6 two-column-input">
-                                    <input type="text" placeholder="Phone" name='phone' autoComplete='off' required />
+                                    <input type="tel" placeholder="Phone" name='phone' value={formData.phone} onChange={handleChange} maxLength="20" autoComplete='off' required />
                                 </div>
                             </div>
                         </div>

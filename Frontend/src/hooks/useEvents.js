@@ -60,13 +60,18 @@ export const useEvents = (params = {}, immediate = true) => {
  * @param {boolean} immediate - Fetch immediately (default: true)
  * @returns {object} - { event, loading, error, refetch }
  */
-export const useSingleEvent = (id, immediate = true) => {
+export const useSingleEvent = (idOrSlug, immediate = true) => {
   const [event, setEvent] = useState(null);
-  const [loading, setLoading] = useState(immediate && !!id);
+  const [loading, setLoading] = useState(immediate && !!idOrSlug);
   const [error, setError] = useState(null);
 
+  const slugify = (val) => {
+    if (!val) return '';
+    return String(val).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  };
+
   const fetchEvent = async () => {
-    if (!id) {
+    if (!idOrSlug) {
       return;
     }
 
@@ -74,23 +79,49 @@ export const useSingleEvent = (id, immediate = true) => {
     setError(null);
 
     try {
-      const result = await getEventById(id);
+      // First try by id directly
+      let result = null;
+      try {
+        result = await getEventById(idOrSlug);
+      } catch (_) {
+        // ignore and try by slug fallback below
+      }
+
+      if (!result) {
+        // Fallback: load events and match by slug or id
+        const list = await getAllEvents({ page: 1, limit: 500 });
+        const items = Array.isArray(list?.data) ? list.data : (Array.isArray(list) ? list : []);
+        const target = items.find((e) => {
+          const t = e?.title || {};
+          const title = t.en || t.dr || t.ps || '';
+          const generated = slugify(e?.slug || title);
+          return e?._id === idOrSlug || generated === idOrSlug;
+        });
+        if (target) {
+          result = target;
+        }
+      }
+
+      if (!result) {
+        throw new Error('Event not found');
+      }
+
       setEvent(result);
       return result;
     } catch (err) {
       setError(err);
       setEvent(null);
-      throw err;
+      return null;
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    if (immediate && id) {
+    if (immediate && idOrSlug) {
       fetchEvent();
     }
-  }, [id, immediate]);
+  }, [idOrSlug, immediate]);
 
   return {
     event,
@@ -99,6 +130,7 @@ export const useSingleEvent = (id, immediate = true) => {
     refetch: fetchEvent,
   };
 };
+
 
 
 

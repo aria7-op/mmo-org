@@ -1,11 +1,12 @@
 import React from 'react';
 import { HashLink as Link } from 'react-router-hash-link';
 import SearchWidget from '../others/SearchWidget';
-import CausesWidget from './CausesWidget';
+import CausesWidget from '../causes/CausesWidget';
 import DonationStatusWidget from '../widgets/DonationStatusWidget';
 import DonorWidget from '../donor/DonorWidget';
 import WaterWidget from '../widgets/WaterWidget';
 import CauseFaq from '../faq/CauseFaq';
+import { IMAGE_BASE_URL } from '../../config/api.config';
 
 const CauseDetailsContent = () => {
     return (
@@ -17,7 +18,7 @@ const CauseDetailsContent = () => {
                             <div className="cause-list-details-thumb">
                                 <div className="single-causes">
                                     <div className="causes-thumb">
-                                        <img src="/img/causes/cause-details.jpg" alt="cause" />
+                                        <img src={`${IMAGE_BASE_URL}/causes/cause-details.jpg`} alt="cause" />
                                         <div className="causes-thumb-overlay">
                                             <div className="fund-progress-bar">
                                                 <div className="progress fund-progress">
@@ -40,7 +41,7 @@ const CauseDetailsContent = () => {
                                     <p>Sollicitudin auctor eget in massa, duis a urna justo ut aliquam fringilla, lacus dis velit felis sed bibendum orci, iaculis justo dui lacus netus. Ornare eu vel, nec consectetuer ut voluptas, non purus, donec urna vulputate a et. Justo sapien viverra. Nulla elit neque at. Lobortis id sed curabitur quis wisi, quis quis augue sed. Sed nisl suscipit gravida magna eu nibh, habitant consequat ultricies ultricies nam dignissim mi, ut diam, vivamus hendrerit vitae lacinia eu nulla. Nulla tincidunt lectus mattis elementum aliquam, quam et in elementum ante lorem ut. Consequat at quis cras, sed quis vivamus tortor dictumst, proin justo vehicula volutpat aliquam vel, nulla metus nec vel accumsan eleifend arcu.</p>
                                     <div className="row">
                                         <div className="col-md-6">
-                                            <img src="img/causes/cause-details-2.jpg" alt="causes" />
+                                            <img src={`${IMAGE_BASE_URL}/causes/cause-details-2.jpg`} alt="causes" />
                                         </div>
                                         <div className="col-md-6">
                                             <p>Lorem ipsum dolor sit amet, amet accumsan velit, magna ligula hendrerit ac nec aenean, mollis adipiscing. Facilisi blandit fusce mattis, massa tellus augue metus, dui convallis pretium. Donec feugiat sem, ipsum suspendisse mauris. Ut malesuada purus ornare, imperdiet non ultricies, elementum aliquam. Dolor id, dolor urna tincidunt in, convallis accumsan, aenean quis odio in. Justo aliquam nibh turpis.</p>

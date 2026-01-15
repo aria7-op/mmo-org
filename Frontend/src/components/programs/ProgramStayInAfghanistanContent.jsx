@@ -2,55 +2,40 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 const ProgramStayInAfghanistanContent = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const isRTL = i18n.language === 'dr' || i18n.language === 'ps';
+    const objectives = t('programStay.objectives', { returnObjects: true }) || [];
+    const services = t('programStay.services', { returnObjects: true }) || [];
 
     return (
-        <div className="program-page-sec pt-120 pb-100">
+        <div className={`program-page-sec pt-120 pb-100 ${isRTL ? 'rtl-direction' : ''}`} style={{ direction: isRTL ? 'rtl' : 'ltr' }}>
             <div className="container">
                 <div className="row">
                     <div className="col-lg-12">
                         <div className="program-content">
-                            <h1>Stay In Afghanistan Program</h1>
-                            <h2>Reintegration & Support Services</h2>
-                            <p>
-                                The Stay In Afghanistan program provides comprehensive support services for 
-                                returnees, internally displaced persons (IDPs), and vulnerable populations 
-                                seeking to rebuild their lives in Afghanistan. The program focuses on 
-                                facilitating successful reintegration and providing essential support services.
-                            </p>
+                            <h1>{t('programStay.title')}</h1>
+                            <h2>{t('programStay.subtitle')}</h2>
+                            <p>{t('programStay.intro')}</p>
                             
-                            <h3>Program Objectives</h3>
+                            <h3>{t('programStay.objectivesTitle')}</h3>
                             <ul>
-                                <li>Support successful reintegration of returnees and IDPs</li>
-                                <li>Provide essential services and assistance</li>
-                                <li>Facilitate access to housing and basic needs</li>
-                                <li>Support access to education and healthcare</li>
-                                <li>Promote social cohesion and community integration</li>
+                                {Array.isArray(objectives) && objectives.map((item, idx) => (
+                                    <li key={idx}>{item}</li>
+                                ))}
                             </ul>
 
-                            <h3>Services Provided</h3>
+                            <h3>{t('programStay.servicesTitle')}</h3>
                             <ul>
-                                <li>Temporary shelter and housing support</li>
-                                <li>Emergency assistance (food, non-food items)</li>
-                                <li>Education and training opportunities</li>
-                                <li>Healthcare referrals and support</li>
-                                <li>Legal assistance and documentation support</li>
-                                <li>Psychosocial support services</li>
+                                {Array.isArray(services) && services.map((item, idx) => (
+                                    <li key={idx}>{item}</li>
+                                ))}
                             </ul>
 
-                            <h3>Program Reach</h3>
-                            <p>
-                                The Stay In Afghanistan program operates in multiple provinces across 
-                                Afghanistan, providing critical support to thousands of families and 
-                                individuals in need of reintegration assistance.
-                            </p>
+                            <h3>{t('programStay.reachTitle')}</h3>
+                            <p>{t('programStay.reachBody')}</p>
 
-                            <h3>Partnerships</h3>
-                            <p>
-                                We work closely with UN agencies, government institutions, and other 
-                                humanitarian organizations to coordinate support services and ensure 
-                                comprehensive assistance for program beneficiaries.
-                            </p>
+                            <h3>{t('programStay.partnershipsTitle')}</h3>
+                            <p>{t('programStay.partnershipsBody')}</p>
                         </div>
                     </div>
                 </div>
@@ -60,6 +45,7 @@ const ProgramStayInAfghanistanContent = () => {
 };
 
 export default ProgramStayInAfghanistanContent;
+
 
 
 

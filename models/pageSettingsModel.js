@@ -13,15 +13,20 @@ const pageSettingsSchema = new Schema({
     type: Schema.Types.Mixed,
     validate: {
       validator: function(value) {
-        // Accept either a plain string URL or an object with url property
+        // Accept either a plain string URL or an object with url or metadata
         if (typeof value === 'string') {
           // Reject base64 encoded images (too large for DB)
           return !value.startsWith('data:image');
         }
-        // If it's an object, it should have a url field
-        return value && typeof value === 'object' && value.url;
+        if (value && typeof value === 'object') {
+          const hasUrl = typeof value.url === 'string' && !value.url.startsWith('data:image');
+          const hasMeta = !!(value.title || value.description || value.btn1 || value.btn2);
+          // Allow metadata-only objects so admin can save titles/descriptions without URLs
+          return hasUrl || hasMeta;
+        }
+        return false;
       },
-      message: 'Hero image must be a valid URL string or an object with url property. Base64 encoded images are not allowed.'
+      message: 'Hero image must be a valid URL string or an object with a url or metadata (title/description/buttons). Base64 encoded images are not allowed.'
     }
   }],
   // Body image for use in hero section body content

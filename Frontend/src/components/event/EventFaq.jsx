@@ -2,7 +2,7 @@ import React from 'react';
 import SingleEventWrapper from './SingleEventWrapper';
 import FaqAccordion from '../faq/FaqAccordion';
 
-const EventFaq = () => {
+const EventFaq = ({ params = {}, idPrefix = 'event-faq' }) => {
     return (
         <>
             <div className="event-sec pt-120 pb-90">
@@ -14,7 +14,7 @@ const EventFaq = () => {
                                     <h1>Frequently Asked Questions</h1>
                                     <div className="border-shape"></div>
                                 </div>
-                                <FaqAccordion />
+                                <FaqAccordion params={params} idPrefix={idPrefix} />
                             </div>
                         </div>
                         <div className="col-lg-6 col-12">

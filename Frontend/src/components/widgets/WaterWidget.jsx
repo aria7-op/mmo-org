@@ -1,10 +1,10 @@
-import React from 'react';
+import { IMAGE_BASE_URL } from '../../config/api.config';
 
 const WaterWidget = () => {
     return (
         <>
             <div className="support-widget">
-                <img src="img/causes/clean-water.jpg" alt="causes" />
+                <img src={`${IMAGE_BASE_URL}/causes/clean-water.jpg`} alt="causes" />
                 <div className="support-widget-overlay">
                     <div className="support-widget-wrapper">
                         <div className="support-widget-text">

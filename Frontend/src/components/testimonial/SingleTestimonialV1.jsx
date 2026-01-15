@@ -6,7 +6,7 @@ const SingleTestimonialV1 = ({ testimonial }) => {
     const { t, i18n } = useTranslation();
     const isRTL = i18n.language === 'dr' || i18n.language === 'ps';
     const { thumb, id } = testimonial;
-    
+
     // Get translations for this specific testimonial
     const name = t(`homepage.testimonial.testimonials.${id}.name`);
     const designation = t(`homepage.testimonial.testimonials.${id}.designation`);
@@ -16,7 +16,9 @@ const SingleTestimonialV1 = ({ testimonial }) => {
         <>
             <div className={`single-testimonial ${isRTL ? 'rtl-direction' : ''}`} style={{ direction: isRTL ? 'rtl' : 'ltr' }}>
                 <div className="client-thumb">
-                    <img src={`img/testimonial/${thumb}`} alt={`${name} - ${designation} testimonial for Mission Mind Organization`} />
+                    {thumb && thumb.startsWith('http') ? (
+                        <img src={thumb} alt={`${name} - ${designation} testimonial for Mission Mind Organization`} />
+                    ) : null}
                 </div>
                 <div className="client-comment">
                     <h2>{name}</h2>

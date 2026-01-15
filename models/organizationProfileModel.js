@@ -3,6 +3,8 @@ import mongoose from "mongoose";
 const Schema = mongoose.Schema;
 
 const organizationProfileSchema = new Schema({
+    // Marker for singleton document
+    singleton: { type: Boolean, default: true, index: true },
     organizationName: {
         en: {
             type: String,
@@ -115,6 +117,22 @@ const organizationProfileSchema = new Schema({
         ps: {
             type: String
         }
+    },
+    // Fields used by Mission & Vision admin page
+    mission: {
+        en: { type: String },
+        per: { type: String },
+        ps: { type: String }
+    },
+    vision: {
+        en: { type: String },
+        per: { type: String },
+        ps: { type: String }
+    },
+    summary: {
+        en: { type: String },
+        per: { type: String },
+        ps: { type: String }
     }
 }, {
     timestamps: true

@@ -71,7 +71,7 @@ const getActionFromRequest = (method, route, body = null) => {
             if (route.includes('/search')) return 'SEARCH';
             return 'VIEW';
         default:
-            return 'UNKNOWN';
+            return null;
     }
 };
 
@@ -268,19 +268,28 @@ export const auditLogger = (options = {}) => {
                 
                 const action = getActionFromRequest(req.method, req.path, parsedBody);
                 const resource = getResourceFromRoute(req.path);
-                
+
                 // Skip ALL VIEW actions - only log CREATE, UPDATE, DELETE, and moderator actions
                 // Also skip SEARCH and EXPORT actions that come from GET requests
                 if (action === 'VIEW' || action === 'SEARCH' || action === 'EXPORT') {
                     return; // Skip all VIEW, SEARCH, and EXPORT actions unconditionally
                 }
-                
+
                 // Double check: if method is GET, skip regardless of action
                 if (req.method === 'GET') {
                     return; // Extra safety check
                 }
-                
-                const { resourceId, resourceName } = getResourceDetails(req, res, action, responseData);
+
+                // Sanitize action to ensure it matches schema enum; if not, leave undefined
+                const allowedActions = ['CREATE','UPDATE','DELETE','LOGIN','LOGOUT','FAILED_LOGIN','BULK_UPDATE','EXPORT','IMPORT','VIEW','SEARCH','APPROVE','REJECT','ACCEPT'];
+                const safeAction = allowedActions.includes(action) ? action : undefined;
+
+                // If action cannot be determined or not allowed, skip logging
+                if (!safeAction) {
+                    return;
+                }
+
+                const { resourceId, resourceName } = getResourceDetails(req, res, safeAction, responseData);
                 
                 // Get user information with better fallbacks
                 let user = 'System User';
@@ -395,7 +404,7 @@ export const auditLogger = (options = {}) => {
                 const auditData = {
                     user,
                     userId,
-                    action,
+                    action: safeAction, // Use safeAction instead of raw action to prevent enum validation errors
                     resource,
                     resourceId,
                     resourceName,

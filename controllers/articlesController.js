@@ -6,15 +6,115 @@ import { deleteImage } from '../utils/imageUtils.js';
 import { findContentBySlug, getLocalizedText, createSlug } from '../utils/slugUtils.js';
 export const getAllArticle = async (req, res) => {
     try{
-        // Fetch all articles (admin panel needs to see all statuses)
-        const getArticlesData = await articleModel.find({});
+        // Extract query parameters for filtering
+        const {
+            page = 1,
+            limit = 20,
+            status,
+            search,
+            category,
+            featured,
+            startDate,
+            endDate,
+            ageGroup,
+            sortBy = 'createdAt',
+            sortOrder = 'desc'
+        } = req.query;
+
+        // Build filter object
+        let filter = {};
+        
+        // Status filter
+        if (status && status !== 'all') {
+            // Database stores status as capitalized (Published, Draft, Archived)
+            const capitalizedStatus = status.charAt(0).toUpperCase() + status.slice(1).toLowerCase();
+            filter.status = capitalizedStatus;
+            console.log('Status filter applied:', { original: status, capitalized: capitalizedStatus, filter });
+        }
+        
+        // Category filter
+        if (category && category !== 'all') {
+            filter.category = category;
+        }
+        
+        // Featured filter
+        if (featured === 'true') {
+            filter.featured = true;
+        } else if (featured === 'false') {
+            filter.featured = false;
+        }
+        
+        // Age group filter
+        if (ageGroup && ageGroup !== 'all') {
+            filter.targetAgeGroup = ageGroup;
+        }
+        
+        // Date range filter
+        if (startDate || endDate) {
+            filter.createdAt = {};
+            if (startDate) {
+                filter.createdAt.$gte = new Date(startDate);
+            }
+            if (endDate) {
+                filter.createdAt.$lte = new Date(endDate);
+            }
+        }
+        
+        // Search filter (search in title and content)
+        if (search) {
+            filter.$or = [
+                { 'title.en': { $regex: search, $options: 'i' } },
+                { 'title.dr': { $regex: search, $options: 'i' } },
+                { 'title.ps': { $regex: search, $options: 'i' } },
+                { 'content.en': { $regex: search, $options: 'i' } },
+                { 'content.dr': { $regex: search, $options: 'i' } },
+                { 'content.ps': { $regex: search, $options: 'i' } },
+                { 'summary.en': { $regex: search, $options: 'i' } },
+                { 'summary.dr': { $regex: search, $options: 'i' } },
+                { 'summary.ps': { $regex: search, $options: 'i' } }
+            ];
+        }
+
+        // Pagination
+        const pageNum = parseInt(page);
+        const limitNum = parseInt(limit);
+        const skip = (pageNum - 1) * limitNum;
+
+        // Sort options
+        const sortOptions = {};
+        sortOptions[sortBy] = sortOrder === 'desc' ? -1 : 1;
+
+        // Execute query with pagination
+        console.log('Final filter object:', JSON.stringify(filter, null, 2));
+        const [articles, totalCount] = await Promise.all([
+            articleModel.find(filter)
+                .sort(sortOptions)
+                .skip(skip)
+                .limit(limitNum)
+                .exec(),
+            articleModel.countDocuments(filter)
+        ]);
+
+        // Calculate pagination info
+        const totalPages = Math.ceil(totalCount / limitNum);
+        const pagination = {
+            current: pageNum,
+            pages: totalPages,
+            total: totalCount,
+            limit: limitNum,
+            hasNext: pageNum < totalPages,
+            hasPrev: pageNum > 1
+        };
+
         res.status(200).json({
             success: true,
-            data: getArticlesData,
+            data: articles,
+            pagination,
             message: 'Articles data fetched successfully'
         });
     } 
     catch(error){
+        console.error('Error in getAllArticle:', error);
         res.status(500).json({
             success: false,
             message: 'failed to fetch article from database'

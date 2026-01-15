@@ -3,66 +3,62 @@ import HeaderV1 from '../components/header/HeaderV1';
 import Breadcrumb from '../components/breadcrumb/Breadcrumb';
 import Footer from '../components/footer/Footer';
 import SEOHead from '../components/seo/SEOHead';
+import ProgramLandingPage from '../components/programs/ProgramLandingPage';
 import { useTranslation } from 'react-i18next';
 
 const ProgramSITC = () => {
     const { t } = useTranslation();
     
+    const programData = {
+        title: t('programs.sitc.pageTitle', 'SITC - Stay in International Training Center'),
+        description: t('programs.sitc.subtitle', 'Empowering professionals through world-class training and education'),
+        overview: t('programs.sitc.overview', 'SITC is a premier training center dedicated to building capacity and empowering professionals across Afghanistan. We offer comprehensive training programs that combine international standards with local relevance, ensuring our participants are equipped to meet the challenges of today\'s dynamic work environment.'),
+        features: [
+            {
+                icon: 'fas fa-graduation-cap',
+                title: t('programs.sitc.features.professionalTraining', 'Professional Training'),
+                description: t('programs.sitc.features.professionalTrainingDesc', 'Industry-relevant courses designed by international experts')
+            },
+            {
+                icon: 'fas fa-certificate',
+                title: t('programs.sitc.features.certification', 'Certification Programs'),
+                description: t('programs.sitc.features.certificationDesc', 'Internationally recognized certifications upon completion')
+            },
+            {
+                icon: 'fas fa-users',
+                title: t('programs.sitc.features.expertInstructors', 'Expert Instructors'),
+                description: t('programs.sitc.features.expertInstructorsDesc', 'Learn from experienced professionals and industry leaders')
+            },
+            {
+                icon: 'fas fa-globe',
+                title: t('programs.sitc.features.globalStandards', 'Global Standards'),
+                description: t('programs.sitc.features.globalStandardsDesc', 'Curriculum aligned with international best practices')
+            }
+        ],
+        impacts: [
+            { number: '5,000+', label: t('programs.sitc.impacts.trainees', 'Trainees') },
+            { number: '150+', label: t('programs.sitc.impacts.courses', 'Courses') },
+            { number: '95%', label: t('programs.sitc.impacts.satisfaction', 'Satisfaction Rate') },
+            { number: '50+', label: t('programs.sitc.impacts.instructors', 'Expert Instructors') }
+        ],
+        readMoreLink: 'https://sitc.mmo.org.af',
+        logoUrl: '/img/logos/sitc-logo.png',
+        backgroundImage: '/img/background/sitc-bg.jpg'
+    };
+    
     return (
         <>
             <SEOHead page="programs" customMeta={{
-                title: "SITC Program - Mission Mind Organization | Education Initiative Afghanistan",
-                description: "SITC program by Mission Mind Organization provides community-based education initiatives in Afghanistan. Learn about our SITC education program impact and success stories.",
-                keywords: "SITC program Afghanistan, SITC education initiative MMO, MMO SITC success story"
+                title: `${programData.title} - Mission Mind Organization`,
+                description: programData.description,
+                keywords: `SITC, education, Afghanistan, MMO, training, professional development`
             }} />
             <HeaderV1 />
-            <Breadcrumb pageTitle={t('programs.sitc.pageTitle')} breadcrumb={t('programs.breadcrumb')} backgroundImage="/img/background/acdo-what-we-do-hero-bg.jpg" />
-            
-            {/* Coming Soon Content */}
-            <section className="pd-top-120 pd-bottom-120">
-                <div className="container">
-                    <div className="row align-items-center">
-                        <div className="col-lg-12">
-                            <div style={styles.comingSoonContainer}>
-                                <h2 style={styles.comingSoonTitle}>Coming Soon</h2>
-                                <p style={styles.comingSoonSubtitle}>
-                                    We're preparing detailed information about the SITC Program. 
-                                    <br />
-                                    Please check back soon!
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
+            <Breadcrumb pageTitle={programData.title} breadcrumb={t('programs.breadcrumb', 'Programs')} backgroundImage="/img/background/acdo-what-we-do-hero-bg.jpg" pageName="/programs/sitc" />
+            <ProgramLandingPage {...programData} />
             <Footer />
         </>
     );
 };
 
-const styles = {
-    comingSoonContainer: {
-        textAlign: 'center',
-        padding: '60px 20px',
-        minHeight: '400px',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    comingSoonTitle: {
-        fontSize: '3rem',
-        fontWeight: 'bold',
-        color: '#003d82',
-        marginBottom: '20px',
-    },
-    comingSoonSubtitle: {
-        fontSize: '1.2rem',
-        color: '#666',
-        lineHeight: '1.6',
-    },
-};
-
 export default ProgramSITC;
-

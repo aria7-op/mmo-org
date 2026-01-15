@@ -19,7 +19,15 @@ export const dnsSpoofingProtection = (req, res, next) => {
     'museum.khwanzay.school',
     'sms.ariadelta.af',
     'museum.ariadelta.af',
+    // MMO NGO domains
+    'mmo.org.af',
+    'www.mmo.org.af',
+    'backend.mmo.org.af',
+    'admin.mmo.org.af',
+    'mmo.arg.af',
+    'www.mmo.arg.af',
     '31.97.70.79',
+    '192.168.88.248', // Local network frontend
     'localhost',
     '127.0.0.1',
   ];

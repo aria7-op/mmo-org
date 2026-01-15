@@ -11,6 +11,7 @@ import { handleApiError } from '../utils/errorHandler';
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: 30000, // 30 seconds
+  withCredentials: true, // send cookies for httpOnly session/csrf
   headers: {
     'Content-Type': 'application/json',
   },
@@ -22,12 +23,27 @@ const apiClient = axios.create({
  */
 apiClient.interceptors.request.use(
   (config) => {
-    // Get auth token from localStorage
+    // Prefer httpOnly cookie sessions; fall back to Bearer token if present
     const token = localStorage.getItem('authToken');
-    
-    // Add token to Authorization header if it exists
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    // CSRF: Attach token if available from cookie or meta tag
+    const getCookie = (name) => {
+      const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return match ? decodeURIComponent(match[2]) : null;
+    };
+    const csrfCookie = getCookie('csrfToken') || getCookie('XSRF-TOKEN');
+    const metaToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+    const csrfToken = csrfCookie || metaToken;
+    if (csrfToken) {
+      config.headers['X-CSRF-Token'] = csrfToken;
+    }
+
+    // Do not set Content-Type for FormData - let browser handle it
+    if (config.data instanceof FormData) {
+      delete config.headers['Content-Type'];
     }
 
     // Log request in development
@@ -188,10 +204,13 @@ export const del = async (endpoint, config = {}) => {
 export const uploadFile = async (endpoint, formData, config = {}) => {
   try {
     const method = (config.method || 'POST').toUpperCase();
+    
+    // Do NOT set Content-Type manually for FormData
+    // Let axios and the browser set it automatically with the correct boundary
     const headers = {
       ...config.headers,
-      'Content-Type': 'multipart/form-data',
     };
+    delete headers['Content-Type'];
 
     // Remove method from config to avoid passing it to axios
     const { method: _, ...restConfig } = config;

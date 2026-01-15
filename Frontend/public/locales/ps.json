@@ -1,35 +1,55 @@
 {
   "common": {
-    "home": "کور",
-    "about": "زموږ په اړه",
-    "contact": "اړیکه",
-    "donate": "خیرات",
-    "volunteer": "داوطلب",
-    "readMore": "نور ولولئ",
-    "learnMore": "نور زده کړئ",
-    "viewAll": "ټول وګورئ",
-    "submit": "وسپارئ",
-    "cancel": "لغوه کړئ",
-    "close": "تړل",
-    "search": "لټون",
-    "menu": "مینو",
-    "loading": "د پورته کولو په حال کې...",
-    "error": "تېروتنه",
-    "success": "بریالیتوب"
-  },
+     "previous": "مخکینی",
+     "next": "بل",
+
+     "backToList": "بېرته فهرست ته",
+     "previousPage": "مخکینۍ پاڼه",
+     "nextPage": "بل مخ",
+     "goToPage": "مخ ته ولاړ شئ",
+     "home": "کور",
+     "about": "زموږ په اړه",
+     "contact": "اړیکه",
+     "donate": "خیرات",
+     "volunteer": "داوطلب",
+     "readMore": "نور ولولئ",
+     "learnMore": "نور زده کړئ",
+     "viewAll": "ټول وګورئ",
+     "seeMore": "نور پروګرامونه وګورئ",
+     "submit": "وسپارئ",
+     "cancel": "لغوه کړئ",
+     "close": "تړل",
+     "search": "لټون",
+     "menu": "مینو",
+     "loading": "د پورته کولو په حال کې...",
+     "error": "تېروتنه",
+     "success": "بریالیتوب",
+     "back": "بېرته"
+   },
   "navigation": {
     "home": "کور",
     "about": "زموږ په اړه",
     "whatWeDo": "زموږ د کار",
     "programs": "پروګرامونه",
+    "navigationProjects": "د لارښود پروژې",
     "resources": "سرچینې",
+    "contact": "ژرتی لینکونه",
+    "donate": "خیرات",
     "news": "خبرونه او پیښې",
     "reports": "راپورونه",
     "jobs": "کارونه",
     "gallery": "ګالري",
-    "contact": "زموږ سره اړیکه",
     "getInvolved": "برخه اخیستل",
     "additionalSections": "اضافي برخې",
+    "focusAreas": "د تمرکز ساحې",
+    "education": "زده‌کړه",
+    "wash": "WASH",
+    "nutrition": "تغذیه",
+    "livelihood": "معیشت",
+    "gbvProtection": "د GBV ساتنه",
+    "foodSecurity": "د خوراکي امنیت",
+    "agriculture": "کرنه",
+    "emergencyShelter": "اضطراري پناهځای",
     "submenu": {
       "aboutMMO": "د MMO په اړه",
       "missionVisionStory": "ماموریت، لید، کیسه",
@@ -49,8 +69,9 @@
       "jobsFormAttachment": "د کار فورم + ضمیمه",
       "gallery": "ګالري (انځورونه + ویډیوګانې)",
       "annualReports": "کلني راپورونه",
-      "successStories": "د بریالیو کیسې",
-      "caseStudies": "د قضیو مطالعات",
+      "successStories": "بریاوی کیسې",
+      "certificates": "د فارغ التحصیلانو سرتیفیکیتونه",
+      "caseStudies": "کیس مطالعات",
       "volunteerSection": "د داوطلبو برخه",
       "complaintsFeedback": "د شکایتونو او بیاکتنې میکانزم",
       "ethicsCompliance": "اخلاق او پابندي",
@@ -270,6 +291,22 @@
         "btn1": "اوس خیرات وکړئ",
         "btn2": "نور زده کړئ"
       }
+    },
+    "competencies": {
+      "tag": "زموږ مهارتونه",
+      "title": "اساسي وړتیاوې",
+      "description": "موږ له خپلو ځانګړو مهارتونو او عملي وړتیاوو څخه کار اخلو ترڅو د لوړ اغېز لرونکي بشري او انکشافي حللارۍ وړاندې کړو.",
+      "readMore": "نور وړتیاوې وګورئ"
+    },
+    "stakeholders": {
+      "tag": "نړیوال شبکه",
+      "title": "ارزشمند ذینفعان زموږ",
+      "description": "موږ د اهداکوونکو، شرکاو او د ټولنو مشرانو سره په مختلف ډول کار کوو ترڅو په ټول افغانستان کې دوامدار اغېز رامنځته کړو.",
+      "loading": "د ذینفعانو لګول...",
+      "noStakeholders": "تراوسه د نمایش لپاره هیڅ ذینفع نه شته.",
+      "readMore": "نور ولولئ",
+      "visitSite": "سایت لیدل",
+      "readMoreStakeholders": "د ذینفعانو په اړه نور ولولئ"
     }
   },
   "about": {
@@ -283,7 +320,50 @@
     "transparency": "شفافیت او حساب ورکونه"
   },
   "programs": {
-    "sitc": "د SITC پروګرام",
+    "breadcrumb": "پروګرامونه",
+    "listing": { "title": "پروګرامونه" },
+    "noPrograms": "هیڅ پروګرام ونه موندل شو",
+    "errorLoading": "د پروګرامونو پورته کولو کې تېروتنه",
+    "noDescription": "تشریح شتون نه لري",
+    "tag": "زموږ اغیز",
+    "title": "اساسی پروګرامونه",
+    "description": "زموږ د اصلي نوښتونه چې د دوامدار مثبت بدلون رامنځته کول او په ټول افغانستان کې د ټولنو توانمندول لپاره طراحی شوي دي.",
+    "viewAll": "ټول پروګرامونه وګورئ",
+    "stayInAfghanistan": {
+      "pageTitle": "په افغانستان کې پاتې کېدل پروګرام",
+      "description": "د بیرته راستنېدونکو او IDPs لپاره پراخ ملاتړ ترڅو په بریالیتوب سره بېرته ادغام شي او اساسي خدمتونو ته لاسرسی ومومي."
+    },
+    "taaban": {
+      "pageTitle": "TAABAN پروګرام",
+      "description": "د ټولنې د زغم او معیشت ملاتړ ترڅو په افغانستان کې پایدارې ټولنې جوړې شي."
+    },
+    "sitc": {
+      "pageTitle": "د SITC پروګرام",
+      "subtitle": "په هېواد کې پاتې کېدل - د زده‌کړې نوښت",
+      "description": "SITC (په هېواد کې پاتې کېدل) پروګرام یو پراخ تعلیمي نوښت دی چې د افغانستان ماشومانو او ځوانانو ته د ټولنې پر بنسټ معیاري زده‌کړه برابروي. زموږ پروګرام د زده‌کړې بنسټیزې زیرساختونه پیاوړي کوي او ټولنې ملاتړ کوي څو دوامدار لاسرسی یقیني شي.",
+      "objectives": {
+        "title": "د پروګرام موخې",
+        "items": {
+          "1": "په لږه برخه رسېدلو سیمو کې د باکیفیته زده‌کړې لاسرسی برابرول",
+          "2": "تعلیمي بنسټونه جوړول او پیاوړتیا",
+          "3": "د ټولنې پر بنسټ د زده‌کړې مرکزونو ملاتړ",
+          "4": "ځايي ښوونکي روزل او توانمندول",
+          "5": "د سواد او حساب د مهارتونو وده"
+        }
+      },
+      "impact": {
+        "title": "د پروګرام اغېز",
+        "description": "د SITC پروګرام له لارې مو په ټول افغانستان کې ګڼ شمېر د ټولنې د زده‌کړې مرکزونه جوړ کړي چې لسګونه زره هغه ماشومان یې د زده‌کړې فرصتونو ته ورسول چې ښوونیزو خدماتو ته لاسرسی نه درلود."
+      },
+      "targetBeneficiaries": {
+        "title": "لاس‌اړونکي ډلې",
+        "description": "دا پروګرام تر ډېره د ۶ څخه تر ۱۸ کلونو پورې ماشومان او ځوانان په کلیوالو او لږه برخه رسېدلو سیمو کې هدف ګرځوي، په ځانګړي ډول د نجونو پر زده‌کړه ټینګار سره."
+      },
+      "howToSupport": {
+        "title": "څنګه ملاتړ کولی شئ",
+        "description": "تاسو کولی شئ د مرستو، رضاکارۍ، یا له موږ سره د ملګرتیا له لارې د SITC پروګرام ملاتړ وکړئ. د لا زیاتو معلوماتو لپاره زموږ سره اړیکه ونیسئ ترڅو په افغانستان کې د زده‌کړې نوښتونو کې ستاسو ونډه اغېزمنه شي."
+      }
+    },
     "taaban": "د TAABAN پروګرام",
     "stayInAfghanistan": "په افغانستان کې د پاتې کیدو پروګرام",
     "education": "زده‌کړه",
@@ -306,7 +386,17 @@
     "caseStudies": "د قضیو مطالعې",
     "download": "ډاونلوډ",
     "view": "کتل",
-    "apply": "اوس غوښتنه وکړئ"
+    "apply": "اوس غوښتنه وکړئ",
+    "newsHeading": "خبرونه",
+    "newsDescription": "زموږ د پروګرامونو او عملیاتو وروستي خبرونه او تازه معلومات.",
+    "eventsHeading": "پیښې",
+    "eventsDescription": "راتلونکي او وروستي پیښې"
+  },
+  "pagination": {
+    "previous": "مخکینی مخ",
+    "next": "راتلونکی مخ",
+    "previousEvents": "د پیښو مخکینی مخ",
+    "nextEvents": "د پیښو راتلونکی مخ"
   },
   "contact": {
     "title": "زموږ سره اړیکه ونیسئ",
@@ -316,7 +406,47 @@
     "sendMessage": "پیغام واستوئ",
     "name": "ستاسو نوم",
     "message": "پیغام",
-    "subject": "موضوع"
+    "subject": "موضوع",
+    "firstName": "نوم",
+    "lastName": "تخلص",
+    "city": "ښار",
+    "submit": "وسپارئ",
+    "reset": "باز کړئ",
+    "successMessage": "ستاسو پیغام په بریالیتوب سره ولېږل شو!",
+    "errorMessage": "د ستاسو پیغام لېږلو کې تېروتنه رامځنته شوه. لطفا بیا هڅه وکړئ.",
+    "requiredField": "د ډډی اړین دی",
+    "invalidEmail": "لطفا یو معتبر بریښنالیک پته وارد کړئ",
+    "officeLocation": "د دفتر ځای",
+    "workingHours": "د کار ساعتونه",
+    "callUs": "مونږ ته زنګ ووهئ",
+    "emailUs": "مونږ ته بریښنالیک لېږئ",
+    "visitUs": "مونږ ته لیدنه وکړئ",
+    "getInTouch": "اړیکه ونیسئ",
+    "contactInfo": "د اړیکو معلومات",
+    "headOffice": "اصلي دفتر",
+    "branchOffice": "څانګه دفتر",
+    "fax": "فکس",
+    "website": "ویب پاڼه",
+    "socialMedia": "ټولنیز رسنۍ",
+    "facebook": "فیسبوک",
+    "twitter": "تویټر",
+    "linkedin": "لینکډین",
+    "instagram": "انستاګرام",
+    "youtube": "یوټیوب",
+    "whatsapp": "واتساپ",
+    "telegram": "ټلیګرام",
+    "mapDirections": "لارښود ترلاسه کړئ",
+    "contactForm": "د اړیکې فورم",
+    "quickContact": "چټکه اړیکه",
+    "emergencyContact": "اضطراري اړیکه",
+    "generalInquiry": "عمومی پوښتنه",
+    "supportRequest": "د ملاتړ غوښتنه",
+    "feedback": "بازخورد",
+    "complaint": "شکایت",
+    "partnership": "شراکت",
+    "mediaInquiry": "رسنۍ پوښتنه",
+    "volunteerInquiry": "د داوطلب پوښتنه",
+    "donationInquiry": "د خیرات پوښتنه"
   },
   "volunteer": {
     "subtitle": "ستاسو لاس ورکړئ",
@@ -350,7 +480,7 @@
     "respectAdvice": "موږ ستاسو د مشورې درناوی کوو",
     "newsletterSubscribed": "زموږ په خبرپاڼه کې مشترک شئ",
     "subscribe": "ګډون",
-    "poweredBy": "د",
+    "poweredBy": "د آریا ډلټا مشورتي ګروپ لخوا جوړ شوی",
     "rightsReserved": "ټول حقونه خوندي دي",
     "termsOfUse": "د کارونې شرایط",
     "privacyPolicy": "د محرمیت پالیسي",
@@ -405,6 +535,12 @@
     },
     "geographicCoverage": {
       "title": "زموږ جغرافیایی پوښښ",
+      "intro": "زموږ پروګرامونه د افغانستان په څو ولایتونو کې پلي کېږي تر څو اغېز او رسیدنه لوړه شي.",
+      "listLead": "Mission Mind Organization په لاندې ولایتونو کې فعالیت کوي:",
+      "noData": "هیڅ جغرافیایي معلومات ونه موندل شول",
+      "seoTitle": "زموږ جغرافیایی پوښښ - Mission Mind Organization",
+      "seoDescription": "هغه ولایتونه وپیژنئ چېرې چې Mission Mind Organization خپل بشردوستانه پروګرامونه او نوښتونه پلي کوي.",
+      "keywords": "د افغانستان د غیر دولتي مؤسسو جغرافیایی پوښښ، بشردوستانه پروګرامونه په افغانستان کې، د افغانستان د غیر دولتي مؤسسو ولایتونه",
       "description": "موږ په 15 ولایتونو کې د افغانستان پروګرامونه پرمخ وړو، د ښاري او کلیوالي ټولنو ته رسېږو:",
       "provinces": {
         "kabul": "کابل",
@@ -512,8 +648,180 @@
     "of": "له",
     "views": "کتنې",
     "newsUpdated": "خبر په بریالیتوب سره تازه شو",
-    "newsCreated": "خبر په بریالیتوب سره جوړ شو",
-    "edit": "سمول"
+    "newsCreated": "خبر په بریالیتوب سره جوړ شو"
+  },
+  "complaintsPage": {
+    "validation": {
+      "nameRequired": "ستاسو نوم اړین دی",
+      "nameLength": "نوم باید له ۲ تر ۱۰۰ تورو وي",
+      "emailRequired": "بریښنالیک اړین دی",
+      "emailInvalid": "مهرباني وکړئ یو سم بریښنالیک ولیکئ",
+      "typeRequired": "مهرباني وکړئ ډول انتخاب کړئ",
+      "subjectRequired": "موضوع اړینه ده",
+      "subjectMin": "موضوع باید لږ تر لږه ۵ توري وي",
+      "subjectMax": "موضوع باید تر ټولو ډېر ۱۵۰ توري وي",
+      "messageRequired": "پیغام اړین دی",
+      "messageMin": "پیغام باید لږ تر لږه ۲۰ توري وي",
+      "messageMax": "پیغام باید تر ټولو ډېر ۲۰۰۰ توري وي",
+      "honeypotDetected": "سپم کشف شو. که انسان یاست، مهرباني وکړئ پټ ډګر تش پرېږدئ.",
+      "tooFast": "تاسو ډېر ژر لېږئ. څو ثانیې صبر وکړئ او بیا هڅه وکړئ.",
+      "generic": "یو څه ستونزه پېښه شوه. بیا هڅه وکړئ."
+    },
+    "metaTitle": "شکایتونه او بیاکتنې - د ذهني ماموریت سازمان",
+    "metaDescription": "خپل شکایتونه یا نظرونه د ذهني ماموریت له سازمان سره شریک کړئ. موږ ستاسو نظریات ته ارزښت ورکوو او ستاسو اندېښنو ته د رسېدګۍ ژمن یو.",
+    "title": "شکایتونه او نظرونه",
+    "breadcrumb": "complaints-feedback",
+    "heading": "د شکایتونو او نظرونو میکانیزم",
+    "intro": "موږ ستاسو نظریات ته ارزښت ورکوو او ستاسو اندېښنو ته د رسېدګۍ ژمن یو. مهرباني وکړئ له دې فورم څخه د شکایت، وړاندیز یا نظر د سپارلو لپاره کار واخلئ.",
+    "form": {
+      "name": "ستاسو نوم",
+      "namePlaceholder": "خپل نوم ولیکئ",
+      "email": "بریښنالیک پته",
+      "emailPlaceholder": "خپل بریښنالیک پته ولیکئ",
+      "type": "ډول",
+      "typeOptions": {
+        "feedback": "بیاکتنه",
+        "complaint": "شکایت",
+        "suggestion": "وړاندیز",
+        "other": "نور"
+      },
+      "subject": "موضوع",
+      "subjectPlaceholder": "موضوع ولیکئ",
+      "message": "پیغام",
+      "messagePlaceholder": "مهرباني وکړئ جزئیات ولیکئ...",
+      "submit": "وسپارئ"
+    },
+    "success": "مننه د خپل نظر لپاره. ژر تر ژره به وڅېړل شي او ځواب درکړل شي."
+  },
+  "ethicsCompliancePage": {
+    "breadcrumb": "ethics-compliance",
+    "title": "اخلاق او پابندي",
+    "metaTitle": "اخلاق او پابندي - د ذهني ماموریت سازمان",
+    "metaDescription": "د ذهني ماموریت سازمان د اخلاق، شفافیت او پابندۍ ژمنتیا. د زموږ د اخلاقي معیارونو او د پابندۍ پالیسیو په اړه نور ولولئ.",
+    "commitment": {
+      "title": "زموږ ژمنتیا",
+      "body": "د ذهني ماموریت سازمان (MMO) ژمن دی چې په خپلو ټولو کړنو کې د اخلاقو، رښتینولۍ او پابندۍ لوړې کچې وساتي. موږ له شفافیت او حساب ورکونې سره کار کوو."
+    },
+    "codeOfConduct": {
+      "title": "د چلند منشور",
+      "intro": "زموږ د چلند منشور کې شامل دي:",
+      "items": [
+        "په ټولو چارو کې رښتینولي او امانتداري",
+        "د بشري حقونو او کرامت درناوی",
+        "په مالي مدیریت کې شفافیت",
+        "ذینفعانو ته حساب ورکونه",
+        "له ټولو اړوندو قوانینو او مقرراتو سره پابندي"
+      ]
+    },
+    "transparency": {
+      "title": "شفافیت او حساب ورکونه",
+      "body": "موږ د منظم راپور ورکولو، مالي حسابرسیو او له ذینفعانو سره د خلاصو اړیکو له لارې شفافیت ساتو."
+    },
+    "compliance": {
+      "title": "د پابندۍ چوکاټ",
+      "body": "MMO په افغانستان کې له ټولو نافذه قوانینو او مقرراتو سره پابندي کوي، په شمول د مدني ټولنو فعالیتونه، مالي مدیریت او بشري کارونه."
+    },
+    "reporting": {
+      "title": "اندېښنې راپورول",
+      "body": "که تاسو د اخلاقو یا پابندۍ په اړه اندېښنه لرئ، مهرباني وکړئ د شکایتونو او نظرونو له میکانیزم څخه کار واخلئ."
+    }
+  },
+  "programStay": {
+    "metaTitle": "په افغانستان کې پاتې کېدل پروګرام - د ذهني ماموریت سازمان | د بیا ادغام ملاتړ",
+    "metaDescription": "د ذهني ماموریت سازمان د افغانستان پاتې کېدلو پروګرام بیرته راستنېدونکو او IDPs ته د ملاتړ او بیا ادغام خدمتونه برابروي.",
+    "metaKeywords": "په افغانستان کې پاتې کېدل پروګرام, د بیا ادغام ملاتړ, د MMO پروګرامونه",
+    "title": "په افغانستان کې پاتې کېدل پروګرام",
+    "subtitle": "د بیا ادغام او ملاتړ خدمتونه",
+    "intro": "د افغانستان پاتې کېدلو پروګرام د بیرته راستنېدونکو، کورنیو بې ځایه شویو (IDPs) او زیانمنو وګړو لپاره د ملاتړ پراخ خدمتونه وړاندې کوي چې غواړي خپل ژوند په افغانستان کې بېرته جوړ کړي. دغه پروګرام د بریالي بیا ادغام او د اساسي خدمتونو وړاندې کولو باندې تمرکز کوي.",
+    "objectivesTitle": "د پروګرام موخې",
+    "objectives": [
+      "د بیرته راستنېدونکو او IDPs بریالي بیا ادغام ته ملاتړ",
+      "د اساسي خدمتونو او مرستو وړاندې کول",
+      "د استوګنې او بنسټیزو اړتیاوو ته د لاسرسي اسانتیا",
+      "تعلیم او روغتیا ته د لاسرسي ملاتړ",
+      "ټولنیز یووالي او په ټولنه کې ادغام ته وده ورکول"
+    ],
+    "servicesTitle": "ورکول شوي خدمات",
+    "services": [
+      "موقتي سرپناه او د استوګنې ملاتړ",
+      "بیړنۍ مرسته (خواړه، غیر غذایي توکي)",
+      "د تعلیم او روزنې فرصتونه",
+      "روغتیایي راجع کولو او ملاتړ",
+      "حقوقي مرسته او د اسنادو ملاتړ",
+      "رواني-ټولنیز ملاتړ خدمتونه"
+    ],
+    "reachTitle": "د پروګرام پوښښ",
+    "reachBody": "د افغانستان پاتې کېدلو پروګرام په څو ولایتونو کې فعالیت کوي، زرګونو کورنیو او هغو کسانو ته مهم ملاتړ برابروي چې د بیا ادغام مرستې ته اړتیا لري.",
+    "partnershipsTitle": "شراکتونه",
+    "partnershipsBody": "موږ د ملګرو ملتونو ادارو، دولتي ادارو او نورو بشردوستانه سازمانونو سره نږدې کار کوو ترڅو د ملاتړ خدمتونه همغږي کړو او مستفیدینو ته پراخ ملاتړ ډاډمن کړو."
+  },
+  "gallery": {
+    "view": "کتنه",
+    "title": "ګالري",
+    "metaTitle": "ګالري - د ذهني ماموریت سازمان | انځورونه او ویډیوګانې",
+    "metaDescription": "د ذهني ماموریت سازمان ګالري وګورئ - د افغانستان په کچه زموږ د پروګرامونو او فعالیتونو انځورونه او ویډیوګانې.",
+    "metaKeywords": "MMO ګالري انځورونه ویډیوګانې، د ذهني ماموریت ګالري افغانستان",
+    "prev": "پخوانی",
+    "next": "راتلونکی",
+    "loading": "په پورته کولو کې...",
+    "loadMore": "نور ښکاره کړئ",
+    "all": "ټول",
+    "noItems": "هیڅ د ګالري توکي ونه موندل شول",
+    "causes": "سببونه",
+    "event": "پیښه",
+    "donation": "خیرات",
+    "close": "بند کول",
+    "previous": "پخوانی",
+    "imageNotFound": "انځور پیدا نشو"
+  },
+  "resources": {
+    "reportsMetaTitle": "راپورونه او خپرونې - Mission Mind Organization",
+    "reportsMetaDescription": "د Mission Mind Organization کلني راپورونه، د پروژو راپورونه او خپرونې ته لاسرسی. د کلني راپور PDF ډاونلوډ کړئ.",
+    "reportsPublicationsTitle": "راپورونه او خپرونې",
+    "reportsBreadcrumb": "reports",
+    "reportsIntro": "زموږ راپورونو او خپرونو ته لاسرسی ومومئ.",
+    "errorLoadingReports": "د راپورونو په پورته کولو کې تېروتنه",
+    "downloadPdf": "PDF ډاونلوډ کړئ",
+    "noFile": "فایل شتون نه لري",
+    "noReports": "اوس مهال هېڅ راپور نشته."
+  },
+  "cookies": {
+    "bannerTitle": "We use cookies",
+    "bannerText": "This website uses cookies to enhance your browsing experience and analyze website traffic.",
+    "learnMore": "Learn more",
+    "necessaryOnly": "Necessary Only",
+    "customize": "Customize",
+    "acceptAll": "Accept All",
+    "saved": "Cookie preferences saved",
+    "savedAll": "All cookie preferences saved successfully!",
+    "pageTitle": "Cookie Settings",
+    "pageLead": "Manage your cookie preferences. You can enable or disable different types of cookies below.",
+    "necessaryTitle": "Necessary Cookies",
+    "necessaryDesc": "These cookies are essential for the website to function properly. They cannot be disabled.",
+    "analyticsTitle": "Analytics Cookies",
+    "analyticsDesc": "These cookies help us understand how visitors interact with our website by collecting and reporting information anonymously.",
+    "marketingTitle": "Marketing Cookies",
+    "marketingDesc": "These cookies are used to deliver advertisements and track campaign performance.",
+    "functionalTitle": "Functional Cookies",
+    "functionalDesc": "These cookies enable enhanced functionality and personalization, such as remembering your language preference.",
+    "savePreferences": "Save Preferences"
+  },
+  "certificates": {
+    "pageTitle": "د فارغ التحصیلانو سرتیفیکیتونه",
+    "pageDescription": "د MMO پروګرامونو د فارغ التحصیلانو ورکړل شوي سرتیفیکیتونه وګورئ",
+    "breadcrumb": "د فارغ التحصیلانو سرتیفیکیتونه",
+    "title": "د فارغ التحصیلانو سرتیفیکیتونه",
+    "description": "د پروګرام فارغ التحصیلانو سرتیفیکیتونه چې د دوی د لاسته راوړنو او مهارتونو په قدر کې ورکول کیږي",
+    "searchPlaceholder": "سرتیفیکیتونه وپلټئ...",
+    "recipient": "اخیستونکی",
+    "program": "پروګرام",
+    "date": "نېټه",
+    "viewCertificate": "سرتیفیکیت وګورئ",
+    "noResults": "هېڅ سرتیفیکیت ستاسو په معیورونو سره سم ونه موندل شو.",
+    "allCategories": "ټولې کټګورۍ",
+    "leadership": "رهبري",
+    "vocationalTraining": "حرفهوي روزنه",
+    "health": "روغتيا",
+    "education": "روزنه"
   }
 }
-

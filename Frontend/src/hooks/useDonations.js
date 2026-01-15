@@ -1,71 +1,50 @@
+/**
+ * Donations Hook
+ * Hook for fetching donation configuration
+ */
+
 import { useState, useEffect } from 'react';
+import { getDonationConfig } from '../services/donations.service';
 
-export const useDonationConfig = () => {
-    const [config, setConfig] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+/**
+ * useDonationConfig Hook
+ * Fetches donation configuration
+ * @param {boolean} immediate - Fetch immediately (default: true)
+ * @returns {object} - { config, loading, error, refetch }
+ */
+export const useDonationConfig = (immediate = true) => {
+  const [config, setConfig] = useState(null);
+  const [loading, setLoading] = useState(immediate);
+  const [error, setError] = useState(null);
 
-    useEffect(() => {
-        const fetchDonationConfig = async () => {
-            try {
-                setLoading(true);
-                // Default configuration for donations
-                const defaultConfig = {
-                    amountQuestion: 'How much would you like to donate?',
-                    recurringQuestion: 'Would you like to make a regular donation?',
-                    recurringDescription: 'Set up recurring donations to support our mission continuously.',
-                    presetAmounts: [20, 30, 60, 80],
-                    paymentMethods: [
-                        { id: 'dbt', label: 'Direct Bank Transfer' },
-                        { id: 'cp', label: 'Cheque Payment' },
-                        { id: 'stripe', label: 'Stripe Payment' },
-                        { id: 'paypal', label: 'PayPal Payment' }
-                    ],
-                    donationPeriods: [
-                        { id: 'one_time', label: 'One Time' },
-                        { id: 'monthly', label: 'Monthly' },
-                        { id: 'yearly', label: 'Yearly' }
-                    ],
-                    cities: [
-                        'Kabul',
-                        'Herat',
-                        'Nangarhar',
-                        'Balkh',
-                        'Kandahar',
-                        'Kunduz',
-                        'Jalalabad',
-                        'Mazar-i-Sharif',
-                        'Baghlan',
-                        'Badakhshan',
-                        'Khost',
-                        'Parwan',
-                        'Kapisa',
-                        'Logar',
-                        'Wardak',
-                        'Takhar',
-                        'Paktia',
-                        'Paktika',
-                        'Ghor',
-                        'Farah'
-                    ]
-                };
+  const fetchConfig = async () => {
+    setLoading(true);
+    setError(null);
 
-                // Simulate async fetch - in production, this would call your API
-                setTimeout(() => {
-                    setConfig(defaultConfig);
-                    setLoading(false);
-                }, 500);
-            } catch (err) {
-                setError(err.message);
-                setLoading(false);
-            }
-        };
+    try {
+      const result = await getDonationConfig();
+      setConfig(result);
+      return result;
+    } catch (err) {
+      setError(err);
+      setConfig(null);
+      throw err;
+    } finally {
+      setLoading(false);
+    }
+  };
 
-        fetchDonationConfig();
-    }, []);
+  useEffect(() => {
+    if (immediate) {
+      fetchConfig();
+    }
+  }, [immediate]);
 
-    return { config, loading, error };
+  return {
+    config,
+    loading,
+    error,
+    refetch: fetchConfig,
+  };
 };
-
-export default useDonationConfig;
 

@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
+import { Consent } from './consent';
+import { useTranslation } from 'react-i18next';
 
 const CookieSettings = () => {
+    const { t } = useTranslation();
     const [cookies, setCookies] = useState({
         necessary: true, // Always enabled
         analytics: false,
@@ -11,11 +14,8 @@ const CookieSettings = () => {
 
     useEffect(() => {
         // Load saved preferences
-        const saved = localStorage.getItem('cookiePreferences');
-        if (saved) {
-            const parsed = JSON.parse(saved);
-            setCookies({ ...cookies, ...parsed });
-        }
+        const saved = Consent.getPreferences();
+        setCookies({ ...cookies, ...saved });
     }, []);
 
     const handleChange = (type) => {
@@ -23,13 +23,13 @@ const CookieSettings = () => {
         
         const newCookies = { ...cookies, [type]: !cookies[type] };
         setCookies(newCookies);
-        localStorage.setItem('cookiePreferences', JSON.stringify(newCookies));
-        toast.success('Cookie preferences saved');
+        Consent.setPreferences(newCookies);
+        toast.success(t('cookies.saved'));
     };
 
     const saveAll = () => {
-        localStorage.setItem('cookiePreferences', JSON.stringify(cookies));
-        toast.success('All cookie preferences saved successfully!');
+        Consent.setPreferences(cookies);
+        toast.success(t('cookies.savedAll'));
     };
 
     return (
@@ -38,21 +38,16 @@ const CookieSettings = () => {
                 <div className="row">
                     <div className="col-lg-10 mx-auto">
                         <div className="cookie-settings-content">
-                            <h1>Cookie Settings</h1>
-                            <p className="lead">
-                                Manage your cookie preferences. You can enable or disable different types 
-                                of cookies below.
+                            <h1>{t('cookies.pageTitle')}</h1>
+                            <p className="lead">{t('cookies.pageLead')}
                             </p>
 
                             <div className="cookie-categories mt-5">
                                 <div className="cookie-category mb-4">
                                     <div className="d-flex justify-content-between align-items-center mb-2">
                                         <div>
-                                            <h3>Necessary Cookies</h3>
-                                            <p className="mb-0">
-                                                These cookies are essential for the website to function properly. 
-                                                They cannot be disabled.
-                                            </p>
+                                            <h3>{t('cookies.necessaryTitle')}</h3>
+                                            <p className="mb-0">{t('cookies.necessaryDesc')}</p>
                                         </div>
                                         <div className="form-check form-switch">
                                             <input 
@@ -68,11 +63,8 @@ const CookieSettings = () => {
                                 <div className="cookie-category mb-4">
                                     <div className="d-flex justify-content-between align-items-center mb-2">
                                         <div>
-                                            <h3>Analytics Cookies</h3>
-                                            <p className="mb-0">
-                                                These cookies help us understand how visitors interact with our 
-                                                website by collecting and reporting information anonymously.
-                                            </p>
+                                            <h3>{t('cookies.analyticsTitle')}</h3>
+                                            <p className="mb-0">{t('cookies.analyticsDesc')}</p>
                                         </div>
                                         <div className="form-check form-switch">
                                             <input 
@@ -88,11 +80,8 @@ const CookieSettings = () => {
                                 <div className="cookie-category mb-4">
                                     <div className="d-flex justify-content-between align-items-center mb-2">
                                         <div>
-                                            <h3>Marketing Cookies</h3>
-                                            <p className="mb-0">
-                                                These cookies are used to deliver advertisements and track 
-                                                campaign performance.
-                                            </p>
+                                            <h3>{t('cookies.marketingTitle')}</h3>
+                                            <p className="mb-0">{t('cookies.marketingDesc')}</p>
                                         </div>
                                         <div className="form-check form-switch">
                                             <input 
@@ -108,11 +97,8 @@ const CookieSettings = () => {
                                 <div className="cookie-category mb-4">
                                     <div className="d-flex justify-content-between align-items-center mb-2">
                                         <div>
-                                            <h3>Functional Cookies</h3>
-                                            <p className="mb-0">
-                                                These cookies enable enhanced functionality and personalization, 
-                                                such as remembering your language preference.
-                                            </p>
+                                            <h3>{t('cookies.functionalTitle')}</h3>
+                                            <p className="mb-0">{t('cookies.functionalDesc')}</p>
                                         </div>
                                         <div className="form-check form-switch">
                                             <input 
@@ -128,7 +114,7 @@ const CookieSettings = () => {
 
                             <div className="mt-4">
                                 <button onClick={saveAll} className="btn btn-primary">
-                                    Save Preferences
+                                    {t('cookies.savePreferences')}
                                 </button>
                             </div>
                         </div>
@@ -140,6 +126,7 @@ const CookieSettings = () => {
 };
 
 export default CookieSettings;
+
 
 
 

@@ -24,6 +24,8 @@ export const decryptRequest = (req, res, next) => {
 
   // Skip decryption for specific endpoints that don't need it
   const skipDecryptionEndpoints = [
+    '/organization-profile/mission-vision',
+    '/bck/organization-profile/mission-vision',
     '/admin/auth/verify-recaptcha',
     '/recaptcha',
     '/captcha',

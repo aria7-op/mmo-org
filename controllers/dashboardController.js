@@ -5,7 +5,7 @@ import usersModel from '../models/usersModel.js';
 import auditLogModel from '../models/auditLogModel.js';
 import newsModel from '../models/newsModel.js';
 import VisitorTracking from '../models/visitorTrackingModel.js';
-import Program from '../models/programModel.js';
+import Program from '../models/Program.js';
 import FocusArea from '../models/focusAreaModel.js';
 import Province from '../models/provinceModel.js';
 

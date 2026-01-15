@@ -57,11 +57,8 @@ export const getTeamMemberById = async (id) => {
  */
 export const getBoardMembers = async () => {
   try {
-    return await getAllTeamMembers({
-      role: 'Board',
-      active: true,
-      status: 'Published',
-    });
+    const response = await get('/organization-profile/board');
+    return response?.data?.data || response?.data || response;
   } catch (error) {
     throw error;
   }
@@ -73,11 +70,8 @@ export const getBoardMembers = async () => {
  */
 export const getExecutiveTeam = async () => {
   try {
-    return await getAllTeamMembers({
-      role: 'Executive',
-      active: true,
-      status: 'Published',
-    });
+    const response = await get('/organization-profile/executive');
+    return response?.data?.data || response?.data || response;
   } catch (error) {
     throw error;
   }

@@ -75,7 +75,29 @@ const volunteerSchema = new Schema({
             type: String,
             required: false
         }
-    }]
+    }],
+    image: {
+        url: {
+            type: String,
+            required: false
+        },
+        filename: {
+            type: String,
+            required: false
+        },
+        originalName: {
+            type: String,
+            required: false
+        },
+        size: {
+            type: Number,
+            required: false
+        },
+        mimetype: {
+            type: String,
+            required: false
+        }
+    }
 }, {
     timestamps: true
 });

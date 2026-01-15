@@ -206,7 +206,24 @@ export const getAuditLogStats = async (req, res) => {
 
 export const createAuditLog = async (auditData) => {
     try {
-        const auditLog = new auditLogModel(auditData);
+        // Sanitize fields to avoid enum validation errors
+        const allowedActions = ['CREATE','UPDATE','DELETE','LOGIN','LOGOUT','FAILED_LOGIN','BULK_UPDATE','EXPORT','IMPORT','VIEW','SEARCH','APPROVE','REJECT','ACCEPT'];
+        const allowedResources = [
+            'exhibition','event','article','gallery','user','system','audit','media','settings',
+            'research','news','magazine','library','highlight','vision','team-member','opportunity',
+            'ticket','contact','faq','newsletter','audio-tour','interactive-display','page-settings',
+            'museum-hours','donation','visitor','dashboard','admin','session','about','directions','fees'
+        ];
+
+        const sanitized = { ...auditData };
+        if (sanitized.action && !allowedActions.includes(sanitized.action)) {
+            delete sanitized.action; // let schema allow undefined (not required)
+        }
+        if (sanitized.resource && !allowedResources.includes(sanitized.resource)) {
+            sanitized.resource = 'system';
+        }
+
+        const auditLog = new auditLogModel(sanitized);
         await auditLog.save();
         return auditLog;
     } catch (error) {

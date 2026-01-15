@@ -21,7 +21,7 @@ const SingleBlog2ColumnContent = ({ blog }) => {
                             </div>
                             <h2><Link to="/blog-details">{title}</Link></h2>
                             <p>{text}</p>
-                            <Link to="/blog-details" className="post-link">read more</Link>
+                            <Link to="/blog-details" className="post-link">{t('common.readMore', 'Read More')}</Link>
                         </div>
                     </div>
                 </div>

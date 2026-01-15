@@ -17,8 +17,10 @@ export const useCaseStudies = (params = {}) => {
     setError(null);
     try {
       const result = await getCaseStudies(params);
-      setCaseStudies(result.data || []);
-      setPagination(result.pagination || null);
+      const items = Array.isArray(result) ? result : (result?.data || []);
+      const pager = Array.isArray(result) ? null : (result?.pagination || null);
+      setCaseStudies(items);
+      setPagination(pager);
     } catch (err) {
       setError(err);
       console.error('Error fetching case studies:', err);
@@ -40,5 +42,6 @@ export const useCaseStudies = (params = {}) => {
     refetch: fetchCaseStudies,
   };
 };
+
 
 

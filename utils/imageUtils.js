@@ -8,6 +8,65 @@ const __dirname = path.dirname(__filename);
 // Base images directory
 const baseImagesDir = path.join(__dirname, '..', 'includes', 'images');
 
+// Ensure base images directory exists
+if (!fs.existsSync(baseImagesDir)) {
+  fs.mkdirSync(baseImagesDir, { recursive: true });
+}
+
+/**
+ * Save a base64 or data URI image to disk under includes/images/{collection}/{year}/{month}
+ * Returns the relative URL path starting with /includes/images/...
+ * @param {string} collectionName
+ * @param {string} dataUriOrBase64
+ * @param {string} [fallbackExt] - optional fallback extension (e.g., 'png')
+ * @returns {string|null}
+ */
+export const saveBase64Image = (collectionName, dataUriOrBase64, fallbackExt = 'png') => {
+  try {
+    if (!dataUriOrBase64 || typeof dataUriOrBase64 !== 'string') return null;
+
+    // Detect data URI format: data:image/png;base64,AAAA...
+    let mime = 'image/' + fallbackExt;
+    let base64Data = dataUriOrBase64;
+
+    const dataUriMatch = dataUriOrBase64.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.*)$/);
+    if (dataUriMatch) {
+      mime = dataUriMatch[1];
+      base64Data = dataUriMatch[2];
+    }
+
+    // Derive extension from mime
+    const extFromMime = mime.split('/')[1] || fallbackExt;
+    const ext = extFromMime.toLowerCase().replace('svg+xml', 'svg');
+
+    // Prepare directories
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const collectionDir = path.join(baseImagesDir, collectionName);
+    const yearDir = path.join(collectionDir, year.toString());
+    const monthDir = path.join(yearDir, month);
+    [collectionDir, yearDir, monthDir].forEach((dir) => {
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    });
+
+    // Generate unique filename
+    const timestamp = Date.now();
+    const rand = Math.random().toString(36).slice(2, 10);
+    const filename = `img_${timestamp}_${rand}.${ext}`;
+
+    // Write file
+    const filePath = path.join(monthDir, filename);
+    fs.writeFileSync(filePath, Buffer.from(base64Data, 'base64'));
+
+    // Return relative URL path consistent with static serving
+    return `/includes/images/${collectionName}/${year}/${month}/${filename}`;
+  } catch (e) {
+    console.error('Failed to save base64 image:', e);
+    return null;
+  }
+};
+
 /**
  * Get the full path for an image
  * @param {string} imagePath - Relative image path (e.g., /images/gallery/2024/01/image.jpg)

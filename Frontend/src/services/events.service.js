@@ -3,9 +3,9 @@
  * Handles events API operations
  */
 
-import { get, post, put, del, uploadFile } from './apiClient';
-import { API_ENDPOINTS } from '../config/api.config';
-import { createFormData } from '../utils/apiUtils';
+import { get, post, put, del, uploadFile } from "./apiClient";
+import { API_ENDPOINTS } from "../config/api.config";
+import { createFormData } from "../utils/apiUtils";
 
 /**
  * Get all events with optional filters
@@ -27,7 +27,7 @@ export const getAllEvents = async (params = {}) => {
     };
 
     const response = await get(API_ENDPOINTS.EVENTS, queryParams);
-    
+
     if (response.success) {
       return {
         data: response.data || [],
@@ -35,26 +35,39 @@ export const getAllEvents = async (params = {}) => {
       };
     }
 
-    throw new Error(response.message || 'Failed to fetch events');
+    throw new Error(response.message || "Failed to fetch events");
   } catch (error) {
     throw error;
   }
 };
 
 /**
- * Get single event by ID
- * @param {string} id - Event ID
+ * Get single event by ID or slug
+ * @param {string} idOrSlug - Event ID or slug
  * @returns {Promise<object>} - Event data
  */
-export const getEventById = async (id) => {
+export const getEventById = async (idOrSlug) => {
   try {
-    const response = await get(API_ENDPOINTS.EVENTS_BY_ID(id));
-    
+    const val = String(idOrSlug || "").trim();
+    const isLikelyObjectId = /^[a-fA-F0-9]{24}$/.test(val);
+
+    // Extract ID from slug format (name-id) for our custom slug format
+    let eventId = val;
+    if (!isLikelyObjectId && val.includes("-")) {
+      const parts = val.split("-");
+      const potentialId = parts[parts.length - 1];
+      if (/^[a-fA-F0-9]{24}$/.test(potentialId)) {
+        eventId = potentialId;
+      }
+    }
+
+    const response = await get(API_ENDPOINTS.EVENTS_BY_ID(eventId));
+
     if (response.success && response.data) {
       return response.data;
     }
 
-    throw new Error(response.message || 'Event not found');
+    throw new Error(response.message || "Event not found");
   } catch (error) {
     throw error;
   }
@@ -67,23 +80,40 @@ export const getEventById = async (id) => {
  * @param {string} token - Auth token
  * @returns {Promise<object>} - Created event data
  */
-export const createEvent = async (eventData, imageFile = null, token = null) => {
+export const createEvent = async (
+  eventData,
+  imageFile = null,
+  token = null,
+  onProgress = null
+) => {
   try {
     // Only pass file if it's a valid File instance
     const validFile = imageFile instanceof File ? imageFile : null;
-    const formData = createFormData(eventData, validFile, 'imageFile');
-    
+    const formData = createFormData(eventData, validFile, "imageFile");
+
     const response = await uploadFile(API_ENDPOINTS.EVENTS, formData, {
       headers: {
         Authorization: token ? `Bearer ${token}` : undefined,
       },
+      onUploadProgress: onProgress
+        ? (ev) => {
+            if (ev.total) {
+              const percent = Math.round((ev.loaded * 100) / ev.total);
+              try {
+                onProgress(percent);
+              } catch (e) {
+                /* ignore callback errors */
+              }
+            }
+          }
+        : undefined,
     });
 
     if (response.success) {
       return response.data || response;
     }
 
-    throw new Error(response.message || 'Failed to create event');
+    throw new Error(response.message || "Failed to create event");
   } catch (error) {
     throw error;
   }
@@ -97,24 +127,46 @@ export const createEvent = async (eventData, imageFile = null, token = null) => 
  * @param {string} token - Auth token
  * @returns {Promise<object>} - Updated event data
  */
-export const updateEvent = async (id, eventData, imageFile = null, token = null) => {
+export const updateEvent = async (
+  id,
+  eventData,
+  imageFile = null,
+  token = null,
+  onProgress = null
+) => {
   try {
     // Only pass file if it's a valid File instance
     const validFile = imageFile instanceof File ? imageFile : null;
-    const formData = createFormData(eventData, validFile, 'imageFile');
-    
-    const response = await uploadFile(API_ENDPOINTS.EVENTS_BY_ID(id), formData, {
-      method: 'PUT',
-      headers: {
-        Authorization: token ? `Bearer ${token}` : undefined,
-      },
-    });
+    const formData = createFormData(eventData, validFile, "imageFile");
+
+    const response = await uploadFile(
+      API_ENDPOINTS.EVENTS_BY_ID(id),
+      formData,
+      {
+        method: "PUT",
+        headers: {
+          Authorization: token ? `Bearer ${token}` : undefined,
+        },
+        onUploadProgress: onProgress
+          ? (ev) => {
+              if (ev.total) {
+                const percent = Math.round((ev.loaded * 100) / ev.total);
+                try {
+                  onProgress(percent);
+                } catch (e) {
+                  /* ignore callback errors */
+                }
+              }
+            }
+          : undefined,
+      }
+    );
 
     if (response.success) {
       return response.data || response;
     }
 
-    throw new Error(response.message || 'Failed to update event');
+    throw new Error(response.message || "Failed to update event");
   } catch (error) {
     throw error;
   }
@@ -138,7 +190,7 @@ export const deleteEvent = async (id, token = null) => {
       return response;
     }
 
-    throw new Error(response.message || 'Failed to delete event');
+    throw new Error(response.message || "Failed to delete event");
   } catch (error) {
     throw error;
   }
@@ -154,7 +206,7 @@ export const incrementEventViews = async (id) => {
     const response = await post(API_ENDPOINTS.EVENTS_VIEW(id));
     return response;
   } catch (error) {
-    console.warn('Failed to track event view:', error);
+    console.warn("Failed to track event view:", error);
     return { success: false };
   }
 };
@@ -169,7 +221,7 @@ export const incrementEventLikes = async (id) => {
     const response = await post(API_ENDPOINTS.EVENTS_LIKE(id));
     return response;
   } catch (error) {
-    console.warn('Failed to track event like:', error);
+    console.warn("Failed to track event like:", error);
     return { success: false };
   }
 };
@@ -184,9 +236,7 @@ export const incrementEventShares = async (id) => {
     const response = await post(API_ENDPOINTS.EVENTS_SHARE(id));
     return response;
   } catch (error) {
-    console.warn('Failed to track event share:', error);
+    console.warn("Failed to track event share:", error);
     return { success: false };
   }
 };
-
-

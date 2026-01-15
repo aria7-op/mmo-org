@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { useDonationConfig } from '../../hooks/useDonations';
-import { submitDonation } from '../../services/donation.service';
+import { submitDonation } from '../../services/donations.service';
 import { useTranslation } from 'react-i18next';
 import LoadingSpinner from '../common/LoadingSpinner';
 import { toast } from 'react-toastify';
+import { sanitizeByType } from '../../utils/inputSanitizer';
+import { IMAGE_BASE_URL } from '../../config/api.config';
 
 const DonationContent = () => {
     const { t } = useTranslation();
@@ -63,8 +65,17 @@ const DonationContent = () => {
     };
 
     const handleInputChange = (e) => {
-        const { name, value } = e.target;
-        setFormData({ ...formData, [name]: value });
+        const { name, value, type } = e.target;
+        let inputType = 'text';
+        if (type === 'email') {
+            inputType = 'email';
+        } else if (type === 'number') {
+            inputType = 'number';
+        }
+
+        const sanitizedValue = sanitizeByType(value, inputType);
+
+        setFormData({ ...formData, [name]: sanitizedValue });
         if (name === 'amount') {
             setSelectedAmount(null);
         }
@@ -72,7 +83,7 @@ const DonationContent = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        
+
         if (!formData.amount || formData.amount <= 0) {
             toast.error(t('donation.errorAmountRequired', 'Please enter a valid amount'));
             return;
@@ -85,19 +96,20 @@ const DonationContent = () => {
 
         setSubmitting(true);
         try {
+            // Data is already sanitized from state
             const response = await submitDonation({
-                firstName: formData.firstName,
-                lastName: formData.lastName,
-                email: formData.email,
-                amount: parseFloat(formData.amount),
+                firstName: formData.firstName.trim(),
+                lastName: formData.lastName.trim(),
+                email: formData.email.trim(),
+                amount: parseFloat(formData.amount) || 0,
                 city: formData.city,
-                zipCode: formData.zipCode,
+                zipCode: formData.zipCode.trim(),
                 paymentMethod: formData.paymentMethod,
                 period: formData.period
             });
 
             toast.success(t('donation.successSubmitted', 'Donation submitted successfully!'));
-            
+
             // Update donation stats in localStorage
             const currentStats = localStorage.getItem('donationStats');
             const stats = currentStats ? JSON.parse(currentStats) : { totalAmount: 0, donationCount: 0 };
@@ -108,7 +120,7 @@ const DonationContent = () => {
 
             // Trigger update in header
             window.dispatchEvent(new Event('donationUpdated'));
-            
+
             // Reset form
             setFormData({
                 firstName: '',
@@ -272,32 +284,32 @@ const DonationContent = () => {
                                             {/* Address & Payment Information */}
                                             <div className="one-column-single">
                                                 <div className="row">
-                                    <div className="col-md-4">
-                                        <select
-                                            name='city'
-                                            value={formData.city}
-                                            onChange={handleInputChange}
-                                            style={{
-                                                color: '#333',
-                                                backgroundColor: '#fff',
-                                                padding: '10px 12px',
-                                                borderRadius: 6,
-                                                border: '1px solid #ddd',
-                                                fontSize: 14,
-                                                cursor: 'pointer',
-                                                width: '100%',
-                                                appearance: 'auto',
-                                                WebkitAppearance: 'auto'
-                                            }}
-                                        >
-                                            <option value="" style={{ color: '#999' }}>{t('donation.selectCity', 'Select City')}</option>
-                                            {cities.map((city) => (
-                                                <option key={city} value={city} style={{ color: '#333', backgroundColor: '#fff' }}>
-                                                    {city}
-                                                </option>
-                                            ))}
-                                        </select>
-                                    </div>
+                                                    <div className="col-md-4">
+                                                        <select
+                                                            name='city'
+                                                            value={formData.city}
+                                                            onChange={handleInputChange}
+                                                            style={{
+                                                                color: '#333',
+                                                                backgroundColor: '#fff',
+                                                                padding: '10px 12px',
+                                                                borderRadius: 6,
+                                                                border: '1px solid #ddd',
+                                                                fontSize: 14,
+                                                                cursor: 'pointer',
+                                                                width: '100%',
+                                                                appearance: 'auto',
+                                                                WebkitAppearance: 'auto'
+                                                            }}
+                                                        >
+                                                            <option value="" style={{ color: '#999' }}>{t('donation.selectCity', 'Select City')}</option>
+                                                            {cities.map((city) => (
+                                                                <option key={city} value={city} style={{ color: '#333', backgroundColor: '#fff' }}>
+                                                                    {city}
+                                                                </option>
+                                                            ))}
+                                                        </select>
+                                                    </div>
                                                     <div className="col-md-4">
                                                         <input
                                                             type="text"
@@ -309,33 +321,33 @@ const DonationContent = () => {
                                                             required
                                                         />
                                                     </div>
-                                    <div className="col-md-4">
-                                        <select
-                                            name='paymentMethod'
-                                            value={formData.paymentMethod}
-                                            onChange={handleInputChange}
-                                            required
-                                            style={{
-                                                color: '#333',
-                                                backgroundColor: '#fff',
-                                                padding: '10px 12px',
-                                                borderRadius: 6,
-                                                border: '1px solid #ddd',
-                                                fontSize: 14,
-                                                cursor: 'pointer',
-                                                width: '100%',
-                                                appearance: 'auto',
-                                                WebkitAppearance: 'auto'
-                                            }}
-                                        >
-                                            <option value="" style={{ color: '#999' }}>{t('donation.selectPaymentMethod', 'Payment Method')}</option>
-                                            {paymentMethods.map((method) => (
-                                                <option key={method.id} value={method.id} style={{ color: '#333', backgroundColor: '#fff' }}>
-                                                    {method.label}
-                                                </option>
-                                            ))}
-                                        </select>
-                                    </div>
+                                                    <div className="col-md-4">
+                                                        <select
+                                                            name='paymentMethod'
+                                                            value={formData.paymentMethod}
+                                                            onChange={handleInputChange}
+                                                            required
+                                                            style={{
+                                                                color: '#333',
+                                                                backgroundColor: '#fff',
+                                                                padding: '10px 12px',
+                                                                borderRadius: 6,
+                                                                border: '1px solid #ddd',
+                                                                fontSize: 14,
+                                                                cursor: 'pointer',
+                                                                width: '100%',
+                                                                appearance: 'auto',
+                                                                WebkitAppearance: 'auto'
+                                                            }}
+                                                        >
+                                                            <option value="" style={{ color: '#999' }}>{t('donation.selectPaymentMethod', 'Payment Method')}</option>
+                                                            {paymentMethods.map((method) => (
+                                                                <option key={method.id} value={method.id} style={{ color: '#333', backgroundColor: '#fff' }}>
+                                                                    {method.label}
+                                                                </option>
+                                                            ))}
+                                                        </select>
+                                                    </div>
                                                 </div>
                                                 <div className="col-md-12">
                                                     <input
@@ -352,7 +364,7 @@ const DonationContent = () => {
                                         </form>
                                     </div>
                                     <div className="payment-gateway">
-                                        <img src="/img/payment/payment-gateway.png" alt="payment" />
+                                        <img src={`${IMAGE_BASE_URL}/payment/payment-gateway.png`} alt="payment" />
                                     </div>
                                 </div>
                             </div>

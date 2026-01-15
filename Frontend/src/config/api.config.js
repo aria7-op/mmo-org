@@ -7,13 +7,13 @@
 const isDevelopment = import.meta.env.DEV || import.meta.env.MODE === 'development';
 
 // Base URLs
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 
-  (isDevelopment 
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ||
+  (isDevelopment
     // ? 'http://localhost:5000/bck' 
-    ? 'https://backend.mmo.org.af/bck' 
+    ? 'https://backend.mmo.org.af/bck'
     : 'https://backend.mmo.org.af/bck');
 
-export const IMAGE_BASE_URL = import.meta.env.VITE_IMAGE_BASE_URL || 
+export const IMAGE_BASE_URL = import.meta.env.VITE_IMAGE_BASE_URL ||
   (isDevelopment
     // ? 'http://localhost:5000/includes/images'
     ? 'https://backend.mmo.org.af/includes/images'
@@ -54,10 +54,15 @@ export const API_ENDPOINTS = {
   // Programs
   PROGRAMS: '/programs',
   PROGRAMS_BY_ID: (id) => `/programs/${id}`,
+  PROGRAMS_BY_SLUG: (slug) => `/programs/slug/${slug}`,
+  PROGRAMS_STATUS: (id) => `/programs/${id}/status`,
 
   // Focus Areas
   FOCUS_AREAS: '/focus-areas',
   FOCUS_AREAS_BY_ID: (id) => `/focus-areas/${id}`,
+  FOCUS_AREAS_BY_SLUG: (slug) => `/focus-areas/slug/${slug}`,
+  FOCUS_AREAS_STATUS: (id) => `/focus-areas/${id}/status`,
+  FOCUS_AREAS_BACKFILL_STATUS: '/focus-areas/backfill-status',
 
   // Provinces
   PROVINCES: '/provinces',
@@ -92,6 +97,7 @@ export const API_ENDPOINTS = {
   OPPORTUNITY_APPLY: (id) => `/opportunity/${id}/apply`,
   JOBS_APPLY: '/jobs/apply',
   OPPORTUNITY_APPLICATIONS: '/opportunity-applications',
+  OPPORTUNITY_APPLICATION_STATUS: (id) => `/opportunity-applications/${id}/status`,
 
   // Resources
   SUCCESS_STORIES: '/success-stories',
@@ -106,6 +112,9 @@ export const API_ENDPOINTS = {
   RFQS_BY_ID: (id) => `/rfqs/${id}`,
   GALLERY: '/gallery',
   GALLERY_BY_ID: (id) => `/gallery/${id}`,
+  GALLERY_VIEW: (id) => `/gallery/${id}/view`,
+  GALLERY_LIKE: (id) => `/gallery/${id}/like`,
+  GALLERY_SHARE: (id) => `/gallery/${id}/share`,
   FAQS: '/faqs',
   FAQS_BY_ID: (id) => `/faqs/${id}`,
 
@@ -114,6 +123,7 @@ export const API_ENDPOINTS = {
 
   // Organization
   ORGANIZATION_PROFILE: '/organization-profile',
+  ORGANIZATION: '/organization',
   ABOUT: '/about',
 
   // Newsletter
@@ -130,6 +140,16 @@ export const API_ENDPOINTS = {
   PAGE_SETTINGS_BY_NAME: (pageName) => `/page-settings/${pageName}`,
   PAGE_SETTINGS_HERO_IMAGE: (pageName) => `/page-settings/${pageName}/hero-image`,
   PAGE_SETTINGS_BODY_IMAGE: (pageName) => `/page-settings/${pageName}/body-image`,
+
+  // Stakeholders & Competencies & Partners & Projects
+  STAKEHOLDERS: '/stakeholders',
+  STAKEHOLDERS_BY_ID: (id) => `/stakeholders/${id}`,
+  COMPETENCIES: '/competencies',
+  COMPETENCIES_BY_ID: (id) => `/competencies/${id}`,
+  PARTNERS: '/partners',
+  PARTNERS_BY_ID: (id) => `/partners/${id}`,
+  PROJECTS: '/projects',
+  PROJECTS_BY_ID: (id) => `/projects/${id}`,
 
   // Health Check
   HEALTH: '/health',
@@ -180,6 +200,7 @@ export const LANGUAGE_MAPPING = {
   dr: 'per', // Dari uses 'per' in API
   ps: 'ps',
 };
+
 
 
 
