@@ -19,7 +19,7 @@ const HeroSlider = () => {
         return obj.en || obj.dr || obj.per || obj.ps || '';
     };
 
-    const homeSettings = pageSettings?.home || pageSettings?.['/'];
+    const homeSettings = pageSettings?.home;
     const dynamicSlides = Array.isArray(homeSettings?.heroImages) && homeSettings.heroImages.length
         ? homeSettings.heroImages
             .map((img, idx) => {
@@ -42,11 +42,9 @@ const HeroSlider = () => {
                     btn2Url,
                 };
             })
-            // Only keep slides that have at least a title or description (non-empty after trim)
+            // Keep all slides that have a valid image URL
             .filter(s => {
-                const hasTitle = !!(s.titleOverride && String(s.titleOverride).trim());
-                const hasDesc = !!(s.subTitleOverride && String(s.subTitleOverride).trim());
-                return hasTitle || hasDesc;
+                return s.fullImageUrl && s.fullImageUrl.trim() !== '';
             })
         : null;
 

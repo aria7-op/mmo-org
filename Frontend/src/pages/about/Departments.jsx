@@ -18,7 +18,7 @@ const Departments = () => {
     const fetchDepartmentsData = async () => {
         try {
             setLoading(true);
-            const response = await fetch('/bck/about/departments');
+            const response = await fetch('https://backend.mmo.org.af/bck/about/departments');
             const result = await response.json();
             
             if (result.success) {

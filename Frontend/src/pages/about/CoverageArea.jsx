@@ -18,7 +18,7 @@ const CoverageArea = () => {
     const fetchCoverageData = async () => {
         try {
             setLoading(true);
-            const response = await fetch('/bck/about/coverage-area');
+            const response = await fetch('https://backend.mmo.org.af/bck/about/coverage-area');
             const result = await response.json();
             
             if (result.success) {

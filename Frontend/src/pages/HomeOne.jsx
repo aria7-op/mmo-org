@@ -16,12 +16,12 @@ import { getImageUrlFromObject } from '../utils/apiUtils';
 const HomeOne = () => {
     const { pageSettings, ensurePageSetting } = usePageSettings();
 
-    // Always fetch from /bck/page-settings/home (API returns pageName:'/' for Home)
+    // Always fetch from /bck/page-settings/home
     useEffect(() => {
-        ensurePageSetting?.('/');
+        ensurePageSetting?.('home');
     }, []);
 
-    const homeSettings = pageSettings?.['/'] || pageSettings?.home;
+    const homeSettings = pageSettings?.home;
 
     const bodyImageUrl = useMemo(() => {
         return homeSettings?.bodyImage ? getImageUrlFromObject(homeSettings.bodyImage) : null;

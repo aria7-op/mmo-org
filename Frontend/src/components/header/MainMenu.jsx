@@ -60,12 +60,19 @@ const MainMenu = () => {
                     <li>
                         <Link to="/what-we-do">{t('navigation.whatWeDo')}</Link>
                         <ul>
+                            {/* What We Do Header */}
+                            <li className="menu-header">What We Do</li>
                             {/* Individual Focus Areas */}
                             {sortedVisibleLinks && sortedVisibleLinks.length > 0 && sortedVisibleLinks.map(({ name, slug }) => (
                                 <li key={slug}><Link to={`/what-we-do/focus-areas/${slug}`}>{name}</Link><span className="menu-desc">Focus area</span></li>
                             ))}
-                            {/* Keep Geographic Coverage */}
-                            <li><Link to="/what-we-do/geographic-coverage">{t('navigation.submenu.workIn15Provinces')}</Link><span className="menu-desc">15 provinces</span></li>
+                            {/* Static What We Do Items */}
+                            <li><Link to="/what-we-do/food-security">Food Security</Link><span className="menu-desc">Food programs</span></li>
+                            <li><Link to="/what-we-do/livelihood-support">Livelihood Support</Link><span className="menu-desc">Livelihood programs</span></li>
+                            
+                            {/* Monitoring and Evaluation Header */}
+                            <li className="menu-header">Monitoring and Evaluation</li>
+                            <li><Link to="/what-we-do/monitoring-evaluation">Monitoring and Evaluation</Link><span className="menu-desc">M&E systems</span></li>
                         </ul>
                     </li>
                     
@@ -73,8 +80,13 @@ const MainMenu = () => {
                     <li>
                         <Link to="/programs/sitc">{t('navigation.programs')}</Link>
                         <ul>
+                            {/* Main Programs Header */}
+                            <li className="menu-header">Main Programs</li>
                             <li><Link to="/programs/sitc">{t('navigation.submenu.sitc')}</Link><span className="menu-desc">SITC program</span></li>
                             <li><Link to="/programs/taaban">{t('navigation.submenu.taaban')}</Link><span className="menu-desc">Taaban initiative</span></li>
+                            
+                            {/* Other Programs Header */}
+                            <li className="menu-header">Other Programs</li>
                             <li><Link to="/programs/stay-in-afghanistan">{t('navigation.submenu.stayInAfghanistan')}</Link><span className="menu-desc">Stay in Afghanistan</span></li>
                         </ul>
                     </li>
@@ -94,6 +106,7 @@ const MainMenu = () => {
                             <li><Link to="/resources/certificates">{t('navigation.submenu.certificates')}</Link><span className="menu-desc">Graduate certificates</span></li>
                             <li><Link to="/resources/case-studies">{t('navigation.submenu.caseStudies')}</Link><span className="menu-desc">Case studies</span></li>
                             <li><Link to="/volunteer">{t('navigation.submenu.volunteerSection')}</Link><span className="menu-desc">Volunteer</span></li>
+                            <li><Link to="/resources/trainings/programs">SITC Training Programs</Link><span className="menu-desc">SITC training programs</span></li>
                         </ul>
                     </li>
                     

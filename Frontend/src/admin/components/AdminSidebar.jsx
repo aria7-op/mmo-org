@@ -142,16 +142,58 @@ const AdminSidebar = ({ isOpen, currentPath, isRTL }) => {
             path: '/admin/newsletter',
         },
         {
+            id: 'articles',
+            titleKey: 'admin.articles',
+            icon: 'fa-newspaper',
+            path: '/admin/articles',
+        },
+        {
             id: 'organization',
             titleKey: 'admin.organization',
             icon: 'fa-building',
             path: '/admin/organization',
         },
         {
+            id: 'our-story',
+            titleKey: 'admin.ourStory',
+            icon: 'fa-book-open',
+            path: '/admin/our-story',
+        },
+        {
+            id: 'goals-objectives',
+            titleKey: 'Goals & Objectives',
+            icon: 'fa-target',
+            path: '/admin/goals-objectives',
+        },
+        {
+            id: 'departments',
+            titleKey: 'Departments',
+            icon: 'fa-sitemap',
+            path: '/admin/departments',
+        },
+        {
+            id: 'strategic-partnerships',
+            titleKey: 'Strategic Partnerships',
+            icon: 'fa-handshake-alt',
+            path: '/admin/strategic-partnerships',
+        },
+        {
+            id: 'coverage-area',
+            titleKey: 'Coverage Area',
+            icon: 'fa-globe-asia',
+            path: '/admin/coverage-area',
+        },
+        {
             id: 'about-content',
             titleKey: 'admin.aboutContent',
             icon: 'fa-info-circle',
             path: '/admin/about-content',
+        },
+        {
+            id: 'welcome-section',
+            titleKey: 'Welcome Section',
+            icon: 'fa-home',
+            path: '/admin/welcome-section',
         },
         {
             id: 'mission-vision',
@@ -270,7 +312,7 @@ const AdminSidebar = ({ isOpen, currentPath, isRTL }) => {
             <nav className="sidebar-nav">
                 {/* All menus except About-grouped ones */}
                 {menuItems
-                    .filter(item => !['about-content', 'mission-vision', 'organization', 'team'].includes(item.id))
+                    .filter(item => !['our-story', 'goals-objectives', 'departments', 'strategic-partnerships', 'coverage-area', 'about-content', 'mission-vision', 'organization', 'team'].includes(item.id))
                     .map(item => (
                         <Link
                             key={item.id}
@@ -344,6 +386,11 @@ const AdminSidebar = ({ isOpen, currentPath, isRTL }) => {
                 {aboutOpen && (
                     <div style={{ background: '#263646' }}>
                         {[
+                            { id: 'our-story', titleKey: 'admin.ourStory', icon: 'fa-book-open', path: '/admin/our-story' },
+                            { id: 'goals-objectives', titleKey: 'Goals & Objectives', icon: 'fa-target', path: '/admin/goals-objectives' },
+                            { id: 'departments', titleKey: 'Departments', icon: 'fa-sitemap', path: '/admin/departments' },
+                            { id: 'strategic-partnerships', titleKey: 'Strategic Partnerships', icon: 'fa-handshake-alt', path: '/admin/strategic-partnerships' },
+                            { id: 'coverage-area', titleKey: 'Coverage Area', icon: 'fa-globe-asia', path: '/admin/coverage-area' },
                             { id: 'about-content', titleKey: 'admin.aboutContent', icon: 'fa-info-circle', path: '/admin/about-content' },
                             { id: 'mission-vision', titleKey: 'admin.missionVision', icon: 'fa-bullseye', path: '/admin/mission-vision' },
                             { id: 'organization', titleKey: 'admin.organization', icon: 'fa-building', path: '/admin/organization' },

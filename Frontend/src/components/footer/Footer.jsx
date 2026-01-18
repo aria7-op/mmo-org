@@ -75,8 +75,9 @@ const Footer = () => {
       >
         <div className="footer-overlay"></div>
         <div className="footer-sec" style={{ padding: '60px 20px 40px 20px' }}>
-          <div className="row">
-            <div className="col-lg-2 col-sm-6">
+          <div className="container" style={{ margin: '0 auto', padding: '0 15px' }}>
+            <div className="row" style={{ justifyContent: 'center' }}>
+              <div className="col-lg-3 col-md-6 col-sm-6">
                 <div className="footer-wedget-one">
                   <Link to='/'>
                     <img
@@ -104,9 +105,9 @@ const Footer = () => {
                   </div>
                 </div>
               </div>
-              <div className="col-lg-2 col-sm-6">
+              <div className="col-lg-3 col-md-6 col-sm-6">
                 <div className="footer-widget-menu">
-                  <h2>{t("footer.quickLinks")}</h2>
+                  <h2>About MMO</h2>
                   <ul>
                     <li>
                       <Link to='/about/organization-profile'>Organization Profile</Link>
@@ -114,9 +115,7 @@ const Footer = () => {
                     <li>
                       <Link to='/contact'>MMO Offices</Link>
                     </li>
-                    <li>
-                      <Link to='/about'>About MMO</Link>
-                    </li>
+              
                     <li>
                       <Link to='/what-we-do' style={{ whiteSpace: 'nowrap' }}>Our Core Competencies</Link>
                     </li>
@@ -129,7 +128,62 @@ const Footer = () => {
                   </ul>
                 </div>
               </div>
-              <div className="col-lg-2 col-sm-6">
+                <div className="col-lg-3 col-md-6 col-sm-6">
+                <div className="footer-widget-menu">
+                  <h2>Quick Links</h2>
+                  <ul>
+               
+                    <li><Link to='/what-we-do'>What We Do</Link></li>
+                    <li><Link to='/programs'>Our Programs</Link></li>
+                    <li><Link to='/resources'>Resources</Link></li>
+                    <li><Link to='/donation'>Donate</Link></li>
+                    <li><Link to='/volunteer'>Volunteer</Link></li>
+                  </ul>
+                </div>
+              </div>
+              <div className="col-lg-3 col-md-6 col-sm-6">
+                <div className="footer-widget-menu complaints-section">
+                  <h2>Complaints & Feedback</h2>
+                  <ul>
+                    <li>
+                      <Link to='/complaints-feedback'>
+                        Submit Feedback
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to='/complaints-feedback'>
+                        File a Complaint
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to='/complaints-feedback'>
+                        Report Misconduct
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to='/ethics-compliance'>
+                        Ethics & Compliance
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to='/complaints-feedback'>
+                        Whistleblower Protection
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to='/complaints-feedback'>
+                        Response Timeline
+                      </Link>
+                    </li>
+                    <li>
+                      <a href="mailto:complaints@missionmind.org">
+                        complaints@missionmind.org
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div className="col-lg-3 col-md-6 col-sm-6">
                 <div className="bussiness-time">
                   <h2>{t("footer.contactInfo")}</h2>
                   <ul>
@@ -174,94 +228,41 @@ const Footer = () => {
                   </ul>
                 </div>
               </div>
-              <div className="col-lg-2 col-sm-6">
-                <div className="footer-widget-menu">
-                  <h2>Our Organization</h2>
-                  <ul>
-                    <li><Link to='/about/organization-profile'>Organization Profile</Link></li>
-                    <li><Link to='/what-we-do'>What We Do</Link></li>
-                    <li><Link to='/programs'>Our Programs</Link></li>
-                    <li><Link to='/resources'>Resources</Link></li>
-                    <li><Link to='/donation'>Donate</Link></li>
-                    <li><Link to='/volunteer'>Volunteer</Link></li>
-                  </ul>
-                </div>
-              </div>
-              <div className="col-lg-2 col-sm-6">
-                <div className="footer-widget-menu complaints-section">
-                  <h2>Complaints & Feedback</h2>
-                  <ul>
-                    <li>
-                      <Link to='/complaints-feedback'>
-                        Submit Feedback
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to='/complaints-feedback'>
-                        File a Complaint
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to='/complaints-feedback'>
-                        Report Misconduct
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to='/ethics-compliance'>
-                        Ethics & Compliance
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to='/complaints-feedback'>
-                        Whistleblower Protection
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to='/complaints-feedback'>
-                        Response Timeline
-                      </Link>
-                    </li>
-                    <li>
-                      <a href="mailto:complaints@missionmind.org">
-                        complaints@missionmind.org
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div className="col-lg-2 col-sm-6">
-                <div className="footer-widget-menu">
-                  <h2>Legal & Policies</h2>
-                  <ul>
-                    <li><Link to='/terms-of-use'>{t("footer.termsOfUse")}</Link></li>
-                    <li><Link to='/privacy-policy'>{t("footer.privacyPolicy")}</Link></li>
-                    <li><Link to='/cookies-settings'>{t("footer.cookiesSettings")}</Link></li>
-                    <li><Link to='/ethics-compliance'>{t("footer.ethicsCompliance")}</Link></li>
-                    <li><Link to='/complaints-feedback'>Complaints Policy</Link></li>
-                    <li><Link to='/resources/policies'>All Policies</Link></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
           </div>
+
+          </div>
+        </div>
         <div className="footer-bottom-sec" style={{ padding: '20px 20px' }}>
-          <div className="row">
-            <div className="col-md-12">
-              <div className="copy-right">
-                <p>
-                  &copy; {new Date().getFullYear()}{" "}
-                  <span>
-                    <Link to='/'>Mission Mind Organization (MMO),</Link>
-                  </span>{" "}
-                  {t("footer.rightsReserved")} {t("footer.poweredBy")}:{" "}
-                  <Link
-                    to="https://ariadelta.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Aria Delta Consulting Group
-                  </Link>
-                </p>
+          <div className="container" style={{ margin: '0 auto', padding: '0 15px' }}>
+            <div className="row">
+              <div className="col-md-12">
+                <div className="copy-right" style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px' }}>
+                  <p style={{ margin: 0, whiteSpace: 'nowrap' }}>
+                    &copy; {new Date().getFullYear()}{" "}
+                    <span>
+                      <Link to='/'>Mission Mind Organization (MMO),</Link>
+                    </span>{" "}
+                    {t("footer.rightsReserved")} {t("footer.poweredBy")}:{" "}
+                    <Link
+                      to="https://ariadelta.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Aria Delta Consulting Group
+                    </Link>
+                  </p>
+                  <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'nowrap', whiteSpace: 'nowrap' }}>
+                    <Link to='/terms-of-use' style={{ margin: '0 8px', color: '#fff', textDecoration: 'none' }}>Terms of Use</Link>
+                    <span style={{ color: '#fff' }}>|</span>
+                    <Link to='/privacy-policy' style={{ margin: '0 8px', color: '#fff', textDecoration: 'none' }}>Privacy</Link>
+                    <span style={{ color: '#fff' }}>|</span>
+                    <Link to='/cookies-settings' style={{ margin: '0 8px', color: '#fff', textDecoration: 'none' }}>Cookies</Link>
+                    <span style={{ color: '#fff' }}>|</span>
+                    <Link to='/sitemap' style={{ margin: '0 8px', color: '#fff', textDecoration: 'none' }}>Sitemap</Link>
+                    <span style={{ color: '#fff' }}>|</span>
+                    <Link to='/faq' style={{ margin: '0 8px', color: '#fff', textDecoration: 'none' }}>FAQ</Link>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

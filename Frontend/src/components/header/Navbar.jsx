@@ -749,30 +749,52 @@ export function Navbar() {
                                 background: 'linear-gradient(135deg, #f5b51e 0%, #f5a500 100%)',
                                 color: '#fff',
                                 border: 'none',
-                                padding: '8px 16px',
-                                borderRadius: '20px',
+                                padding: '10px 20px',
+                                borderRadius: '25px',
                                 cursor: 'pointer',
                                 fontSize: '12px',
                                 fontWeight: '700',
                                 transition: 'all 0.3s ease',
                                 boxShadow: '0 2px 8px rgba(245, 181, 30, 0.4)',
-                                letterSpacing: '0.5px'
+                                letterSpacing: '0.5px',
+                                position: 'relative',
+                                overflow: 'hidden',
+                                animation: 'pulse 2s infinite'
                             }}
                             onMouseEnter={(e) => {
                                 e.currentTarget.style.background = 'linear-gradient(135deg, #f5a500 0%, #f59000 100%)';
-                                e.currentTarget.style.transform = 'translateY(-1px)';
-                                e.currentTarget.style.boxShadow = '0 4px 15px rgba(245, 181, 30, 0.5)';
+                                e.currentTarget.style.transform = 'translateY(-2px) scale(1.05)';
+                                e.currentTarget.style.boxShadow = '0 6px 20px rgba(245, 181, 30, 0.6)';
                             }}
                             onMouseLeave={(e) => {
                                 e.currentTarget.style.background = 'linear-gradient(135deg, #f5b51e 0%, #f5a500 100%)';
-                                e.currentTarget.style.transform = 'translateY(0)';
+                                e.currentTarget.style.transform = 'translateY(0) scale(1)';
                                 e.currentTarget.style.boxShadow = '0 2px 8px rgba(245, 181, 30, 0.4)';
                             }}
                         >
-                            <i className="fas fa-hand-holding-heart" style={{ 
-                                fontSize: '12px'
-                            }}></i>
-                            <span>{t('header.donate', 'Donate')}</span>
+                            <span style={{
+                                position: 'relative',
+                                zIndex: 2
+                            }}>
+                                <i className="fas fa-hand-holding-heart" style={{ 
+                                    fontSize: '12px',
+                                    marginRight: '6px'
+                                }}></i>
+                                {t('header.donate', 'Donate')}
+                            </span>
+                            <style jsx>{`
+                                @keyframes pulse {
+                                    0% {
+                                        box-shadow: 0 2px 8px rgba(245, 181, 30, 0.4);
+                                    }
+                                    50% {
+                                        box-shadow: 0 2px 8px rgba(245, 181, 30, 0.8);
+                                    }
+                                    100% {
+                                        box-shadow: 0 2px 8px rgba(245, 181, 30, 0.4);
+                                    }
+                                }
+                            `}</style>
                         </button>
                         <LanguageSwitcher />
                     </div>

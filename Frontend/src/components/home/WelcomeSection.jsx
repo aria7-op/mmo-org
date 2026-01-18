@@ -12,19 +12,58 @@ const WelcomeSection = () => {
     const { pageSettings } = usePageSettings();
     const { about, loading: aboutLoading } = useAbout();
     const { statistics, loading: statsLoading } = useStatistics();
+    const [welcomeData, setWelcomeData] = React.useState(null);
+    const [welcomeLoading, setWelcomeLoading] = React.useState(true);
 
     const isRTL = i18n.language === 'dr' || i18n.language === 'ps';
 
-    const homeSettings = pageSettings?.home || pageSettings?.['/'] || {};
-    const welcomeSettings = homeSettings.about || {};
+    // Fetch welcome section data
+    React.useEffect(() => {
+        const fetchWelcomeData = async () => {
+            try {
+                const response = await fetch('https://backend.mmo.org.af/bck/welcome-section');
+                const result = await response.json();
+                
+                if (result.success) {
+                    setWelcomeData(result.data);
+                } else {
+                    console.error('Failed to fetch welcome section data');
+                }
+            } catch (error) {
+                console.error('Error fetching welcome section data:', error);
+            } finally {
+                setWelcomeLoading(false);
+            }
+        };
+
+        fetchWelcomeData();
+    }, []);
+
+    // Add refresh mechanism when image changes
+    React.useEffect(() => {
+        const interval = setInterval(async () => {
+            try {
+                const response = await fetch('https://backend.mmo.org.af/bck/welcome-section');
+                const result = await response.json();
+                
+                if (result.success && JSON.stringify(result.data) !== JSON.stringify(welcomeData)) {
+                    setWelcomeData(result.data);
+                }
+            } catch (error) {
+                console.error('Error refreshing welcome data:', error);
+            }
+        }, 5000); // Check every 5 seconds
+
+        return () => clearInterval(interval);
+    }, [welcomeData]);
 
     // Get statistics data
-    const provincesCount = statistics?.totalProvinces || welcomeSettings.provinces || '34';
-    const projectsCount = statistics?.totalProjects || statistics?.totalPrograms || welcomeSettings.projectsCount || '50+';
-    const beneficiariesCount = statistics?.totalBeneficiaries ? statistics.totalBeneficiaries.toLocaleString() : (welcomeSettings.beneficiaries || '225k+');
+    const provincesCount = statistics?.totalProvinces || welcomeData?.statistics?.provinces || '34';
+    const projectsCount = statistics?.totalProjects || statistics?.totalPrograms || welcomeData?.statistics?.projectsCount || '50+';
+    const beneficiariesCount = statistics?.totalBeneficiaries ? statistics.totalBeneficiaries.toLocaleString() : (welcomeData?.statistics?.beneficiaries || '225k+');
 
     // Calculate years of experience
-    let yearsExp = welcomeSettings.yearsExperience || '14+';
+    let yearsExp = welcomeData?.statistics?.yearsExperience || '14+';
     if (about?.yearOfEstablish) {
         const establishYear = parseInt(about.yearOfEstablish);
         if (!isNaN(establishYear)) {
@@ -40,12 +79,38 @@ const WelcomeSection = () => {
         { label: t('homepage.welcome.beneficiaries', { defaultValue: 'Beneficiaries' }), value: beneficiariesCount }
     ];
 
-    // Priority: About API image > Page Settings image > Custom image
-    const welcomeImage = getImageUrlFromObject(about?.image || about?.imageUrl) ||
-        getImageUrlFromObject(welcomeSettings.image) ||
+    // Priority: New Welcome API > About API > Page Settings > Custom image
+    const welcomeImage = getImageUrlFromObject(welcomeData?.image) ||
+        getImageUrlFromObject(about?.image || about?.imageUrl) ||
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROtBtSW3w3AEnndVl2CP_dywVbjWNY2ScmHg&s';
 
-    if (aboutLoading && !about) {
+    // Debug: Log the image URL
+    React.useEffect(() => {
+        if (welcomeData?.image?.url) {
+            console.log('Welcome image URL:', getImageUrlFromObject(welcomeData.image));
+        }
+    }, [welcomeData]);
+
+    // Dynamic Title & Description
+    // Priority: New Welcome API > About API > Default translation
+    const displayTitle = formatMultilingualContent(welcomeData?.title) ||
+        formatMultilingualContent(about?.orgName) ||
+        t('homepage.welcome.title', { defaultValue: 'Empowering Communities for a Brighter Future' });
+
+    const displayDescription = formatMultilingualContent(welcomeData?.description) ||
+        formatMultilingualContent(about?.description) ||
+        t('homepage.welcome.description', {
+            defaultValue: 'Mission Mind Organization (MMO) is a dedicated NGO working relentlessly in Afghanistan since 2021. Our mission is to transform lives through sustainable interventions in education, health, and economic development.'
+        });
+
+    const displaySubtitle = formatMultilingualContent(welcomeData?.subtitle) ||
+        t('homepage.welcome.subtitle', { defaultValue: 'About Our Organization' });
+
+    const displayQuote = formatMultilingualContent(welcomeData?.quote) ||
+        formatMultilingualContent(about?.presidentMessage) ||
+        t('homepage.welcome.quote', { defaultValue: 'Dedicated to building a resilient Afghanistan.' });
+
+    if (welcomeLoading) {
         return (
             <div className="welcome-section-sec d-flex justify-content-center align-items-center" style={{
                 background: 'linear-gradient(135deg, #f8fbfc 0%, #ffffff 100%)',
@@ -55,25 +120,6 @@ const WelcomeSection = () => {
             </div>
         );
     }
-
-    // Dynamic Title & Description
-    // Priority: About API description > Page Settings title/description > Default translation
-    const displayTitle = formatMultilingualContent(about?.orgName) ||
-        formatMultilingualContent(welcomeSettings.title) ||
-        t('homepage.welcome.title', { defaultValue: 'Empowering Communities for a Brighter Future' });
-
-    const displayDescription = formatMultilingualContent(about?.description) ||
-        formatMultilingualContent(welcomeSettings.description) ||
-        t('homepage.welcome.description', {
-            defaultValue: 'Mission Mind Organization (MMO) is a dedicated NGO working relentlessly in Afghanistan since 2021. Our mission is to transform lives through sustainable interventions in education, health, and economic development.'
-        });
-
-    const displaySubtitle = formatMultilingualContent(welcomeSettings.subtitle) ||
-        t('homepage.welcome.subtitle', { defaultValue: 'About Our Organization' });
-
-    const displayQuote = formatMultilingualContent(about?.presidentMessage) ||
-        formatMultilingualContent(welcomeSettings.quote) ||
-        t('homepage.welcome.quote', { defaultValue: 'Dedicated to building a resilient Afghanistan.' });
 
     return (
         <div className={`welcome-section-sec ${isRTL ? 'rtl-direction' : ''}`} style={{

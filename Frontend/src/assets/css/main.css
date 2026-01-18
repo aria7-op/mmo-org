@@ -53,8 +53,6 @@ Table of contents
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
-	border: 0;
-	outline: none;
 }
 
 html,
@@ -745,13 +743,41 @@ header {
 	font-size: 11px;
 	color: #a0c4e4;
 	margin-top: 2px;
-	font-weight: normal;
-	text-transform: none;
 	letter-spacing: 0.3px;
 }
 
 .main-menu ul ul li:hover .menu-desc {
 	color: #ffffff;
+}
+
+/* Menu headers styling */
+.main-menu ul ul li.menu-header {
+	font-weight: bold;
+	color: #f5b51e !important;
+	background: #0a5ca0 !important;
+	text-transform: uppercase;
+	font-size: 12px;
+	letter-spacing: 1px;
+	padding: 12px 20px !important;
+	border-bottom: 1px solid #094d8a;
+	pointer-events: none;
+	cursor: default;
+}
+
+/* Ensure single column layout for What We Do submenu */
+.main-menu ul li:nth-child(3) ul {
+	display: block !important;
+	grid-template-columns: none !important;
+	width: 250px !important;
+	max-width: 250px !important;
+	min-width: 250px !important;
+}
+
+.main-menu ul li:nth-child(3) ul li {
+	width: 100% !important;
+	float: none !important;
+	clear: both !important;
+	display: block !important;
 }
 
 .site-search {
@@ -5751,6 +5777,48 @@ footer.rtl-direction {
 	padding-bottom: 40px;
 }
 
+.footer-sec .container {
+	width: 100%;
+	max-width: 100%;
+	margin: 0 auto;
+	padding: 0 10px;
+}
+
+.footer-sec .row {
+	justify-content: space-between;
+	flex-wrap: nowrap;
+	gap: 5px;
+	width: 100%;
+}
+
+.footer-sec .col-lg-3,
+.footer-sec .col-md-6,
+.footer-sec .col-sm-6 {
+	flex: 0 0 auto;
+	width: 18%;
+	min-width: 180px;
+	padding: 0 10px;
+}
+
+.footer-sec .footer-widget-menu,
+.footer-sec .bussiness-time {
+	opacity: 1 !important;
+	visibility: visible !important;
+	display: block !important;
+}
+
+.footer-sec .footer-widget-menu ul,
+.footer-sec .bussiness-time ul {
+	white-space: nowrap;
+}
+
+.footer-sec .footer-widget-menu ul li,
+.footer-sec .bussiness-time ul li {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
 footer.rtl-direction .footer-sec {
 	direction: rtl;
 	text-align: right;
@@ -5934,6 +6002,9 @@ footer.rtl-direction .wedget-newsletter {
 }
 
 .footer-bottom-sec .container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 15px;
 	position: relative;
 	z-index: 1;
 }
@@ -6057,6 +6128,11 @@ p.rtl-direction {
 	footer .col-lg-4 {
 		flex: 0 0 33.333333%;
 		max-width: 33.333333%;
+	}
+
+	footer .col-lg-3 {
+		flex: 0 0 25%;
+		max-width: 25%;
 	}
 
 	footer .col-lg-2 {

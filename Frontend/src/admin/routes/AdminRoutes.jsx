@@ -55,6 +55,7 @@ import GoalsObjectivesAdmin from '../pages/GoalsObjectivesAdmin';
 import DepartmentsAdmin from '../pages/DepartmentsAdmin';
 import StrategicPartnershipsAdmin from '../pages/StrategicPartnershipsAdmin';
 import CoverageAreaAdmin from '../pages/CoverageAreaAdmin';
+import WelcomeSectionAdmin from '../pages/WelcomeSectionAdmin';
 
 const AdminRoutes = () => {
     return (
@@ -489,6 +490,16 @@ const AdminRoutes = () => {
                 element={
                     <ProtectedRoute>
                         <CoverageAreaAdmin />
+                    </ProtectedRoute>
+                }
+            />
+            
+            {/* Welcome Section Management */}
+            <Route
+                path="welcome-section"
+                element={
+                    <ProtectedRoute>
+                        <WelcomeSectionAdmin />
                     </ProtectedRoute>
                 }
             />

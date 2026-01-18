@@ -27,17 +27,18 @@ const LanguageSwitcher = () => {
         display: 'flex',
         alignItems: 'center',
         gap: '3px',
-        padding: '3px 6px',
+        padding: '4px 8px',
         background: 'rgba(255, 255, 255, 0.1)',
-        borderRadius: '12px',
+        borderRadius: '8px',
         cursor: 'pointer',
         fontSize: '10px',
         fontWeight: '500',
         color: '#ffffff',
-        border: '1px solid rgba(255, 255, 255, 0.2)',
+        border: '1px solid rgba(255, 255, 255, 0.3)',
         transition: 'all 0.3s ease',
-        minWidth: 'auto',
-        width: 'auto'
+        minWidth: '60px',
+        maxWidth: '80px',
+        width: '70px'
       }}>
         <i className="fas fa-globe" style={{ fontSize: '9px', color: '#ffffff' }}></i>
         <select 
@@ -55,11 +56,25 @@ const LanguageSwitcher = () => {
             padding: '0',
             appearance: 'none',
             WebkitAppearance: 'none',
-            outline: 'none'
+            outline: 'none',
+            minWidth: '35px',
+            maxWidth: '45px',
+            width: '40px'
           }}
         >
           {languages.map((lang) => (
-            <option key={lang.code} value={lang.code} style={{ color: '#333' }}>
+            <option key={lang.code} value={lang.code} style={{ 
+              color: '#0a4f9d',
+              backgroundColor: '#f8fafc',
+              padding: '6px 8px',
+              fontSize: '11px',
+              fontWeight: '500',
+              border: '1px solid #e2e8f0',
+              borderRadius: '4px',
+              margin: '2px 0',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease'
+            }}>
               {lang.name}
             </option>
           ))}

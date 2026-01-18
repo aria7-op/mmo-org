@@ -41,7 +41,7 @@ const CoverageAreaAdmin = () => {
         try {
             setLoading(true);
             const token = localStorage.getItem('adminToken');
-            const response = await fetch('/bck/about/coverage-area', {
+            const response = await fetch('https://backend.mmo.org.af/bck/about/coverage-area', {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
@@ -411,8 +411,8 @@ const CoverageAreaAdmin = () => {
             });
 
             const url = coverageData 
-                ? `/bck/about/coverage-area/${coverageData._id}`
-                : '/bck/about/coverage-area';
+                ? `https://backend.mmo.org.af/bck/about/coverage-area/${coverageData._id}`
+                : 'https://backend.mmo.org.af/bck/about/coverage-area';
             
             const method = coverageData ? 'PUT' : 'POST';
 

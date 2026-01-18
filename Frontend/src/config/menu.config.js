@@ -46,18 +46,23 @@ export function getMenuConfig(t) {
       description: 'Discover our focus areas and geographic reach across Afghanistan\'s provinces.',
       children: [
         {
-          label: 'Operations',
+          label: 'What We Do',
           path: null, 
           isCategory: true,
           children: [
-            { label: 'Monitoring and Evaluation', path: '/what-we-do/monitoring-evaluation' },
             { label: 'Education Programs', path: '/what-we-do/education-programs' },
             { label: 'Healthcare Services', path: '/what-we-do/healthcare-services' },
             { label: 'WASH Programs', path: '/what-we-do/wash-programs' },
             { label: 'Food Security', path: '/what-we-do/food-security' },
             { label: 'Livelihood Support', path: '/what-we-do/livelihood-support' },
-            { label: 'GBV Protection', path: '/what-we-do/gbv-protection' },
-            { label: 'Agriculture Development', path: '/what-we-do/agriculture-development' },
+          ]
+        },
+        {
+          label: 'Monitoring and Evaluation',
+          path: null, 
+          isCategory: true,
+          children: [
+            { label: 'Monitoring and Evaluation', path: '/what-we-do/monitoring-evaluation' },
           ]
         },
       ],
@@ -95,12 +100,18 @@ export function getMenuConfig(t) {
           children: [
             { label: 'Reports and Publications', path: '/resources/reports' },
             { label: 'Policies', path: '/resources/policies' },
-            { label: 'Procurements', path: '/resources/procurements' },
-            { label: 'Tenders', path: '/resources/tenders' },
             { label: 'RFP', path: '/resources/rfp' },
             { label: 'RFQ', path: '/resources/rfq' },
             { label: 'Vacancies', path: '/resources/jobs' },
             { label: 'Gallery', path: '/gallery-full' },
+          ]
+        },
+        { 
+          label: 'SITC Trainings',
+          path: null, 
+          isCategory: true,
+          children: [
+            { label: 'Training Programs', path: '/resources/trainings/programs' },
           ]
         },
         { 

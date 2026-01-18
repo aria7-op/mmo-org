@@ -115,6 +115,32 @@ const SocialShare = () => {
                     e.target.style.transform = 'translateY(0)';
                     e.target.style.boxShadow = '0 1px 2px rgba(0,0,0,0.1)';
                 }}><i className="fab fa-linkedin-in" style={{ margin: 0 }}></i></Link></li>
+                
+                {/* YouTube */}
+                <li><Link to="https://www.youtube.com/@MissionMindOrganization" target='_blank' title="YouTube" style={{ 
+                    display: 'inline-flex', 
+                    alignItems: 'center', 
+                    justifyContent: 'center', 
+                    width: '26px', 
+                    height: '26px', 
+                    borderRadius: '50%', 
+                    background: '#FF0000', 
+                    color: '#fff', 
+                    fontSize: '12px', 
+                    textDecoration: 'none',
+                    transition: 'all 0.3s ease',
+                    border: 'none',
+                    boxShadow: '0 1px 2px rgba(0,0,0,0.1)',
+                    opacity: 0.9
+                }} onMouseOver={(e) => {
+                    e.target.style.opacity = '1';
+                    e.target.style.transform = 'translateY(-1px)';
+                    e.target.style.boxShadow = '0 2px 4px rgba(0,0,0,0.15)';
+                }} onMouseOut={(e) => {
+                    e.target.style.opacity = '0.9';
+                    e.target.style.transform = 'translateY(0)';
+                    e.target.style.boxShadow = '0 1px 2px rgba(0,0,0,0.1)';
+                }}><i className="fab fa-youtube" style={{ margin: 0 }}></i></Link></li>
             </ul>
         </>
     );

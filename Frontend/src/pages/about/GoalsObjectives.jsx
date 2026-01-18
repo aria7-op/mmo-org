@@ -18,7 +18,7 @@ const GoalsObjectives = () => {
     const fetchGoalsData = async () => {
         try {
             setLoading(true);
-            const response = await fetch('/bck/about/goals-objectives');
+            const response = await fetch('https://backend.mmo.org.af/bck/about/goals-objectives');
             const result = await response.json();
             
             if (result.success) {

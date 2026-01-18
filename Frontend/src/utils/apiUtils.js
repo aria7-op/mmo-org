@@ -75,9 +75,14 @@ export const getImageUrl = (imagePath) => {
   // Remove leading slash if present
   let cleanPath = imagePath.startsWith('/') ? imagePath.substring(1) : imagePath;
 
+  // Special handling for welcome-section images
+  if (cleanPath.startsWith('images/welcome-section/')) {
+    // Remove 'images/' prefix since IMAGE_BASE_URL already includes 'includes/images/'
+    cleanPath = cleanPath.substring('images/'.length);
+  }
   // Remove 'includes/images/' prefix if it exists (API sometimes returns paths with this already)
   // Handle both 'includes/images/' and '/includes/images/' patterns
-  if (cleanPath.startsWith('includes/images/')) {
+  else if (cleanPath.startsWith('includes/images/')) {
     cleanPath = cleanPath.substring('includes/images/'.length);
   }
 
@@ -444,5 +449,37 @@ export const parsePagination = (response) => {
     pages: response.pagination.pages || 1,
     total: response.pagination.total || 0,
   };
+};
+
+/**
+ * Upload image to server
+ * @param {File} file - Image file to upload
+ * @param {string} endpoint - Upload endpoint (e.g., 'welcome-section', 'gallery')
+ * @param {string} token - Authentication token
+ * @returns {Promise} - Upload result
+ */
+export const uploadImage = async (file, endpoint, token) => {
+  const formData = new FormData();
+  formData.append('image', file);
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/${endpoint}/upload-image`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+      },
+      body: formData,
+    });
+
+    const result = await response.json();
+    return result;
+  } catch (error) {
+    console.error('Upload error:', error);
+    return {
+      success: false,
+      message: 'Upload failed',
+      error: error.message,
+    };
+  }
 };
 

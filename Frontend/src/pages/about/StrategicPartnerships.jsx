@@ -18,7 +18,7 @@ const StrategicPartnerships = () => {
     const fetchPartnershipsData = async () => {
         try {
             setLoading(true);
-            const response = await fetch('/bck/about/strategic-partnerships');
+            const response = await fetch('https://backend.mmo.org.af/bck/about/strategic-partnerships');
             const result = await response.json();
             
             if (result.success) {

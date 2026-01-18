@@ -45,10 +45,12 @@
     "whatWeDo": "What We Do",
     "programs": "Programs",
     "resources": "Resources",
+    "trainings": "Trainings",
     "news": "News & Events",
     "reports": "Reports",
     "jobs": "Jobs",
     "gallery": "Gallery",
+    "contact": "Contact Us",
     "quickLinks": "Quick Links",
     "getInvolved": "Get Involved",
     "projects": "Projects",
@@ -93,7 +95,9 @@
       "ethicsCompliance": "Ethics & Compliance",
       "termsOfUse": "Terms of Use",
       "privacyPolicy": "Privacy Policy",
-      "cookiesSettings": "Cookies Settings"
+      "cookiesSettings": "Cookies Settings",
+      "ongoingProjects": "Ongoing Projects",
+      "completedProjects": "Completed Projects"
     }
   },
   "header": {
@@ -823,6 +827,9 @@
     "complaints": "Complaints & Feedback",
     "newsletter": "Newsletter Subscribers",
     "organization": "Organization Profile",
+    "ourStory": "Our Story",
+    "aboutContent": "About Content",
+    "missionVision": "Mission & Vision",
     "settings": "Settings",
     "create": "Create",
     "edit": "Edit",
