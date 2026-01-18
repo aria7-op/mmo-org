@@ -126,8 +126,7 @@ const Breadcrumb = ({ pageTitle, breadcrumb, backgroundImage, showHeading = true
                             <div className={`breadcrumb-left ${isRTL ? 'rtl-direction' : ''}`}>
                                 <ul>
                                     <li><Link to="/">{t('common.home')}</Link></li>
-                                    <li className="breadcrumb-sep" aria-hidden="true" style={{padding: '0 8px'}}>/</li>
-                                    <li>{breadcrumb ? breadcrumb : t('common.notFound', 'Not Found')}</li>
+                                    <li>{(breadcrumb || t('common.notFound', 'Not Found')).replace(/^\//, '')}</li>
                                 </ul>
                             </div>
                         </div>

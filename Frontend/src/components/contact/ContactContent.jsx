@@ -87,13 +87,18 @@ const ContactUsContent = () => {
       <style>{`
         .contact-info {
           padding: 40px 0;
+          margin-top: -35px;
         }
         .how-to-help-box {
           background: #f8f9fa;
           border-radius: 15px;
           padding: 30px;
-          box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-          border: 1px solid #e9ecef;
+          box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+          border: none;
+          height: 310px;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
         }
         .help-box-item {
           display: flex;
@@ -157,6 +162,45 @@ const ContactUsContent = () => {
         .contact-page-map iframe {
           border-radius: 15px;
         }
+        .contact-field form h2 {
+          font-size: 28px;
+          font-weight: 700;
+          color: #2c3e50;
+          margin-bottom: 30px;
+        }
+        .single-input-fieldsbtn {
+         margin-top: 30px;
+         display: flex;
+        }
+        .single-input-fieldsbtn input[type="submit"] {
+         background: linear-gradient(135deg, #0A4F9D 0%, #0864d4 100%);
+         border: none;
+         color: #fff;
+         font-size: 16px;
+         font-weight: 600;
+         padding: 14px 45px;
+         border-radius: 8px;
+         cursor: pointer;
+         transition: all 0.3s ease;
+         text-transform: uppercase;
+         letter-spacing: 0.5px;
+         box-shadow: 0 4px 15px rgba(10, 79, 157, 0.4);
+         width: auto;
+        }
+        .single-input-fieldsbtn input[type="submit"]:hover {
+         background: linear-gradient(135deg, #0864d4 0%, #0A4F9D 100%);
+         transform: translateY(-2px);
+         box-shadow: 0 6px 20px rgba(10, 79, 157, 0.6);
+        }
+        .single-input-fieldsbtn input[type="submit"]:active {
+         transform: translateY(0);
+         box-shadow: 0 2px 10px rgba(10, 79, 157, 0.4);
+        }
+        .single-input-fieldsbtn input[type="submit"]:disabled {
+         opacity: 0.6;
+         cursor: not-allowed;
+         transform: none;
+        }
         @media (max-width: 768px) {
           .help-box-item {
             flex-direction: column;
@@ -166,6 +210,11 @@ const ContactUsContent = () => {
           .help-box-icon {
             margin-right: 0;
             margin-bottom: 15px;
+          }
+          .single-input-fieldsbtn input[type="submit"] {
+            padding: 12px 35px;
+            font-size: 14px;
+            width: 100%;
           }
         }
       `}</style>
@@ -186,7 +235,7 @@ const ContactUsContent = () => {
                         <a href={`tel:${t('contact.page.content.sections.phone.numberPrimary', '+93779752121')}`}>
                           {t('contact.page.content.sections.phone.numberPrimaryDisplay', '+93 77 975 2121')}
                         </a>
-                        {" "}
+                        {" "}<br/>
                         <a href={`tel:${t('contact.page.content.sections.phone.numberSecondary', '+93788438438')}`}>
                           {t('contact.page.content.sections.phone.numberSecondaryDisplay', '+93 788 438 438')}
                         </a>

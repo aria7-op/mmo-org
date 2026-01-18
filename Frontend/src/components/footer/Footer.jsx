@@ -75,7 +75,8 @@ const Footer = () => {
       >
         <div className="footer-overlay"></div>
         <div className="footer-sec" style={{ padding: '60px 20px 40px 20px' }}>
-          <div className="row">
+          <div className="container" style={{ maxWidth: '95%', margin: '0 auto', padding: '0 20px' }}>
+            <div className="row justify-content-center">
             <div className="col-lg-2 col-sm-6">
                 <div className="footer-wedget-one">
                   <Link to='/'>
@@ -176,6 +177,19 @@ const Footer = () => {
               </div>
               <div className="col-lg-2 col-sm-6">
                 <div className="footer-widget-menu">
+                  <h2>Legal & Policies</h2>
+                  <ul>
+                    <li><Link to='/terms-of-use'>{t("footer.termsOfUse")}</Link></li>
+                    <li><Link to='/privacy-policy'>{t("footer.privacyPolicy")}</Link></li>
+                    <li><Link to='/cookies-settings'>{t("footer.cookiesSettings")}</Link></li>
+                    <li><Link to='/ethics-compliance'>{t("footer.ethicsCompliance")}</Link></li>
+                    <li><Link to='/complaints-feedback'>Complaints Policy</Link></li>
+                    <li><Link to='/resources/policies'>All Policies</Link></li>
+                  </ul>
+                </div>
+              </div>
+              <div className="col-lg-2 col-sm-6">
+                <div className="footer-widget-menu">
                   <h2>Our Organization</h2>
                   <ul>
                     <li><Link to='/about/organization-profile'>Organization Profile</Link></li>
@@ -229,39 +243,29 @@ const Footer = () => {
                   </ul>
                 </div>
               </div>
-              <div className="col-lg-2 col-sm-6">
-                <div className="footer-widget-menu">
-                  <h2>Legal & Policies</h2>
-                  <ul>
-                    <li><Link to='/terms-of-use'>{t("footer.termsOfUse")}</Link></li>
-                    <li><Link to='/privacy-policy'>{t("footer.privacyPolicy")}</Link></li>
-                    <li><Link to='/cookies-settings'>{t("footer.cookiesSettings")}</Link></li>
-                    <li><Link to='/ethics-compliance'>{t("footer.ethicsCompliance")}</Link></li>
-                    <li><Link to='/complaints-feedback'>Complaints Policy</Link></li>
-                    <li><Link to='/resources/policies'>All Policies</Link></li>
-                  </ul>
-                </div>
-              </div>
             </div>
           </div>
+        </div>
         <div className="footer-bottom-sec" style={{ padding: '20px 20px' }}>
-          <div className="row">
-            <div className="col-md-12">
-              <div className="copy-right">
-                <p>
-                  &copy; {new Date().getFullYear()}{" "}
-                  <span>
-                    <Link to='/'>Mission Mind Organization (MMO),</Link>
-                  </span>{" "}
-                  {t("footer.rightsReserved")} {t("footer.poweredBy")}:{" "}
-                  <Link
-                    to="https://ariadelta.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Aria Delta Consulting Group
-                  </Link>
-                </p>
+          <div className="container" style={{ maxWidth: '95%', margin: '0 auto', padding: '0 20px' }}>
+            <div className="row">
+              <div className="col-md-12">
+                <div className="copy-right">
+                  <p>
+                    &copy; {new Date().getFullYear()}{" "}
+                    <span>
+                      <Link to='/'>Mission Mind Organization (MMO),</Link>
+                    </span>{" "}
+                    {t("footer.rightsReserved")} {t("footer.poweredBy")}:{" "}
+                    <Link
+                      to="https://ariadelta.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Aria Delta Consulting Group
+                    </Link>
+                  </p>
+                </div>
               </div>
             </div>
           </div>

@@ -8,33 +8,33 @@ export function getMenuConfig(t) {
       description: 'Learn about our organization, mission, and dedicated team behind our work.',
       children: [
         {
-          label: 'About Us',
+          label: t('navigation.about'),
           path: null, 
           isCategory: true,
           children: [
-            { label: 'Our Story', path: '/about/our-story' },
-            { label: 'Mission & Vision', path: '/about/mission-vision' },
-            { label: 'Goals & Objectives', path: '/about/goals-objectives' },
-            { label: 'Departments', path: '/about/departments' },
+            { label: t('navigation.submenu.ourStory'), path: '/about/our-story' },
+            { label: t('navigation.submenu.missionVision'), path: '/about/mission-vision' },
+            { label: t('navigation.submenu.goalsObjectives'), path: '/about/goals-objectives' },
+            { label: t('navigation.submenu.departments'), path: '/about/departments' },
           ]
         },
         { 
-          label: 'Leadership',
+          label: t('navigation.submenu.boardDirectorsExecutiveTeam'),
           path: null, 
           isCategory: true,
           children: [
-            { label: 'Board Of Directors', path: '/about/board-directors' },
-            { label: 'Executive Team', path: '/about/executive-team' },
-            { label: 'Organization Structure', path: '/about/organizational-structure' },
+            { label: t('navigation.submenu.boardDirectors'), path: '/about/board-directors' },
+            { label: t('navigation.submenu.executiveTeam'), path: '/about/executive-team' },
+            { label: t('navigation.submenu.organizationalStructure'), path: '/about/organizational-structure' },
           ]
         },
         { 
-          label: 'Operations',
+          label: t('navigation.submenu.strategicPartnerships'),
           path: null, 
           isCategory: true,
           children: [
-            { label: 'Strategic Partnerships', path: '/about/strategic-partnerships' },
-            { label: 'Coverage Area', path: '/about/coverage-area' },
+            { label: t('navigation.submenu.strategicPartnerships'), path: '/about/strategic-partnerships' },
+            { label: t('navigation.submenu.coverageArea'), path: '/about/coverage-area' },
           ]
         },
       ],
@@ -46,18 +46,18 @@ export function getMenuConfig(t) {
       description: 'Discover our focus areas and geographic reach across Afghanistan\'s provinces.',
       children: [
         {
-          label: 'Operations',
+          label: t('navigation.whatWeDo'),
           path: null, 
           isCategory: true,
           children: [
-            { label: 'Monitoring and Evaluation', path: '/what-we-do/monitoring-evaluation' },
-            { label: 'Education Programs', path: '/what-we-do/education-programs' },
-            { label: 'Healthcare Services', path: '/what-we-do/healthcare-services' },
-            { label: 'WASH Programs', path: '/what-we-do/wash-programs' },
-            { label: 'Food Security', path: '/what-we-do/food-security' },
-            { label: 'Livelihood Support', path: '/what-we-do/livelihood-support' },
-            { label: 'GBV Protection', path: '/what-we-do/gbv-protection' },
-            { label: 'Agriculture Development', path: '/what-we-do/agriculture-development' },
+            { label: t('navigation.submenu.monitoringEvaluation'), path: '/what-we-do/monitoring-evaluation' },
+            { label: t('navigation.submenu.educationPrograms'), path: '/what-we-do/education-programs' },
+            { label: t('navigation.submenu.healthcareServices'), path: '/what-we-do/healthcare-services' },
+            { label: t('navigation.submenu.washPrograms'), path: '/what-we-do/wash-programs' },
+            { label: t('navigation.submenu.foodSecurity'), path: '/what-we-do/food-security' },
+            { label: t('navigation.submenu.livelihoodSupport'), path: '/what-we-do/livelihood-support' },
+            { label: t('navigation.submenu.gbvProtection'), path: '/what-we-do/gbv-protection' },
+            { label: t('navigation.submenu.agricultureDevelopment'), path: '/what-we-do/agriculture-development' },
           ]
         },
       ],
@@ -89,29 +89,29 @@ export function getMenuConfig(t) {
       description: 'Access reports, news, opportunities, and success stories from our work.',
       children: [
         {
-          label: 'Documents',
+          label: t('navigation.submenu.documents'),
           path: null, 
           isCategory: true,
           children: [
-            { label: 'Reports and Publications', path: '/resources/reports' },
-            { label: 'Policies', path: '/resources/policies' },
-            { label: 'Procurements', path: '/resources/procurements' },
-            { label: 'Tenders', path: '/resources/tenders' },
-            { label: 'RFP', path: '/resources/rfp' },
-            { label: 'RFQ', path: '/resources/rfq' },
-            { label: 'Vacancies', path: '/resources/jobs' },
-            { label: 'Gallery', path: '/gallery-full' },
+            { label: t('navigation.submenu.reportsPublications'), path: '/resources/reports' },
+            { label: t('navigation.submenu.policies'), path: '/resources/policies' },
+            { label: t('navigation.submenu.procurements'), path: '/resources/procurements' },
+            { label: t('navigation.submenu.tenders'), path: '/resources/tenders' },
+            { label: t('navigation.submenu.rfp'), path: '/resources/rfp' },
+            { label: t('navigation.submenu.rfq'), path: '/resources/rfq' },
+            { label: t('navigation.submenu.vacancies'), path: '/resources/jobs' },
+            { label: t('navigation.submenu.gallery'), path: '/gallery-full' },
           ]
         },
         { 
-          label: 'Impact',
+          label: t('navigation.submenu.impact'),
           path: null, 
           isCategory: true,
           children: [
-            { label: 'Success Stories', path: '/resources/success-stories' },
-            { label: 'Our Impacts', path: '/resources/our-impacts' },
-            { label: 'Case studies', path: '/resources/case-studies' },
-            { label: 'Speeches', path: '/resources/speeches' },
+            { label: t('navigation.submenu.successStories'), path: '/resources/success-stories' },
+            { label: t('navigation.submenu.ourImpacts'), path: '/resources/our-impacts' },
+            { label: t('navigation.submenu.caseStudies'), path: '/resources/case-studies' },
+            { label: t('navigation.submenu.speeches'), path: '/resources/speeches' },
           ]
         },
       ],

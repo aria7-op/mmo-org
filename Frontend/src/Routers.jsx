@@ -66,6 +66,7 @@ import Policies from './pages/Policies';
 import NewsDetails from './pages/NewsDetails';
 import NewsEventDetails from './pages/NewsEventDetails';
 import DynamicProgramPage from './components/programs/DynamicProgramPage';
+import ProgramStayInAfghanistan from './pages/ProgramStayInAfghanistan';
 import SearchResults from './pages/SearchResults';
 import Stakeholders from './pages/Stakeholders';
 
@@ -147,6 +148,7 @@ const Routers = () => {
                 <Route path='/projects' element={<Projects />}></Route>
                 <Route path='/projects/:slugOrId' element={<ProjectDetail />}></Route>
                 <Route path='/programs/:slug' element={<DynamicProgramPage />}></Route>
+                <Route path='/programs/stay-in-afghanistan' element={<ProgramStayInAfghanistan />}></Route>
                 <Route path='/resources' element={<Resources />}></Route>
                 <Route path='/resources/news-events' element={<NewsEvents />}></Route>
                 <Route path='/resources/news-events/:slug' element={<NewsEventDetails />}></Route>
