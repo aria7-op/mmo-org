@@ -1,6 +1,6 @@
 import React from 'react';
 import HeaderV1 from '../components/header/HeaderV1';
-import Breadcrumb from '../components/breadcrumb/Breadcrumb';
+import PageHero from '../components/common/PageHero';
 import ContactContent from '../components/contact/ContactContent';
 import Footer from '../components/footer/Footer';
 import SEOHead from '../components/seo/SEOHead';
@@ -34,13 +34,7 @@ const Contact = () => {
         <>
             <SEOHead page="contact" />
             <HeaderV1 />
-            {/* Keep using Breadcrumb (current hero), but feed dynamic title and background from PageSettings */}
-            <Breadcrumb 
-                pageTitle={dynamicTitle}
-                breadcrumb={t('contact.page.breadcrumb', 'contact')} 
-                backgroundImage={heroBg}
-                showHeading={true}
-            />
+            <PageHero pageName="contact" />
             <div className="page-content" dir={isRTL ? 'rtl' : 'ltr'}>
                 {/* Optionally render dynamicDescription somewhere if desired */}
                 <ContactContent />

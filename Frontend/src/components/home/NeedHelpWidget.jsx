@@ -109,7 +109,7 @@ const NeedHelpWidget = () => {
                         fontSize: '24px',
                         cursor: 'pointer',
                         boxShadow: '0 4px 15px rgba(15, 104, 187, 0.4)',
-                        display: 'flex',
+                        display: 'none',
                         alignItems: 'center',
                         justifyContent: 'center'
                     }}

@@ -40,13 +40,13 @@ const styles = {
         boxShadow: '0 2px 10px rgba(0, 0, 0, 0.1)',
     },
     navbarContainer: {
-        maxWidth: '1200px',
+        width: '100%',
         margin: '0 auto',
         padding: '0 15px',
         display: 'flex',
         alignItems: 'center',
-        justifyContent: 'space-between',
-        height: '60px',
+        justifyContent: 'center',
+        height: '80px',
     },
     navbarLogo: {
         margin: 0,
@@ -94,12 +94,13 @@ const styles = {
     },
     dropdownMenu: {
         position: 'fixed',
-        top: '180px',
+        top: '185px',
         left: '0',
-        width: '100vw',
+        transform: 'none',
+        width: '100%',
         backgroundColor: '#ffffff',
         borderBottom: '2px solid #0f68bb',
-        padding: '40px 5%',
+        padding: '40px 60px',
         marginTop: '0',
         boxShadow: '0 10px 40px rgba(0, 0, 0, 0.15)',
         opacity: 0,
@@ -108,7 +109,7 @@ const styles = {
         display: 'flex',
         flexDirection: 'row',
         alignItems: 'flex-start',
-        justifyContent: 'flex-start',
+        justifyContent: 'center',
         gap: '60px',
         zIndex: 9999,
         textAlign: 'left',
@@ -556,8 +557,19 @@ export function Navbar() {
 
     useEffect(() => {
         document.addEventListener('click', handleOutsideClick);
+        
+        // Add scroll event listener to hide dropdown on scroll
+        const handleScroll = () => {
+            if (activeDropdown) {
+                setActiveDropdown(null);
+            }
+        };
+        
+        document.addEventListener('scroll', handleScroll);
+        
         return () => {
             document.removeEventListener('click', handleOutsideClick);
+            document.removeEventListener('scroll', handleScroll);
         };
     }, [activeDropdown]);
 
@@ -566,215 +578,224 @@ export function Navbar() {
             <style>{responsiveStyles}</style>
             <nav style={styles.navbar}>
                 <div style={styles.navbarContainer}>
-                    {/* Left side - Logo */}
-                    <div style={{ flex: '0 0 auto' }}>
-                        <Link to="/" style={{
-                            ...styles.navbarLogo,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center'
-                        }}>
-                            <span style={{
-                                fontSize: '20px',
-                                fontWeight: '700',
-                                color: '#ffffff',
-                                letterSpacing: '0.5px'
-                            }}></span>
-                        </Link>
-                    </div>
-                    <ul className="desktop-nav" style={{
-                        ...styles.navMenu,
-                        flex: '1',
+                    {/* Single centered container with all elements */}
+                    <div style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '30px',
                         justifyContent: 'center'
                     }}>
-                        {/* Home Icon - First Menu Item */}
-                        <li style={styles.navItem}>
-                            <Link to='/' style={styles.navLink}>
-                                <i className="fas fa-home" style={{
-                                    fontSize: '16px'
-                                }}></i>
-                            </Link>
-                        </li>
-                        {navItems.map((item) => (
-                            <li
-                                key={item.label}
-                                style={styles.navItem}
-                                onMouseEnter={() => item.dropdown && handleDropdownMouseEnter(item.dropdown.id)}
-                                onMouseLeave={handleDropdownMouseLeave}
-                            >
-                                {item.dropdown ? (
-                                    <>
-                                        <button
-                                            style={{
-                                                ...styles.navLink,
-                                                cursor: 'pointer',
-                                                background: 'none',
-                                                border: 'none'
-                                            }}
-                                        >
-                                            {item.label}
-                                        </button>
-                                        {/* Dropdown inside nav item */}
-                                        <div
-                                            style={{
-                                                ...styles.dropdownMenu,
-                                                ...(activeDropdown === item.dropdown.id ? { ...styles.dropdownMenuVisible, pointerEvents: 'auto' } : {}),
-                                                left: '-50vw',
-                                                marginLeft: '50vw'
-                                            }}
-                                            onMouseEnter={() => handleDropdownMouseEnter(item.dropdown.id)}
-                                            onMouseLeave={handleDropdownMouseLeave}
-                                        >
-                                            {item.dropdown.description && (
-                                                <div style={{
-                                                    width: '400px',
-                                                    paddingRight: '40px',
-                                                    borderRight: '1px solid #e5e7eb',
-                                                    marginRight: '40px',
-                                                    flexShrink: '0'
-                                                }}>
-                                                    <p style={{
-                                                        margin: 0,
-                                                        fontSize: '14px',
-                                                        color: '#374151',
-                                                        lineHeight: 1.6,
-                                                        fontStyle: 'italic'
-                                                    }}>
-                                                        {formatMultilingualContent(item.dropdown.description, i18n.language)}
-                                                    </p>
-                                                </div>
-                                            )}
-                                            {item.dropdown.sections.map((section, idx) => (
-                                                <div key={idx} style={styles.dropdownSection}>
-                                                    {section.title && (
-                                                        <div style={{
-                                                            padding: '8px 12px 4px 12px',
-                                                            fontWeight: '700',
-                                                            color: '#0f68bb',
-                                                            fontSize: '14px',
-                                                            textTransform: 'uppercase',
-                                                            letterSpacing: '0.5px',
-                                                            borderBottom: '1px solid #e5e7eb',
-                                                            marginBottom: '4px',
-                                                            cursor: 'default'
-                                                        }}>
-                                                            {section.title}
-                                                        </div>
-                                                    )}
-                                                    {section.description && <p style={styles.dropdownDesc}>{formatMultilingualContent(section.description)}</p>}
-                                                    {section.links && section.links.map((link) => {
-                                                        if (link.isCategory) {
-                                                            // Render category as bold, non-clickable header (fallback for non-About menus)
-                                                            return (
-                                                                <div key={link.label} style={{
-                                                                    padding: '8px 12px 4px 12px',
-                                                                    fontWeight: '700',
-                                                                    color: '#0f68bb',
-                                                                    fontSize: '14px',
-                                                                    textTransform: 'uppercase',
-                                                                    letterSpacing: '0.5px',
-                                                                    borderBottom: '1px solid #e5e7eb',
-                                                                    marginBottom: '4px',
-                                                                    cursor: 'default'
-                                                                }}>
-                                                                    {link.label}
-                                                                </div>
-                                                            );
-                                                        } else {
-                                                            // Render regular menu item
-                                                            return (
-                                                                <Link 
-                                                                    key={link.href} 
-                                                                    to={link.href} 
-                                                                    style={{
-                                                                        ...styles.dropdownLink,
-                                                                        display: 'block',
-                                                                        marginBottom: '1px'
-                                                                    }}
-                                                                    onMouseEnter={(e) => {
-                                                                        e.target.style.backgroundColor = '#f0f9ff';
-                                                                        e.target.style.borderColor = '#0f68bb';
-                                                                        e.target.style.transform = 'translateX(4px)';
-                                                                    }}
-                                                                    onMouseLeave={(e) => {
-                                                                        e.target.style.backgroundColor = 'transparent';
-                                                                        e.target.style.borderColor = 'transparent';
-                                                                        e.target.style.transform = 'translateX(0)';
-                                                                    }}
-                                                                >
-                                                                    <i className="fas fa-chevron-right" style={{ fontSize: '10px', marginRight: '8px', color: '#0f68bb' }}></i>
-                                                                    {link.label}
-                                                                </Link>
-                                                            );
-                                                        }
-                                                    })}
-                                                </div>
-                                            ))}
-                                            {item.dropdown.image && (
-                                                <div style={styles.dropdownImage}>
-                                                    <img src={item.dropdown.image} alt={item.label} style={styles.dropdownImageImg} />
-                                                    <div style={{
-                                                        marginTop: '12px',
-                                                        padding: '8px',
-                                                        textAlign: 'center',
-                                                        fontSize: '12px',
-                                                        color: '#6b7280',
-                                                        fontStyle: 'italic',
-                                                        lineHeight: '1.4'
-                                                    }}>
-                                                        Providing schools, learning materials, and literacy programs to children and families to ensure every child has the opportunity to learn.
-                                                    </div>
-                                                </div>
-                                            )}
-                                        </div>
-                                    </>
-                                ) : (
-                                    <Link to={item.href} style={styles.navLink}>{item.label}</Link>
-                                )}
-                            </li>
-                        ))}
-                    </ul>
-                    
-                    {/* Right side - Donate & Language */}
-                    <div style={{
-                        ...styles.navbarRight,
-                        gap: '12px'
-                    }}>
-                        <button
-                            onClick={handleDonateClick}
-                            style={{
+                        {/* Logo */}
+                        <div style={{ flex: '0 0 auto' }}>
+                            <Link to="/" style={{
+                                ...styles.navbarLogo,
                                 display: 'flex',
                                 alignItems: 'center',
-                                gap: '6px',
-                                background: 'linear-gradient(135deg, #f5b51e 0%, #f5a500 100%)',
-                                color: '#fff',
-                                border: 'none',
-                                padding: '8px 16px',
-                                borderRadius: '20px',
-                                cursor: 'pointer',
-                                fontSize: '12px',
-                                fontWeight: '700',
-                                transition: 'all 0.3s ease',
-                                boxShadow: '0 2px 8px rgba(245, 181, 30, 0.4)',
-                                letterSpacing: '0.5px'
-                            }}
-                            onMouseEnter={(e) => {
-                                e.currentTarget.style.background = 'linear-gradient(135deg, #f5a500 0%, #f59000 100%)';
-                                e.currentTarget.style.transform = 'translateY(-1px)';
-                                e.currentTarget.style.boxShadow = '0 4px 15px rgba(245, 181, 30, 0.5)';
-                            }}
-                            onMouseLeave={(e) => {
-                                e.currentTarget.style.background = 'linear-gradient(135deg, #f5b51e 0%, #f5a500 100%)';
-                                e.currentTarget.style.transform = 'translateY(0)';
-                                e.currentTarget.style.boxShadow = '0 2px 8px rgba(245, 181, 30, 0.4)';
-                            }}
-                        >
-                            <i className="fas fa-hand-holding-heart" style={{ 
-                                fontSize: '12px'
-                            }}></i>
-                            <span>{t('header.donate', 'Donate')}</span>
-                        </button>
-                        <LanguageSwitcher />
+                                justifyContent: 'center'
+                            }}>
+                                <span style={{
+                                    fontSize: '20px',
+                                    fontWeight: '700',
+                                    color: '#ffffff',
+                                    letterSpacing: '0.5px'
+                                }}></span>
+                            </Link>
+                        </div>
+                        
+                        {/* Navigation Menu */}
+                        <ul className="desktop-nav" style={{
+                            ...styles.navMenu,
+                            flex: '0 0 auto',
+                            justifyContent: 'center'
+                        }}>
+                            {/* Home Icon - First Menu Item */}
+                            <li style={styles.navItem}>
+                                <Link to='/' style={styles.navLink}>
+                                    <i className="fas fa-home" style={{
+                                        fontSize: '16px'
+                                    }}></i>
+                                </Link>
+                            </li>
+                            {navItems.map((item) => (
+                                <li
+                                    key={item.label}
+                                    style={styles.navItem}
+                                    onMouseEnter={() => item.dropdown && handleDropdownMouseEnter(item.dropdown.id)}
+                                    onMouseLeave={handleDropdownMouseLeave}
+                                >
+                                    {item.dropdown ? (
+                                        <>
+                                            <button
+                                                style={{
+                                                    ...styles.navLink,
+                                                    cursor: 'pointer',
+                                                    background: 'none',
+                                                    border: 'none'
+                                                }}
+                                            >
+                                                {item.label}
+                                            </button>
+                                            {/* Dropdown inside nav item */}
+                                            <div
+                                                style={{
+                                                    ...styles.dropdownMenu,
+                                                    ...(activeDropdown === item.dropdown.id ? { ...styles.dropdownMenuVisible, pointerEvents: 'auto' } : {})
+                                                }}
+                                                onMouseEnter={() => handleDropdownMouseEnter(item.dropdown.id)}
+                                                onMouseLeave={handleDropdownMouseLeave}
+                                            >
+                                                {item.dropdown.description && (
+                                                    <div style={{
+                                                        width: '400px',
+                                                        paddingRight: '40px',
+                                                        borderRight: '1px solid #e5e7eb',
+                                                        marginRight: '40px',
+                                                        flexShrink: '0'
+                                                    }}>
+                                                        <p style={{
+                                                            margin: 0,
+                                                            fontSize: '14px',
+                                                            color: '#374151',
+                                                            lineHeight: 1.6,
+                                                            fontStyle: 'italic'
+                                                        }}>
+                                                            {formatMultilingualContent(item.dropdown.description, i18n.language)}
+                                                        </p>
+                                                    </div>
+                                                )}
+                                                {item.dropdown.sections.map((section, idx) => (
+                                                    <div key={idx} style={styles.dropdownSection}>
+                                                        {section.title && (
+                                                            <div style={{
+                                                                padding: '8px 12px 4px 12px',
+                                                                fontWeight: '700',
+                                                                color: '#0f68bb',
+                                                                fontSize: '14px',
+                                                                textTransform: 'uppercase',
+                                                                letterSpacing: '0.5px',
+                                                                borderBottom: '1px solid #e5e7eb',
+                                                                marginBottom: '4px',
+                                                                cursor: 'default'
+                                                            }}>
+                                                                {section.title}
+                                                            </div>
+                                                        )}
+                                                        {section.description && <p style={styles.dropdownDesc}>{formatMultilingualContent(section.description)}</p>}
+                                                        {section.links && section.links.map((link) => {
+                                                            if (link.isCategory) {
+                                                                // Render category as bold, non-clickable header (fallback for non-About menus)
+                                                                return (
+                                                                    <div key={link.label} style={{
+                                                                        padding: '8px 12px 4px 12px',
+                                                                        fontWeight: '700',
+                                                                        color: '#0f68bb',
+                                                                        fontSize: '14px',
+                                                                        textTransform: 'uppercase',
+                                                                        letterSpacing: '0.5px',
+                                                                        borderBottom: '1px solid #e5e7eb',
+                                                                        marginBottom: '4px',
+                                                                        cursor: 'default'
+                                                                    }}>
+                                                                        {link.label}
+                                                                    </div>
+                                                                );
+                                                            } else {
+                                                                // Render regular menu item
+                                                                return (
+                                                                    <Link 
+                                                                        key={link.href} 
+                                                                        to={link.href} 
+                                                                        style={{
+                                                                            ...styles.dropdownLink,
+                                                                            display: 'block',
+                                                                            marginBottom: '1px'
+                                                                        }}
+                                                                        onMouseEnter={(e) => {
+                                                                            e.target.style.backgroundColor = '#f0f9ff';
+                                                                            e.target.style.borderColor = '#0f68bb';
+                                                                            e.target.style.transform = 'translateX(4px)';
+                                                                        }}
+                                                                        onMouseLeave={(e) => {
+                                                                            e.target.style.backgroundColor = 'transparent';
+                                                                            e.target.style.borderColor = 'transparent';
+                                                                            e.target.style.transform = 'translateX(0)';
+                                                                        }}
+                                                                    >
+                                                                        <i className="fas fa-chevron-right" style={{ fontSize: '10px', marginRight: '8px', color: '#0f68bb' }}></i>
+                                                                        {link.label}
+                                                                    </Link>
+                                                                );
+                                                            }
+                                                        })}
+                                                    </div>
+                                                ))}
+                                                {item.dropdown.image && (
+                                                    <div style={styles.dropdownImage}>
+                                                        <img src={item.dropdown.image} alt={item.label} style={styles.dropdownImageImg} />
+                                                        <div style={{
+                                                            marginTop: '12px',
+                                                            padding: '8px',
+                                                            textAlign: 'center',
+                                                            fontSize: '12px',
+                                                            color: '#6b7280',
+                                                            fontStyle: 'italic',
+                                                            lineHeight: '1.4'
+                                                        }}>
+                                                            Providing schools, learning materials, and literacy programs to children and families to ensure every child has the opportunity to learn.
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </>
+                                    ) : (
+                                        <Link to={item.href} style={styles.navLink}>{item.label}</Link>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                        
+                        {/* Right side - Donate & Language */}
+                        <div style={{
+                            ...styles.navbarRight,
+                            gap: '12px',
+                            flex: '0 0 auto'
+                        }}>
+                            <button
+                                onClick={handleDonateClick}
+                                style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '6px',
+                                    background: 'linear-gradient(135deg, #f5b51e 0%, #f5a500 100%)',
+                                    color: '#fff',
+                                    border: 'none',
+                                    padding: '8px 16px',
+                                    borderRadius: '20px',
+                                    cursor: 'pointer',
+                                    fontSize: '12px',
+                                    fontWeight: '700',
+                                    transition: 'all 0.3s ease',
+                                    boxShadow: '0 2px 8px rgba(245, 181, 30, 0.4)',
+                                    letterSpacing: '0.5px'
+                                }}
+                                onMouseEnter={(e) => {
+                                    e.currentTarget.style.background = 'linear-gradient(135deg, #f5a500 0%, #f59000 100%)';
+                                    e.currentTarget.style.transform = 'translateY(-1px)';
+                                    e.currentTarget.style.boxShadow = '0 4px 15px rgba(245, 181, 30, 0.5)';
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.currentTarget.style.background = 'linear-gradient(135deg, #f5b51e 0%, #f5a500 100%)';
+                                    e.currentTarget.style.transform = 'translateY(0)';
+                                    e.currentTarget.style.boxShadow = '0 2px 8px rgba(245, 181, 30, 0.4)';
+                                }}
+                            >
+                                <i className="fas fa-hand-holding-heart" style={{ 
+                                    fontSize: '12px'
+                                }}></i>
+                                <span>{t('header.donate', 'Donate')}</span>
+                            </button>
+                            <LanguageSwitcher />
+                        </div>
                     </div>
                 </div>
             </nav>

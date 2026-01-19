@@ -118,37 +118,23 @@ const DynamicProgramPage = () => {
             <style>{`
                 .program-landing {
                     min-height: 100vh;
-                    background: linear-gradient(135deg, rgba(10, 79, 157, 0.95), rgba(8, 100, 212, 0.9)),
-                              url(${backgroundImage});
-                    background-size: cover;
-                    background-position: center;
-                    background-attachment: fixed;
-                    color: white;
+                    background: #ffffff;
+                    color: #333;
                     position: relative;
                 }
                 
-                .program-landing::before {
-                    content: '';
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    right: 0;
-                    bottom: 0;
-                    background: rgba(0, 0, 0, 0.2);
-                    z-index: 1;
-                }
-                
+                                
                 .program-content {
                     position: relative;
                     z-index: 2;
                     max-width: 1200px;
                     margin: 0 auto;
-                    padding: 100px 20px 60px;
+                    padding: 80px 20px 40px;
                 }
                 
                 .program-header {
                     text-align: center;
-                    margin-bottom: 80px;
+                    margin-bottom: 60px;
                     animation: fadeInUp 1s ease-out;
                 }
                 
@@ -182,9 +168,9 @@ const DynamicProgramPage = () => {
                     font-size: 56px;
                     font-weight: 900;
                     margin-bottom: 25px;
-                    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+                    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
                     line-height: 1.1;
-                    background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+                    background: linear-gradient(135deg, #0A4F9D 0%, #1a6bcc 100%);
                     -webkit-background-clip: text;
                     -webkit-text-fill-color: transparent;
                     background-clip: text;
@@ -195,39 +181,37 @@ const DynamicProgramPage = () => {
                     font-size: 22px;
                     font-weight: 300;
                     margin-bottom: 40px;
-                    opacity: 0.95;
+                    opacity: 0.9;
                     max-width: 900px;
                     margin-left: auto;
                     margin-right: auto;
                     line-height: 1.6;
-                    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+                    color: #555;
                 }
                 
                 .program-overview {
-                    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+                    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
                     backdrop-filter: blur(20px);
                     border-radius: 25px;
-                    padding: 50px;
-                    margin-bottom: 80px;
-                    border: 1px solid rgba(255, 255, 255, 0.2);
-                    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+                    padding: 40px;
+                    margin-bottom: 60px;
+                    border: 1px solid rgba(0, 0, 0, 0.1);
+                    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
                     animation: fadeInUp 1.2s ease-out 0.2s both;
                 }
                 
                 .overview-title {
                     font-size: 28px;
                     font-weight: 700;
-                    margin-bottom: 25px;
-                    color: #f5b51e;
-                    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+                    margin-bottom: 20px;
+                    color: #0A4F9D;
                     letter-spacing: 0.5px;
                 }
                 
                 .overview-text {
                     font-size: 18px;
                     line-height: 1.8;
-                    opacity: 0.95;
-                    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+                    color: #333;
                 }
                 
                 .program-features {
@@ -238,11 +222,11 @@ const DynamicProgramPage = () => {
                 }
                 
                 .feature-card {
-                    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+                    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
                     backdrop-filter: blur(15px);
                     border-radius: 20px;
                     padding: 40px 35px;
-                    border: 1px solid rgba(255, 255, 255, 0.15);
+                    border: 1px solid rgba(0, 0, 0, 0.1);
                     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
                     animation: fadeInUp 1.4s ease-out 0.4s both;
                     position: relative;
@@ -295,25 +279,23 @@ const DynamicProgramPage = () => {
                     font-size: 20px;
                     font-weight: 700;
                     margin-bottom: 18px;
-                    color: #ffffff;
-                    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+                    color: #0A4F9D;
                     letter-spacing: 0.3px;
                 }
                 
                 .feature-description {
                     font-size: 16px;
                     line-height: 1.7;
-                    opacity: 0.9;
-                    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+                    color: #555;
                 }
                 
                 .program-impacts {
-                    background: linear-gradient(135deg, rgba(245, 181, 30, 0.15), rgba(245, 181, 30, 0.05));
+                    background: linear-gradient(135deg, rgba(10, 79, 157, 0.08), rgba(10, 79, 157, 0.03));
                     border-radius: 25px;
                     padding: 50px;
                     margin-bottom: 80px;
-                    border: 1px solid rgba(245, 181, 30, 0.25);
-                    box-shadow: 0 15px 35px rgba(245, 181, 30, 0.2);
+                    border: 1px solid rgba(10, 79, 157, 0.15);
+                    box-shadow: 0 15px 35px rgba(10, 79, 157, 0.1);
                     animation: fadeInUp 1.6s ease-out 0.6s both;
                 }
                 
@@ -322,8 +304,8 @@ const DynamicProgramPage = () => {
                     font-weight: 800;
                     margin-bottom: 40px;
                     text-align: center;
-                    color: #f5b51e;
-                    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+                    color: #0A4F9D;
+                    text-shadow: none;
                     letter-spacing: 1px;
                 }
                 
@@ -336,24 +318,24 @@ const DynamicProgramPage = () => {
                 .impact-item {
                     text-align: center;
                     padding: 30px 20px;
-                    background: rgba(255, 255, 255, 0.08);
+                    background: rgba(255, 255, 255, 0.7);
                     border-radius: 15px;
                     transition: all 0.3s ease;
-                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border: 1px solid rgba(10, 79, 157, 0.1);
                 }
                 
                 .impact-item:hover {
                     transform: translateY(-5px);
-                    background: rgba(255, 255, 255, 0.12);
-                    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+                    background: rgba(255, 255, 255, 0.9);
+                    box-shadow: 0 10px 25px rgba(10, 79, 157, 0.15);
                 }
                 
                 .impact-number {
                     font-size: 42px;
                     font-weight: 900;
-                    color: #f5b51e;
+                    color: #0A4F9D;
                     margin-bottom: 15px;
-                    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+                    text-shadow: none;
                     display: block;
                     line-height: 1;
                 }
@@ -362,7 +344,8 @@ const DynamicProgramPage = () => {
                     font-size: 15px;
                     opacity: 0.9;
                     font-weight: 600;
-                    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+                    color: #555;
+                    text-shadow: none;
                     letter-spacing: 0.2px;
                 }
                 
