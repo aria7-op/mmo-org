@@ -47,7 +47,7 @@ const GoalsObjectives = () => {
                 <HeaderV1 />
                 <Breadcrumb 
                     pageTitle="Goals & Objectives" 
-                    breadcrumb="About / Goals & Objectives" 
+                    breadcrumb={t('breadcrumb.about/goals&objectives', 'About / Goals & Objectives')} 
                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
@@ -71,7 +71,7 @@ const GoalsObjectives = () => {
                 <HeaderV1 />
                 <Breadcrumb 
                     pageTitle="Goals & Objectives" 
-                    breadcrumb="About / Goals & Objectives" 
+                    breadcrumb={t('breadcrumb.about/goals&objectives', 'About / Goals & Objectives')} 
                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
@@ -93,7 +93,7 @@ const GoalsObjectives = () => {
             <HeaderV1 />
             <Breadcrumb 
                 pageTitle={getLocalizedText(goalsData.title) || "Goals & Objectives"} 
-                breadcrumb="About / Goals & Objectives" 
+                breadcrumb={t('breadcrumb.about/goals&objectives', 'About / Goals & Objectives')} 
             />
             
             <div className="page-content" style={{ 

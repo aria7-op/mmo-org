@@ -47,7 +47,7 @@ const OurStory = () => {
                 <HeaderV1 />
                 <Breadcrumb 
                     pageTitle="Our Story" 
-                    breadcrumb="About / Our Story" 
+                    breadcrumb={t('breadcrumb.about/ourstory', 'About / Our Story')} 
                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
@@ -71,7 +71,7 @@ const OurStory = () => {
                 <HeaderV1 />
                 <Breadcrumb 
                     pageTitle="Our Story" 
-                    breadcrumb="About / Our Story" 
+                    breadcrumb={t('breadcrumb.about/ourstory', 'About / Our Story')} 
                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
@@ -93,7 +93,7 @@ const OurStory = () => {
             <HeaderV1 />
             <Breadcrumb 
                 pageTitle={getLocalizedText(storyData.title) || "Our Story"} 
-                breadcrumb="About / Our Story" 
+                breadcrumb={t('breadcrumb.about/ourstory', 'About / Our Story')} 
             />
             
             <div className="page-content" style={{ 

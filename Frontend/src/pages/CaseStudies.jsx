@@ -18,7 +18,7 @@ const CaseStudies = () => {
                 description: "Explore detailed case studies of Mission Mind Organization programs. WASH project case studies, education program case studies from Afghanistan."
             }} />
             <HeaderV1 />
-            <Breadcrumb pageTitle={t('navigation.submenu.caseStudies', 'Case Studies')} breadcrumb="case-studies" pageName="/resources/case-studies" />
+            <Breadcrumb pageTitle={t('navigation.submenu.caseStudies', 'Case Studies')} breadcrumb={t('breadcrumb.caseStudies', 'case-studies')} pageName="/resources/case-studies" />
             <div className="event-sidebar-sec pt-120 pb-120" style={{ direction: (['dr','ps'].includes(i18n.language) ? 'rtl' : 'ltr') }}>
                 <div className="container">
                     <div className="row">

@@ -65,7 +65,7 @@ const styles = {
         listStyle: 'none',
         margin: 0,
         padding: 0,
-        gap: '15px',
+        gap: '35px',
         flex: '1',
         justifyContent: 'center',
         alignItems: 'center',
@@ -95,8 +95,8 @@ const styles = {
     dropdownMenu: {
         position: 'fixed',
         top: '185px',
-        left: '0',
-        transform: 'none',
+        left: '50%',
+        transform: 'translateX(-50%)',
         width: '100%',
         backgroundColor: '#ffffff',
         borderBottom: '2px solid #0f68bb',
@@ -106,11 +106,12 @@ const styles = {
         opacity: 0,
         visibility: 'hidden',
         transition: 'all 0.3s ease',
-        display: 'flex',
-        flexDirection: 'row',
+        display: 'grid',
+        gridAutoFlow: 'column',
+        gridAutoColumns: 'auto',
         alignItems: 'flex-start',
         justifyContent: 'center',
-        gap: '60px',
+        gap: '40px',
         zIndex: 9999,
         textAlign: 'left',
     },
@@ -124,10 +125,11 @@ const styles = {
         flexDirection: 'column',
         gap: '2px',
         width: '100%',
-        maxWidth: '280px',
+        minWidth: '220px',
         fontSize: '14px',
-        marginBottom: '20px',
-        padding: '0 15px',
+        marginBottom: '0',
+        padding: '0',
+        break: 'avoid',
     },
     dropdownImage: {
         width: '200px',
@@ -373,13 +375,41 @@ export function Navbar() {
                     });
                 });
             } else {
-                // For other menus, use default 2-column layout
-                const itemsPerSection = Math.ceil(flattenedChildren.length / 2);
-                for (let i = 0; i < flattenedChildren.length; i += itemsPerSection) {
-                    sections.push({
-                        links: flattenedChildren.slice(i, i + itemsPerSection)
-                    });
+                // For other menus, group by categories and create separate sections
+                const categories = [];
+                let currentCategory = null;
+
+                flattenedChildren.forEach(child => {
+                    if (child.isCategory) {
+                        if (currentCategory) {
+                            categories.push(currentCategory);
+                        }
+                        currentCategory = {
+                            title: child.label,
+                            links: []
+                        };
+                    } else if (currentCategory) {
+                        currentCategory.links.push(child);
+                    } else {
+                        // If no category yet, add to default section
+                        if (!categories[0]) {
+                            categories[0] = { title: null, links: [] };
+                        }
+                        categories[0].links.push(child);
+                    }
+                });
+
+                if (currentCategory) {
+                    categories.push(currentCategory);
                 }
+
+                // Create sections for each category
+                categories.forEach(category => {
+                    sections.push({
+                        title: category.title,
+                        links: category.links
+                    });
+                });
             }
         }
 
@@ -792,7 +822,7 @@ export function Navbar() {
                                 <i className="fas fa-hand-holding-heart" style={{ 
                                     fontSize: '12px'
                                 }}></i>
-                                <span>{t('header.donate', 'Donate')}</span>
+                                <span>{t('common.donate')}</span>
                             </button>
                             <LanguageSwitcher />
                         </div>

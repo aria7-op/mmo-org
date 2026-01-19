@@ -15,7 +15,7 @@ const CookiesSettingsPage = () => {
                 description: "Manage your cookie preferences for Mission Mind Organization website."
             }} />
             <HeaderV1 />
-            <Breadcrumb pageTitle={t('legal.cookiesSettings')} breadcrumb="cookies-settings" pageName="/cookies-settings" />
+            <Breadcrumb pageTitle={t('legal.cookiesSettings')} breadcrumb={t('breadcrumb.cookiesSettings', 'cookies-settings')} pageName="/cookies-settings" />
             <CookieSettings />
             <Footer />
         </>

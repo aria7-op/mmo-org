@@ -16,7 +16,7 @@ const Volunteers = () => {
     <>
       <SEOHead page="volunteers" customMeta={{ title: 'Volunteers - Mission Mind Organization' }} />
       <HeaderV1 />
-      <Breadcrumb pageTitle={t('volunteers', 'Volunteers')} breadcrumb="volunteers" />
+      <Breadcrumb pageTitle={t('volunteersPage.pageTitle')} breadcrumb={t('breadcrumb.volunteers')} />
 
       <section className="volunteers-page pt-120 pb-100">
         <div className="container">

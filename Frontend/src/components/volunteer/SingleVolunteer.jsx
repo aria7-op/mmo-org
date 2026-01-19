@@ -5,6 +5,7 @@ import {
   formatMultilingualContent,
   getImageUrlFromObject,
 } from "../../utils/apiUtils";
+import "./SingleVolunteer.css";
 
 const SingleVolunteer = ({ team }) => {
   const { t, i18n } = useTranslation();
@@ -49,60 +50,22 @@ const SingleVolunteer = ({ team }) => {
           onError={handleImageError}
         />
       </div>
-      <div className="card-body p-4 text-center d-flex flex-column">
-        <h4
-          className="fw-bold mb-1"
-          style={{ fontSize: "18px", color: "var(--text-dark)" }}
-        >
-          {name}
-        </h4>
-        <p
-          className="mb-4"
-          style={{
-            fontSize: "13px",
-            color: "var(--primary-blue)",
-            fontWeight: "600",
-          }}
-        >
-          {designation}
-        </p>
+      <div className="card-body p-4 text-center">
+         <h4>{name}</h4>
+         <p>{designation}</p>
 
-        <div className="volunteer-social mt-auto d-flex justify-content-center gap-3">
-          <a
-            href="#"
-            className="text-muted"
-            style={{ transition: "color 0.3s" }}
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.color = "var(--primary-blue)")
-            }
-            onMouseLeave={(e) => (e.currentTarget.style.color = "#666")}
-          >
-            <i className="fab fa-facebook-f"></i>
-          </a>
-          <a
-            href="#"
-            className="text-muted"
-            style={{ transition: "color 0.3s" }}
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.color = "var(--primary-blue)")
-            }
-            onMouseLeave={(e) => (e.currentTarget.style.color = "#666")}
-          >
-            <i className="fab fa-twitter"></i>
-          </a>
-          <a
-            href="#"
-            className="text-muted"
-            style={{ transition: "color 0.3s" }}
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.color = "var(--primary-blue)")
-            }
-            onMouseLeave={(e) => (e.currentTarget.style.color = "#666")}
-          >
-            <i className="fab fa-linkedin-in"></i>
-          </a>
-        </div>
-      </div>
+         <div className="volunteer-social">
+           <a href="#" title="Facebook">
+             <i className="fab fa-facebook-f"></i>
+           </a>
+           <a href="#" title="Twitter">
+             <i className="fab fa-twitter"></i>
+           </a>
+           <a href="#" title="LinkedIn">
+             <i className="fab fa-linkedin-in"></i>
+           </a>
+         </div>
+       </div>
     </div>
   );
 };

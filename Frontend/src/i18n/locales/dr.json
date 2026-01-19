@@ -27,7 +27,9 @@
     "impact": "تأثیر",
     "readFullStory": "داستان کامل را بخوانید",
     "seeMoreSuccessStories": "مشاهده داستان‌های موفقیت بیشتر",
-    "seeMore": "مشاهده برنامه‌های بیشتر"
+    "seeMore": "مشاهده برنامه‌های بیشتر",
+    "previousPage": "صفحه قبلی",
+    "nextPage": "صفحه بعدی"
   },
   "navigation": {
     "home": "خانه",
@@ -79,6 +81,7 @@
       "agricultureDevelopment": "توسعه زراعت",
       "geographicCoverage": "پوشش جغرافیایی",
       "sitc": "SITC (صفحه جداگانه)",
+      "tabaan": "تابان",
       "taaban": "TAABAN (صفحه جداگانه)",
       "stayInAfghanistan": "برنامه ماندن در افغانستان (صفحه جداگانه)",
       "emergencyResponse": "پاسخ اضطراری",
@@ -107,23 +110,35 @@
       "impact": "تأثیر",
       "ourImpacts": "تأثیرات ما",
       "speeches": "سخنرانی‌ها",
-      "additionalSections": "بخش‌های اضافی"
-    }
-  },
-  "header": {
-    "logoAlt": "لوگوی سازمان ماموریت ذهن",
-    "phone": "تلفن",
-    "email": "ایمیل"
-  },
-  "programs": {
-    "breadcrumb": "برنامه‌ها",
-    "listing": {
-      "title": "برنامه‌ها"
+      "additionalSections": "بخش‌های اضافی",
+      "sitcTrainings": "آموزش های SITC",
+      "trainingPrograms": "برنامه های آموزشی",
+      "resources": "منابع",
+      "programs": "برنامه‌ها"
     },
-    "noPrograms": "هیچ برنامه‌ای یافت نشد",
-    "errorLoading": "خطا در بارگذاری برنامه‌ها",
-    "noDescription": "توضیحی موجود نیست",
-    "readMore": "بیشتر بخوانید",
+      "menuDescriptions": {
+       "about": "درباره سازمان ما، ماموریت و تیم اختصاصی پشت کار ما بیاموزید.",
+       "whatWeDo": "حوزه‌های تمرکز و رسانندگی جغرافیایی ما را در سرتاسر ولایات افغانستان کشف کنید.",
+       "programs": "برنامه‌های کلیدی ما را کاوش کنید که از جوامع و تلاش‌های پاسخ اضطراری حمایت می‌کنند.",
+       "projects": "پروژه‌های در حال اجرا و تکمیل شده ما را مشاهده کنید که تأثیر جوامع را ایجاد می‌کنند.",
+       "resources": "به گزارشات، اخبار، فرصت‌ها و داستان‌های موفقیت از کار ما دسترسی داشته باشید.",
+       "contact": "با ما تماس بگیرید و بازخورد یا سؤالات خود را مشارکت کنید."
+      }
+      },
+       "header": {
+       "logoAlt": "لوگوی سازمان ماموریت ذهن",
+       "phone": "تلفن",
+       "email": "ایمیل"
+       },
+       "programs": {
+       "breadcrumb": "برنامه‌ها",
+       "listing": {
+       "title": "برنامه‌ها"
+       },
+       "noPrograms": "هیچ برنامه‌ای یافت نشد",
+       "errorLoading": "خطا در بارگذاری برنامه‌ها",
+       "noDescription": "توضیحی موجود نیست",
+       "readMore": "بیشتر بخوانید",
     "stayInAfghanistan": {
       "pageTitle": "برنامه ماندن در افغانستان",
       "description": "حمایت جامع برای عودت‌کنندگان و بی‌جاشدگان داخلی جهت ادغام موفق و دسترسی به خدمات اساسی."
@@ -554,6 +569,19 @@
     "reportsPublicationsTitle": "گزارشات و نشریات",
     "reportsBreadcrumb": "گزارشات",
     "reportsIntro": "به گزارشات و نشریات ما دسترسی پیدا کنید.",
+    "annualReportsMetaTitle": "گزارشات سالانه - سازمان ماموریت ذهن | دانلود PDF گزارش سالانه MMO",
+    "annualReportsMetaDescription": "گزارشات سالانه سازمان ماموریت ذهن را دانلود کنید. به PDF گزارش سالانه MMO دسترسی یافته و درباره تأثیر ما در افغانستان بیاموزید.",
+    "annualReportsTitle": "گزارشات سالانه",
+    "annualReportsBreadcrumb": "گزارشات-سالانه",
+    "annualReportsIntro": "گزارشات سالانه ما را دانلود کنید تا درباره تأثیر و دستاوردهای ما بیاموزید.",
+    "searchReports": "بر اساس عنوان، توضیحات یا سال جستجو کنید...",
+    "allYears": "تمام سال‌ها",
+    "sortNewest": "جدیدترین اول",
+    "sortOldest": "قدیمی‌ترین اول",
+    "errorLoadingReports": "خطا در بارگذاری گزارشات",
+    "noReports": "هیچ گزارشی با فیلترهای شما مطابقت ندارد.",
+    "downloadPdf": "دانلود PDF",
+    "noFile": "فایلی در دسترس نیست",
     "policies": "سیاست‌ها",
     "rfqRfp": "درخواست پیشنهاد قیمت",
     "rfqRfpIntro": "درخواست‌های پیشنهاد قیمت (RFQ) و درخواست‌های پیشنهاد (RFP) ما را مشاهده کنید.",
@@ -609,8 +637,18 @@
     "solution": "راه‌حل",
     "errorLoadingCaseStudies": "خطا در بارگذاری مطالعات موردی",
     "noCaseStudies": "در حال حاضر مطالعه موردی موجود نیست.",
-    "readMore": "بیشتر بخوانید"
-  },
+    "readMore": "بیشتر بخوانید",
+    "searchCaseStudies": "جستجوی مطالعات موردی",
+    "searchSuccessStories": "جستجوی داستان‌های موفقیت",
+    "noSuccessStories": "داستان موفقیتی یافت نشد.",
+    "policiesMetaTitle": "سیاست‌ها - سازمان ماموریت ذهن",
+    "policiesMetaDescription": "سیاست‌ها و رویه‌های سازمان ماموریت ذهن را بررسی کنید. سیاست‌های سازمان غیردولتی و رویه‌های افغانستان.",
+    "policiesBreadcrumb": "سیاست‌ها",
+    "policiesIntro": "سیاست‌ها و رویه‌های سازمانی خود را بررسی کنید.",
+    "allCategories": "تمام دسته‌ها",
+    "errorLoadingPolicies": "خطا در بارگذاری سیاست‌ها",
+    "noPolicies": "در حال حاضر هیچ سیاستی موجود نیست."
+    },
   "contact": {
     "title": "با ما تماس بگیرید",
     "address": "آدرس",
@@ -680,31 +718,35 @@
   },
   "footer": {
     "logoAlt": "لوگوی سازمان ماموریت ذهن در فوتر",
+    "tagline": "توانمندسازی اذهان، ساختن آینده",
     "description": "سازمان ماموریت ذهن (MMO) به توانمندسازی جوامع و ساختن آینده در افغانستان اختصاص دارد. ما برای ایجاد تغییر مثبت و حمایت از نیازمندان از طریق ابتکارات خیریه و برنامه‌های توسعه جامعه تلاش می‌کنیم.",
-    "quickLinks": "لینک‌های سریع",
-    "supportForums": "انجمن‌های پشتیبانی",
-    "faqHelpCenter": "سوالات متداول و مرکز کمک",
-    "aboutUs": "درباره ما",
-    "registerAccount": "ثبت‌نام و حساب",
-    "serviceHelp": "خدمات و کمک",
+    "aboutMMO": "درباره MMO",
+    "organizationProfile": "پروفایل سازمان",
+    "mmoOffices": "دفاتر MMO",
+    "ourCoreCompetencies": "توانمندی‌های اصلی ما",
+    "mmoAnnualReports": "گزارشات سالانه MMO",
+    "careersAtMMO": "فرصت‌های شغلی MMO",
+    "quickLinks": "پیوندهای سریع",
+    "whatWeDo": "آنچه ما انجام می‌دهیم",
+    "ourPrograms": "برنامه‌های ما",
+    "resources": "منابع",
+    "donate": "اهدا کنید",
+    "volunteer": "داوطلب شوید",
+    "complaintsAndFeedback": "شکایات و بازخورد",
+    "submitFeedback": "ارسال بازخورد",
+    "fileAComplaint": "ثبت شکایت",
+    "reportMisconduct": "گزارش رفتار غیرمناسب",
+    "ethicsAndCompliance": "اخلاق و انطباق",
+    "whistleblowerProtection": "حفاظت از افشاگران",
+    "responseTimeline": "زمان‌بندی پاسخ",
+    "complaintsEmail": "شکایات@Missionmind.Org",
     "contactInfo": "اطلاعات تماس",
-    "needHelp": "نیاز به کمک دارید؟",
-    "whatsAppBusiness": "واتساپ بیزنس",
-    "facebookMessenger": "مسنجر فیسبوک",
-    "email": "ایمیل",
-    "newsletter": "خبرنامه",
-    "signUp": "برای دریافت آخرین به‌روزرسانی‌ها و پیشنهادات در لیست پستی ما ثبت‌نام کنید",
-    "emailPlaceholder": "آدرس ایمیل",
-    "go": "برو",
-    "respectAdvice": "ما به توصیه شما احترام می‌گذاریم",
-    "newsletterSubscribed": "در خبرنامه ما مشترک شدید",
-    "subscribe": "اشتراک",
-    "poweredBy": "  طراحی و توسعه توسط",
+    "needHelp": "نیاز به کمک دارید",
+    "whatsappBusiness": "WhatsApp تجاری",
+    "facebookMessenger": "پیام‌رسان فیس‌بوک",
     "rightsReserved": "تمام حقوق محفوظ است",
-    "termsOfUse": "شرایط استفاده",
-    "privacyPolicy": "سیاست حریم خصوصی",
-    "cookiesSettings": "تنظیمات کوکی",
-    "ethicsCompliance": "اخلاق و انطباق"
+    "poweredBy": " طراحی و توسعه توسط",
+    "ariaDeltaConsultingGroup": "گروه مشاورانی آریا ډلتا"
   },
   "legal": {
     "termsOfUse": "شرایط استفاده",
@@ -775,7 +817,13 @@
     }
   },
   "breadcrumb": {
-    "home": "خانه"
+    "home": "خانه",
+    "volunteers": "داوطلبان"
+  },
+  "volunteersPage": {
+    "pageTitle": "داوطلبان",
+    "metaTitle": "داوطلبان - سازمان ماموریت ذهن",
+    "metaDescription": "داوطلبان و اعضای تیم ما را در سازمان ماموریت ذهن ملاقات کنید که در سراسر افغانستان کار می‌کنند."
   },
   "admin": {
     "aboutUs": "درباره ما",
@@ -928,6 +976,42 @@
     },
     "success": "از بازخورد شما سپاسگزاریم! ما از نظرات شما قدردانی می‌کنیم و آن را به دقت بررسی خواهیم کرد."
   },
+  "pages": {
+    "monitoringEvaluation": {
+      "pageTitle": "نظارت و ارزیابی",
+      "breadcrumb": "آنچه ما انجام می‌دهیم / نظارت و ارزیابی",
+      "title": "نظارت و ارزیابی",
+      "intro": "سیستم نظارت و ارزیابی (M&E) ما مسئولیت‌پذیری را تضمین می‌کند، تأثیر را اندازه‌گیری می‌کند و بهبود برنامه را هدایت می‌کند. ما از رویکردهای مبتنی بر داده استفاده می‌کنیم تا اثربخشی را ارزیابی کنیم و اطمینان حاصل کنیم که برنامه‌های ما نتایج معنادار را برای جوامع در سراسر افغانستان تحقق می‌بخشند.",
+      "features": {
+        "performance": {
+          "title": "نظارت عملکرد",
+          "description": "نظارت منظم بر فعالیت‌های برنامه، محصولات و نتایج برای اطمینان از کیفیت اجرا و شناسایی به‌موقع مسائل."
+        },
+        "impact": {
+          "title": "ارزیابی تأثیر",
+          "description": "ارزیابی منطقی از اثرات برنامه بر جوامع، اندازه‌گیری تغییرات در دانش، رفتار و شرایط زندگی."
+        },
+        "dataCollection": {
+          "title": "جمع‌آوری داده‌ها",
+          "description": "جمع‌آوری منطقی داده‌های کمی و کیفی از طریق نظرسنجی‌ها، مصاحبه‌ها، مشاهدات و نوشتارهای برنامه."
+        },
+        "reporting": {
+          "title": "گزارش‌دهی و یادگیری",
+          "description": "گزارش‌دهی منظم به سهامداران و مستندسازی درس‌های آموخته‌شده برای بهبود طراحی و اجرای برنامه‌های آینده."
+        }
+      },
+      "framework": {
+        "title": "چارچوب نظارت و ارزیابی",
+        "description": "چارچوب جامع نظارت و ارزیابی ما مسئولیت‌پذیری و اندازه‌گیری تأثیر را تضمین می‌کند"
+      },
+      "stats": {
+        "reports": "گزارشات سالانه",
+        "dataPoints": "نقاط داده",
+        "accuracy": "نرخ دقت",
+        "monitoring": "نظارت بی‌وقفه"
+      }
+    }
+  },
   "ethicsCompliancePage": {
     "breadcrumb": "ethics-compliance",
     "title": "اخلاق و انطباق",
@@ -960,6 +1044,38 @@
       "title": "گزارش دهی نگرانی‌ها",
       "body": "اگر نگرانی‌های اخلاقی یا انطباق دارید، لطفاً از مکانیزم شکایات و بازخورد ما برای گزارش دهی استفاده کنید."
     }
+  },
+  "donation": {
+    "title": "تغییری را رقم دهید",
+    "subtitle": "کمک‌های شما به ما کمک می‌کند تا ماموریت خود را در خدمت به جوامع ادامه دهیم.",
+    "amountQuestion": "چقدر می‌خواهید کمک کنید؟",
+    "customAmount": "یا مبلغ مخصوص خود را وارد کنید",
+    "firstNamePlaceholder": "علی",
+    "lastNamePlaceholder": "احمدی",
+    "emailPlaceholder": "ali@example.com",
+    "zipCodePlaceholder": "12345",
+    "personalInfo": "اطلاعات شخصی",
+    "firstName": "نام",
+    "lastName": "نام خانوادگی",
+    "email": "ایمیل",
+    "selectCity": "شهر را انتخاب کنید",
+    "paymentInfo": "اطلاعات پرداخت",
+    "zipCode": "کد پستی",
+    "selectPaymentMethod": "روش پرداخت",
+    "donationPeriod": "دوره کمک",
+    "oneTime": "یک بار",
+    "monthly": "ماهانه",
+    "yearly": "سالانه",
+    "directBankTransfer": "انتقال مستقیم بانکی",
+    "chequePayment": "پرداخت چک",
+    "stripePayment": "پرداخت Stripe",
+    "paypalPayment": "پرداخت PayPal",
+    "submitNow": "اکنون کمک کنید",
+    "submitting": "در حال ارسال...",
+    "errorAmountRequired": "لطفاً مبلغ معتبری وارد کنید",
+    "errorPaymentMethod": "لطفاً روش پرداخت را انتخاب کنید",
+    "successSubmitted": "کمک‌های شما با موفقیت ارسال شد!",
+    "errorSubmit": "خرابی در ارسال کمک‌های شما رخ داد"
   },
   "jobs": {
     "pageTitle": "موقعیت‌های شغلی",
@@ -1130,5 +1246,17 @@
         "address": "آدرس"
       }
     }
+  },
+  "successStories": {
+    "pageTitle": "داستان‌های موفقیت",
+    "breadcrumb": "داستان‌های-موفقیت",
+    "title": "داستان‌های موفقیت",
+    "metaTitle": "داستان‌های موفقیت - سازمان ماموریت ذهن",
+    "metaDescription": "داستان‌های الهام‌بخش از ذینفعان سازمان ماموریت ذهن را بخوانید. داستان‌های موفقیت MMO از برنامه‌های تعلیم، واش و سایر برنامه‌ها.",
+    "intro": "داستان‌های الهام‌بخش از ذینفعان و برنامه‌های سازمان ماموریت ذهن را کشف کنید.",
+    "noStories": "داستان موفقیتی یافت نشد.",
+    "searchPlaceholder": "جستجوی داستان‌های موفقیت",
+    "filterRecent": "تازه‌ها",
+    "readMoreButton": "بیشتر بخوانید"
   }
 }

@@ -47,7 +47,7 @@ const CoverageArea = () => {
                 <HeaderV1 />
                 <Breadcrumb 
                     pageTitle="Coverage Area" 
-                    breadcrumb="About / Coverage Area" 
+                    breadcrumb={t('breadcrumb.about/coveragearea', 'About / Coverage Area')} 
                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
@@ -71,7 +71,7 @@ const CoverageArea = () => {
                 <HeaderV1 />
                 <Breadcrumb 
                     pageTitle="Coverage Area" 
-                    breadcrumb="About / Coverage Area" 
+                    breadcrumb={t('breadcrumb.about/coveragearea', 'About / Coverage Area')} 
                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
@@ -93,7 +93,7 @@ const CoverageArea = () => {
             <HeaderV1 />
             <Breadcrumb 
                 pageTitle={getLocalizedText(coverageData.title) || "Coverage Area"} 
-                breadcrumb="About / Coverage Area" 
+                breadcrumb={t('breadcrumb.about/coveragearea', 'About / Coverage Area')} 
             />
             
             <div className="page-content" style={{ 

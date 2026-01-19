@@ -34,7 +34,7 @@ const SuccessStoryDetails = () => {
                     description: "Loading success story details..."
                 }} />
                 <HeaderV1 />
-                <Breadcrumb pageTitle="Loading..." breadcrumb="success-stories" />
+                <Breadcrumb pageTitle="Loading..." breadcrumb={t('breadcrumb.successStories', 'success-stories')} />
                 <div className="success-story-details-sec pt-120 pb-120">
                     <div className="container">
                         <div className="text-center py-5">
@@ -55,7 +55,7 @@ const SuccessStoryDetails = () => {
                     description: "The requested success story could not be found."
                 }} />
                 <HeaderV1 />
-                <Breadcrumb pageTitle="Story Not Found" breadcrumb="success-stories" />
+                <Breadcrumb pageTitle="Story Not Found" breadcrumb={t('breadcrumb.successStories', 'success-stories')} />
                 <div className="success-story-details-sec pt-120 pb-120">
                     <div className="container">
                         <div className="alert alert-danger">
@@ -95,7 +95,7 @@ const SuccessStoryDetails = () => {
             <HeaderV1 />
             <Breadcrumb 
                 pageTitle={title} 
-                breadcrumb="success-stories" 
+                breadcrumb={t('breadcrumb.successStories', 'success-stories')} 
                 pageName="/resources/success-stories" 
             />
             

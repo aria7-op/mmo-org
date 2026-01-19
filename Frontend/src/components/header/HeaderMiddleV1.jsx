@@ -33,8 +33,7 @@ const HeaderMiddleV1 = () => {
             const logoMap = {
                 'sitc': '/img/sitc.jpeg',
                 'tabaan': '/img/taaban.jpeg',
-                'stay': '/img/logo/logo.png',
-                'emergency-response': '/img/emergency.jpeg'
+                'stay': '/img/logo/logo.png'
             };
             const logo = logoMap[programSlug];
             console.log('Header - Program logo:', logo); // Debug
@@ -120,7 +119,7 @@ const HeaderMiddleV1 = () => {
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '15px' }}>
                                 <MenuSearch />
                                 <div className="language-switcher-wrapper-middle">
-                                    <LanguageSwitcher />
+                                    {/* <LanguageSwitcher /> */}
                                 </div>
                             </div>
                         </div>

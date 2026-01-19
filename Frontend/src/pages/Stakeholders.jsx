@@ -55,7 +55,7 @@ const Stakeholders = () => {
       <>
         <SEOHead page="homepage" customMeta={{ title: t('stakeholders.pageTitle', 'Stakeholders') }} />
         <HeaderV1 />
-        <Breadcrumb pageTitle={t('stakeholders.pageTitle', 'Stakeholders')} breadcrumb="stakeholders" pageName="/stakeholders" />
+        <Breadcrumb pageTitle={t('stakeholders.pageTitle', 'Stakeholders')} breadcrumb={t('breadcrumb.stakeholders', 'stakeholders')} pageName="/stakeholders" />
         <div style={{ minHeight: '40vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px' }}>
           <div className="alert alert-danger" style={{ maxWidth: 900, width: '100%' }}>
             {t('common.errorLoading', 'Error loading data. Please try again later.')}
@@ -70,7 +70,7 @@ const Stakeholders = () => {
     <>
       <SEOHead page="homepage" customMeta={{ title: t('stakeholders.pageTitle', 'Stakeholders') }} />
       <HeaderV1 />
-      <Breadcrumb pageTitle={t('stakeholders.pageTitle', 'Stakeholders')} breadcrumb="stakeholders" pageName="/stakeholders" />
+      <Breadcrumb pageTitle={t('stakeholders.pageTitle', 'Stakeholders')} breadcrumb={t('breadcrumb.stakeholders', 'stakeholders')} pageName="/stakeholders" />
 
       <div className={`pt-120 pb-100 ${isRTL ? 'rtl-direction' : ''}`} style={{ direction: isRTL ? 'rtl' : 'ltr', background: '#ffffff' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 20px' }}>

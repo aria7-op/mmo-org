@@ -47,7 +47,7 @@ const StrategicPartnerships = () => {
                 <HeaderV1 />
                 <Breadcrumb 
                     pageTitle="Strategic Partnerships" 
-                    breadcrumb="About / Strategic Partnerships" 
+                    breadcrumb={t('breadcrumb.about/strategicpartnerships', 'About / Strategic Partnerships')} 
                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
@@ -71,7 +71,7 @@ const StrategicPartnerships = () => {
                 <HeaderV1 />
                 <Breadcrumb 
                     pageTitle="Strategic Partnerships" 
-                    breadcrumb="About / Strategic Partnerships" 
+                    breadcrumb={t('breadcrumb.about/strategicpartnerships', 'About / Strategic Partnerships')} 
                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
@@ -93,7 +93,7 @@ const StrategicPartnerships = () => {
             <HeaderV1 />
             <Breadcrumb 
                 pageTitle={getLocalizedText(partnershipsData.title) || "Strategic Partnerships"} 
-                breadcrumb="About / Strategic Partnerships" 
+                breadcrumb={t('breadcrumb.about/strategicpartnerships', 'About / Strategic Partnerships')} 
             />
             
             <div className="page-content" style={{ 

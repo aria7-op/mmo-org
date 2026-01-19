@@ -25,7 +25,7 @@ const GalleryFull = () => {
                 keywords: t('gallery.metaKeywords')
             }} />
             <HeaderV1 />
-            <Breadcrumb pageName="gallery" pageTitle={t('gallery.title')} breadcrumb="gallery" />
+            <Breadcrumb pageName="gallery" pageTitle={t('gallery.title')} breadcrumb={t('breadcrumb.gallery', 'gallery')} />
             <GalleryBannerCarousel />
             <GalleryFullContent />
             <Footer />

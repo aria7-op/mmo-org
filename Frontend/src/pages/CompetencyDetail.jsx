@@ -35,7 +35,7 @@ const CompetencyDetail = () => {
             <>
                 <SEOHead page="homepage" />
                 <HeaderV1 />
-                <Breadcrumb pageTitle="Competency" breadcrumb="competency" />
+                <Breadcrumb pageTitle="Competency" breadcrumb={t('breadcrumb.competency', 'competency')} />
                 <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px', position: 'relative' }}>
                     <div style={{ textAlign: 'center', maxWidth: 900, width: '100%', position: 'relative' }}>
                         <h2>{t('error', 'Error')}</h2>
@@ -91,7 +91,7 @@ const CompetencyDetail = () => {
                 }} 
             />
             <HeaderV1 />
-            <Breadcrumb pageTitle={competencyTitle} breadcrumb="competency" />
+            <Breadcrumb pageTitle={competencyTitle} breadcrumb={t('breadcrumb.competency', 'competency')} />
 
             {/* Back to Competencies button */}
             <div style={{ padding: '20px 0', background: '#f8f9fa' }}>

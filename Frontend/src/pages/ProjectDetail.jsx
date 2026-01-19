@@ -68,7 +68,7 @@ const ProjectDetail = () => {
                     description: "The requested project could not be found."
                 }} />
                 <HeaderV1 />
-                <Breadcrumb pageTitle="Project" breadcrumb="project" />
+                <Breadcrumb pageTitle="Project" breadcrumb={t('breadcrumb.project', 'project')} />
                 <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px', position: 'relative' }}>
                     <div style={{ textAlign: 'center', maxWidth: 900, width: '100%', position: 'relative' }}>
                         <h2>{t('error', 'Error')}</h2>
@@ -124,7 +124,7 @@ const ProjectDetail = () => {
                 }} 
             />
             <HeaderV1 />
-            <Breadcrumb pageTitle={projectTitle} breadcrumb="project" />
+            <Breadcrumb pageTitle={projectTitle} breadcrumb={t('breadcrumb.project', 'project')} />
 
             {/* Back to Projects button */}
             <div style={{ padding: '20px 0', background: '#f8f9fa' }}>

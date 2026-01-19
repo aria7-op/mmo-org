@@ -38,7 +38,7 @@ const SearchResults = () => {
                     description: t('search.emptyDescription', 'Search for news, events, and resources.')
                 }} />
                 <HeaderV1 />
-                <Breadcrumb pageTitle={t('search.title', 'Search')} breadcrumb="search" />
+                <Breadcrumb pageTitle={t('search.title', 'Search')} breadcrumb={t('breadcrumb.search', 'search')} />
                 <div className="pt-120 pb-100">
                     <div className="container">
                         <div className="row justify-content-center">
@@ -63,7 +63,7 @@ const SearchResults = () => {
                 description: t('search.resultsDescription', `Search results for "${query}". Find news, events, and resources.`)
             }} />
             <HeaderV1 />
-            <Breadcrumb pageTitle={`${t('search.title', 'Search Results')}: "${query}"`} breadcrumb="search" />
+            <Breadcrumb pageTitle={`${t('search.title', 'Search Results')}: "${query}"`} breadcrumb={t('breadcrumb.search', 'search')} />
 
             <div className="pt-120 pb-100">
                 <div className="container">

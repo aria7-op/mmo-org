@@ -22,7 +22,7 @@ const ChatWidget = () => {
             <style>{`
                 .chat-widget {
                     position: fixed;
-                    bottom: 20px;
+                    bottom: 50%;
                     right: 20px;
                     z-index: 1000;
                     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -176,7 +176,7 @@ const ChatWidget = () => {
                 
                 @media (max-width: 768px) {
                     .chat-widget {
-                        bottom: 15px;
+                        bottom: 50%;
                         right: 15px;
                     }
                     

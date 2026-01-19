@@ -15,7 +15,7 @@ const TermsOfUse = () => {
                 description: t('termsOfUsePage.metaDescription')
             }} />
             <HeaderV1 />
-            <Breadcrumb pageTitle={t('termsOfUsePage.pageTitle')} breadcrumb="terms-of-use" />
+            <Breadcrumb pageTitle={t('termsOfUsePage.pageTitle')} breadcrumb={t('breadcrumb.termsOfUse', 'terms-of-use')} />
             <div className="legal-page-sec pt-120 pb-100">
                 <div className="container">
                     <div className="row">

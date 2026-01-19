@@ -36,8 +36,9 @@ const NeedHelpWidget = () => {
                 className="need-help-widget"
                 style={{
                     position: 'fixed',
-                    bottom: '20px',
-                    right: '20px',
+                    bottom: '50%',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
                     zIndex: 9998
                 }}
             >
@@ -45,7 +46,8 @@ const NeedHelpWidget = () => {
                     <div className="need-help-popup" style={{
                         position: 'absolute',
                         bottom: '70px',
-                        right: '0',
+                        left: '50%',
+                        transform: 'translateX(-50%)',
                         width: '300px',
                         backgroundColor: '#fff',
                         borderRadius: '10px',

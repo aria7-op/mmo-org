@@ -29,7 +29,9 @@
     "impact": "Impact",
     "readFullStory": "READ FULL STORY",
     "seeMoreSuccessStories": "See More Success Stories",
-    "seeMorePrograms": "See More Programs"
+    "seeMorePrograms": "See More Programs",
+    "previousPage": "Previous page",
+    "nextPage": "Next page"
   },
   "resources": {
     "searchCaseStudies": "Search case studies",
@@ -37,7 +39,20 @@
     "noSuccessStories": "No success stories found.",
     "reportsPublicationsTitle": "Reports & Publications",
     "reportsBreadcrumb": "reports",
-    "reportsIntro": "Access our reports and publications."
+    "reportsIntro": "Access our reports and publications.",
+    "annualReportsMetaTitle": "Annual Reports - Mission Mind Organization | Download MMO Annual Report PDF",
+    "annualReportsMetaDescription": "Download Mission Mind Organization's annual reports. Access MMO annual report PDF and learn about our impact in Afghanistan.",
+    "annualReportsTitle": "Annual Reports",
+    "annualReportsBreadcrumb": "annual-reports",
+    "annualReportsIntro": "Download our annual reports to learn about our impact and achievements.",
+    "searchReports": "Search by title, description, or year...",
+    "allYears": "All years",
+    "sortNewest": "Newest first",
+    "sortOldest": "Oldest first",
+    "errorLoadingReports": "Error loading reports",
+    "noReports": "No reports match your filters.",
+    "downloadPdf": "Download PDF",
+    "noFile": "No file available"
   },
   "about": {
     "organizationProfile": "Organization Profile",
@@ -86,6 +101,7 @@
       "boardDirectorsExecutiveTeam": "Board of Directors & Executive Team",
       "strategicPartnerships": "Strategic Partnerships",
       "coverageArea": "Coverage Area",
+      "operations": "OPERATIONS",
       "focusAreas": "Focus Areas (Education, WASH, Nutrition, Livelihood, GBV Protection, Food Security, Agriculture, etc.)",
       "workIn15Provinces": "Description of work in 15 provinces",
       "monitoringEvaluation": "Monitoring & Evaluation",
@@ -98,6 +114,7 @@
       "agricultureDevelopment": "Agriculture Development",
       "geographicCoverage": "Geographic Coverage",
       "sitc": "SITC (individual page)",
+      "tabaan": "TABAAN",
       "taaban": "TAABAN (individual page)",
       "stayInAfghanistan": "Stay in Afghanistan Program (individual page)",
       "emergencyResponse": "Emergency Response",
@@ -126,10 +143,22 @@
       "impact": "Impact",
       "ourImpacts": "Our Impacts",
       "speeches": "Speeches",
-      "additionalSections": "Additional Sections"
-    }
-  },
-  "header": {
+      "additionalSections": "Additional Sections",
+      "sitcTrainings": "SITC Trainings",
+      "trainingPrograms": "Training Programs",
+      "resources": "Resources",
+      "programs": "Programs"
+      },
+      "menuDescriptions": {
+       "about": "Learn about our organization, mission, and dedicated team behind our work.",
+       "whatWeDo": "Discover our focus areas and geographic reach across Afghanistan's provinces.",
+       "programs": "Explore our key programs supporting communities and emergency response efforts.",
+       "projects": "View our ongoing and completed projects making impact across communities.",
+       "resources": "Access reports, news, opportunities, and success stories from our work.",
+       "contact": "Get in touch with us and share your feedback or inquiries."
+      }
+      },
+       "header": {
     "logoAlt": "Mission Mind Organization MMO logo",
     "phone": "phone",
     "email": "email"
@@ -730,31 +759,35 @@
   },
   "footer": {
     "logoAlt": "Mission Mind Organization MMO footer logo",
+    "tagline": "Empowering minds, building future",
     "description": "Mission Mind Organization (MMO) is dedicated to empowering communities and building futures in Afghanistan. We work towards creating positive change and supporting those in need through various charitable initiatives and community development programs.",
-    "quickLinks": "quick links",
-    "supportForums": "support forums",
-    "faqHelpCenter": "faq & help center",
-    "aboutUs": "about us",
-    "registerAccount": "register and account",
-    "serviceHelp": "service and help",
+    "aboutMMO": "About MMO",
+    "organizationProfile": "Organization Profile",
+    "mmoOffices": "MMO Offices",
+    "ourCoreCompetencies": "Our Core Competencies",
+    "mmoAnnualReports": "MMO Annual Reports",
+    "careersAtMMO": "Careers @MMO",
+    "quickLinks": "Quick Links",
+    "whatWeDo": "What We Do",
+    "ourPrograms": "Our Programs",
+    "resources": "Resources",
+    "donate": "Donate",
+    "volunteer": "Volunteer",
+    "complaintsAndFeedback": "Complaints & Feedback",
+    "submitFeedback": "Submit Feedback",
+    "fileAComplaint": "File a Complaint",
+    "reportMisconduct": "Report Misconduct",
+    "ethicsAndCompliance": "Ethics & Compliance",
+    "whistleblowerProtection": "Whistleblower Protection",
+    "responseTimeline": "Response Timeline",
+    "complaintsEmail": "Complaints@Missionmind.Org",
     "contactInfo": "Contact Info",
-    "needHelp": "Need Help?",
-    "whatsAppBusiness": "WhatsApp Business",
+    "needHelp": "Need Help",
+    "whatsappBusiness": "WhatsApp Business",
     "facebookMessenger": "Facebook Messenger",
-    "email": "Email",
-    "newsletter": "Newsletter",
-    "signUp": "Sign up for our mailing list to get latest updates and offers",
-    "emailPlaceholder": "Email Address",
-    "go": "Go",
-    "respectAdvice": "We respect your advice",
-    "newsletterSubscribed": "Subscribed to our Newsletter",
-    "subscribe": "Subscribe",
-    "poweredBy": "Powered by",
     "rightsReserved": "All rights reserved",
-    "termsOfUse": "Terms of Use",
-    "privacyPolicy": "Privacy Policy",
-    "cookiesSettings": "Cookies Settings",
-    "ethicsCompliance": "Ethics & Compliance"
+    "poweredBy": "Powered By",
+    "ariaDeltaConsultingGroup": "Aria Delta Consulting Group"
   },
   "legal": {
     "termsOfUse": "Terms of Use",
@@ -825,7 +858,13 @@
     }
   },
   "breadcrumb": {
-    "home": "Home"
+    "home": "Home",
+    "volunteers": "volunteers"
+  },
+  "volunteersPage": {
+    "pageTitle": "Volunteers",
+    "metaTitle": "Volunteers - Mission Mind Organization",
+    "metaDescription": "Meet our dedicated volunteers and team members at Mission Mind Organization working across Afghanistan."
   },
   "admin": {
     "aboutUs": "About Us",
@@ -978,6 +1017,42 @@
     },
     "success": "Thank you for your feedback! We appreciate your input and will review it carefully."
   },
+  "pages": {
+    "monitoringEvaluation": {
+      "pageTitle": "Monitoring & Evaluation",
+      "breadcrumb": "What We Do / Monitoring & Evaluation",
+      "title": "Monitoring & Evaluation",
+      "intro": "Our Monitoring & Evaluation (M&E) system ensures accountability, measures impact, and guides program improvement. We use data-driven approaches to assess effectiveness and ensure our programs deliver meaningful results for communities across Afghanistan.",
+      "features": {
+        "performance": {
+          "title": "Performance Monitoring",
+          "description": "Regular monitoring of program activities, outputs, and outcomes to ensure implementation quality and timely identification of issues."
+        },
+        "impact": {
+          "title": "Impact Assessment",
+          "description": "Systematic assessment of program effects on communities, measuring changes in knowledge, behavior, and living conditions."
+        },
+        "dataCollection": {
+          "title": "Data Collection",
+          "description": "Systematic gathering of quantitative and qualitative data through surveys, interviews, observations, and program records."
+        },
+        "reporting": {
+          "title": "Reporting & Learning",
+          "description": "Regular reporting to stakeholders and documentation of lessons learned to improve future program design and implementation."
+        }
+      },
+      "framework": {
+        "title": "M&E Framework",
+        "description": "Our comprehensive monitoring and evaluation framework ensures accountability and impact measurement"
+      },
+      "stats": {
+        "reports": "Annual Reports",
+        "dataPoints": "Data Points",
+        "accuracy": "Accuracy Rate",
+        "monitoring": "Real-time Monitoring"
+      }
+    }
+  },
   "ethicsCompliancePage": {
     "breadcrumb": "ethics-compliance",
     "title": "Ethics & Compliance",
@@ -1010,6 +1085,38 @@
       "title": "Reporting Concerns",
       "body": "If you have concerns about ethics or compliance, please use our Complaints & Feedback mechanism to report them."
     }
+  },
+  "donation": {
+    "title": "Make a Difference",
+    "subtitle": "Your generous donation helps us continue our mission to serve communities.",
+    "amountQuestion": "How much would you like to donate?",
+    "customAmount": "Or enter a custom amount",
+    "firstNamePlaceholder": "John",
+    "lastNamePlaceholder": "Doe",
+    "emailPlaceholder": "john@example.com",
+    "zipCodePlaceholder": "12345",
+    "personalInfo": "Personal Information",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "E-mail",
+    "selectCity": "Select City",
+    "paymentInfo": "Payment Information",
+    "zipCode": "Zip Code",
+    "selectPaymentMethod": "Payment Method",
+    "donationPeriod": "Donation Period",
+    "oneTime": "One Time",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "directBankTransfer": "Direct Bank Transfer",
+    "chequePayment": "Cheque Payment",
+    "stripePayment": "Stripe Payment",
+    "paypalPayment": "PayPal Payment",
+    "submitNow": "Donate Now",
+    "submitting": "Submitting...",
+    "errorAmountRequired": "Please enter a valid amount",
+    "errorPaymentMethod": "Please select a payment method",
+    "successSubmitted": "Donation submitted successfully!",
+    "errorSubmit": "Failed to submit donation"
   },
   "jobs": {
     "pageTitle": "Job Vacancies",
@@ -1089,6 +1196,18 @@
       "phone": "Phone",
       "address": "Address"
     }
+  },
+  "successStories": {
+    "pageTitle": "Success Stories",
+    "breadcrumb": "success-stories",
+    "title": "Success Stories",
+    "metaTitle": "Success Stories - Mission Mind Organization",
+    "metaDescription": "Read inspiring success stories from Mission Mind Organization beneficiaries. MMO success stories from education, WASH, and other programs.",
+    "intro": "Discover inspiring success stories from Mission Mind Organization's beneficiaries and programs.",
+    "noStories": "No success stories found.",
+    "searchPlaceholder": "Search success stories",
+    "filterRecent": "Recent",
+    "readMoreButton": "Read More"
   },
   "gallery": {
     "metaTitle": "Gallery - Mission Mind Organization",

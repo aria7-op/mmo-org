@@ -49,7 +49,7 @@ const EventDetailsClassic = () => {
     <>
       <SEOHead page="resources" customMeta={{ title, description: description?.slice(0, 140) }} />
       <HeaderV1 />
-      <Breadcrumb pageTitle={t('resources.eventDetails', 'Event Details')} breadcrumb="events" pageName="/resources/news-events" />
+      <Breadcrumb pageTitle={t('resources.eventDetails', 'Event Details')} breadcrumb={t('breadcrumb.events', 'events')} pageName="/resources/news-events" />
 
       <div className="blog-classic-sec pt-120" style={{ background: 'transparent', paddingTop: 0 }}>
         <div className="container">

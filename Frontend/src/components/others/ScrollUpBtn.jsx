@@ -23,7 +23,12 @@ const ScrollUpBtn = () => {
     return (
         <>
             {scrollUpButton && (
-                <button className='customScrollUp' onClick={scrollUp}><i className="fa-solid fa-angle-up"></i></button>
+                <button className='customScrollUp' onClick={scrollUp} style={{
+                    position: 'fixed',
+                    bottom: '20px',
+                    right: '20px',
+                    zIndex: 9999
+                }}><i className="fa-solid fa-angle-up"></i></button>
             )}
         </>
     );

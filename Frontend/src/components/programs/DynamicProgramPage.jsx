@@ -97,8 +97,7 @@ const DynamicProgramPage = () => {
         const logoMap = {
             'sitc': '/img/sitc.jpeg',
             'tabaan': '/img/taaban.jpeg', // TABAAN specific logo
-            'stay': '/img/logo/logo.png', // Default logo for Stay in Afghanistan
-            'emergency-response': '/img/emergency.jpeg' // Emergency Response specific logo
+            'stay': '/img/logo/logo.png' // Default logo for Stay in Afghanistan
         };
         const cleanSlug = slug?.trim().toLowerCase();
         console.log('Clean slug:', cleanSlug); // Debug
