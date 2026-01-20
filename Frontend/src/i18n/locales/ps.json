@@ -35,7 +35,11 @@
     "next": "راتلونکی",
     "breadcrumb": {
       "boardOfDirectors": "د ډايرکتورانو بورد",
-      "caseStudies": "د قضیو مطالعات"
+      "caseStudies": "د قضیو مطالعات",
+      "about/ourstory": "زموږ په اړه / زموږه کیسه",
+      "about/departments": "زموږ په اړه / دپارتامنتونه",
+      "about/strategicpartnerships": "زموږ په اړه / استراتیژیک شراکتونه",
+      "about/coveragearea": "زموږ په اړه / د پوښښ ساحه"
     }
   },
   "navigation": {
@@ -1260,5 +1264,11 @@
     "readMore": "نور ولولئ",
     "errorLoading": "د قضیو مطالعات په پورته کولو کې تېروتنه",
     "noResults": "اوس مهال کوم قضیې مطالعات دستیس نه دي."
+  },
+  "page": {
+    "ourStory": "زموږه کیسه",
+    "departments": "دپارتامنتونه",
+    "strategicPartnerships": "استراتیژیک شراکتونه",
+    "coverageArea": "د پوښښ ساحه"
   }
-  }
+}

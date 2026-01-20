@@ -11,15 +11,23 @@ import { getMenuConfig } from "../../config/menu.config";
 
 // Custom Link component that closes offcanvas on click
 const OffCanvasLink = ({ to, children, style, onMouseEnter, onMouseLeave, isActive }) => {
-    const handleClick = () => {
-        // Offcanvas will auto-close via data-bs-dismiss, but we ensure it
-        const offcanvasElement = document.getElementById('offcanvasRight');
-        if (offcanvasElement) {
-            const offcanvas = window.bootstrap?.Offcanvas?.getInstance(offcanvasElement);
-            if (offcanvas) {
-                offcanvas.hide();
-            }
+    const handleClick = (e) => {
+        // Prevent navigation if there's no valid path
+        if (!to || to === "#") {
+            e.preventDefault();
+            return;
         }
+        
+        // Close offcanvas after a small delay to allow React Router to process navigation
+        setTimeout(() => {
+            const offcanvasElement = document.getElementById('offcanvasRight');
+            if (offcanvasElement) {
+                const offcanvas = window.bootstrap?.Offcanvas?.getInstance(offcanvasElement);
+                if (offcanvas) {
+                    offcanvas.hide();
+                }
+            }
+        }, 0);
     };
 
     return (
@@ -29,7 +37,6 @@ const OffCanvasLink = ({ to, children, style, onMouseEnter, onMouseLeave, isActi
             style={style}
             onMouseEnter={onMouseEnter}
             onMouseLeave={onMouseLeave}
-            data-bs-dismiss="offcanvas"
         >
             {children}
         </Link>
@@ -59,6 +66,7 @@ const RenderMenuItems = ({
                 const hasChildren = item.children && item.children.length > 0;
                 const isActive = isActivePath(item.path);
                 const isExpanded = expandedMenus[itemKey];
+                const isCategory = item.isCategory || !item.path;
 
                 return (
                     <li
@@ -69,48 +77,127 @@ const RenderMenuItems = ({
                     >
                         {hasChildren ? (
                             <>
-                                <button
-                                    onClick={() => toggleMenu(itemKey)}
-                                    style={{
-                                        width: "100%",
-                                        padding: `${depth === 0 ? "14px" : "12px"} ${depth === 0 ? "16px" : `${16 + depth * 12}px`}`,
-                                        border: "none",
-                                        background: "none",
-                                        textAlign: isRTL ? "right" : "left",
-                                        cursor: "pointer",
-                                        display: "flex",
-                                        justifyContent: "space-between",
-                                        alignItems: "center",
-                                        color: isActive ? "#0A4F9D" : "#2d3436",
-                                        fontSize: depth === 0 ? "15px" : "14px",
-                                        fontWeight: isActive ? "600" : "500",
-                                        transition: "all 0.3s ease",
-                                        backgroundColor: isActive ? "#f0f8ff" : "transparent",
-                                    }}
-                                    onMouseEnter={(e) => {
-                                        if (!isActive) {
-                                            e.currentTarget.style.backgroundColor = "#f5f6f7";
-                                            e.currentTarget.style.color = "#0A4F9D";
-                                        }
-                                    }}
-                                    onMouseLeave={(e) => {
-                                        if (!isActive) {
-                                            e.currentTarget.style.backgroundColor = "transparent";
-                                            e.currentTarget.style.color = "#2d3436";
-                                        }
-                                    }}
-                                >
-                                    <span>{item.label}</span>
-                                    <i
-                                        className={`fas fa-chevron-${isExpanded ? "up" : "down"}`}
+                                {/* If item has both path and children, show clickable link with expand button */}
+                                {item.path && !isCategory ? (
+                                    <div style={{ display: "flex", alignItems: "stretch" }}>
+                                        <OffCanvasLink
+                                            to={item.path}
+                                            isActive={isActive}
+                                            style={{
+                                                flex: 1,
+                                                display: "block",
+                                                padding: `${depth === 0 ? "14px" : "12px"} ${depth === 0 ? "16px" : `${16 + depth * 12}px`}`,
+                                                color: isActive ? "#0A4F9D" : "#2d3436",
+                                                textDecoration: "none",
+                                                fontSize: depth === 0 ? "15px" : "14px",
+                                                fontWeight: isActive ? "600" : "500",
+                                                transition: "all 0.3s ease",
+                                                backgroundColor: isActive ? "#f0f8ff" : "transparent",
+                                                textAlign: isRTL ? "right" : "left",
+                                                borderLeft: isRTL
+                                                    ? "none"
+                                                    : isActive
+                                                        ? "4px solid #0A4F9D"
+                                                        : "4px solid transparent",
+                                                borderRight: isRTL
+                                                    ? isActive
+                                                        ? "4px solid #0A4F9D"
+                                                        : "4px solid transparent"
+                                                    : "none",
+                                            }}
+                                            onMouseEnter={(e) => {
+                                                if (!isActive) {
+                                                    e.currentTarget.style.backgroundColor = "#f5f6f7";
+                                                    e.currentTarget.style.color = "#0A4F9D";
+                                                }
+                                            }}
+                                            onMouseLeave={(e) => {
+                                                if (!isActive) {
+                                                    e.currentTarget.style.backgroundColor = "transparent";
+                                                    e.currentTarget.style.color = "#2d3436";
+                                                }
+                                            }}
+                                        >
+                                            {item.label}
+                                        </OffCanvasLink>
+                                        <button
+                                            onClick={() => toggleMenu(itemKey)}
+                                            style={{
+                                                width: "44px",
+                                                border: "none",
+                                                background: "none",
+                                                cursor: "pointer",
+                                                display: "flex",
+                                                alignItems: "center",
+                                                justifyContent: "center",
+                                                color: "#2d3436",
+                                                transition: "all 0.3s ease",
+                                                borderLeft: isRTL ? "none" : "1px solid #e9ecef",
+                                                borderRight: isRTL ? "1px solid #e9ecef" : "none",
+                                            }}
+                                            onMouseEnter={(e) => {
+                                                e.currentTarget.style.backgroundColor = "#f5f6f7";
+                                                e.currentTarget.style.color = "#0A4F9D";
+                                            }}
+                                            onMouseLeave={(e) => {
+                                                e.currentTarget.style.backgroundColor = "transparent";
+                                                e.currentTarget.style.color = "#2d3436";
+                                            }}
+                                        >
+                                            <i
+                                                className={`fas fa-chevron-${isExpanded ? "up" : "down"}`}
+                                                style={{
+                                                    fontSize: "12px",
+                                                    transition: "transform 0.3s ease",
+                                                }}
+                                            />
+                                        </button>
+                                    </div>
+                                ) : (
+                                    /* Category or item without path - just expandable button */
+                                    <button
+                                        onClick={() => toggleMenu(itemKey)}
                                         style={{
-                                            fontSize: "12px",
-                                            transition: "transform 0.3s ease",
-                                            marginLeft: isRTL ? "auto" : "8px",
-                                            marginRight: isRTL ? "8px" : "auto",
+                                            width: "100%",
+                                            padding: `${depth === 0 ? "14px" : "12px"} ${depth === 0 ? "16px" : `${16 + depth * 12}px`}`,
+                                            border: "none",
+                                            background: "none",
+                                            textAlign: isRTL ? "right" : "left",
+                                            cursor: "pointer",
+                                            display: "flex",
+                                            justifyContent: "space-between",
+                                            alignItems: "center",
+                                            color: isCategory ? "#0A4F9D" : "#2d3436",
+                                            fontSize: depth === 0 ? "15px" : "14px",
+                                            fontWeight: isCategory ? "600" : "500",
+                                            transition: "all 0.3s ease",
+                                            backgroundColor: "transparent",
                                         }}
-                                    />
-                                </button>
+                                        onMouseEnter={(e) => {
+                                            if (!isCategory) {
+                                                e.currentTarget.style.backgroundColor = "#f5f6f7";
+                                                e.currentTarget.style.color = "#0A4F9D";
+                                            }
+                                        }}
+                                        onMouseLeave={(e) => {
+                                            if (!isCategory) {
+                                                e.currentTarget.style.backgroundColor = "transparent";
+                                                e.currentTarget.style.color = "#2d3436";
+                                            }
+                                        }}
+                                    >
+                                        <span>{item.label}</span>
+                                        <i
+                                            className={`fas fa-chevron-${isExpanded ? "up" : "down"}`}
+                                            style={{
+                                                fontSize: "12px",
+                                                transition: "transform 0.3s ease",
+                                                marginLeft: isRTL ? "auto" : "8px",
+                                                marginRight: isRTL ? "8px" : "auto",
+                                            }}
+                                        />
+                                    </button>
+                                )}
                                 {isExpanded && (
                                     <RenderMenuItems
                                         items={item.children}

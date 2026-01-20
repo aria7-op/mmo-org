@@ -54,6 +54,11 @@ const responsiveStyles = `
     left: 15px !important;
   }
   
+  [dir="rtl"] .dropdown-menu {
+    text-align: right !important;
+    direction: rtl !important;
+  }
+  
   @media (min-width: 992px) {
     .desktop-nav {
       display: flex !important;
@@ -146,6 +151,7 @@ const styles = {
     boxShadow: "0 10px 40px rgba(0, 0, 0, 0.15)",
     opacity: 0,
     visibility: "hidden",
+    pointerEvents: "none",
     transition: "all 0.3s ease",
     display: "flex",
     flexWrap: "wrap",
@@ -341,21 +347,6 @@ export function Navbar() {
         }
       });
       children = updatedChildren;
-    } else if (item.path === "/programs/sitc") {
-      // Ensure Emergency Response is included in Programs dropdown
-      children = [
-        {
-          label: t("navigation.submenu.stayInAfghanistan"),
-          path: "/programs/stay-in-afghanistan",
-        },
-        {
-          label: t(
-            "navigation.submenu.emergencyResponse",
-            "Emergency Response",
-          ),
-          path: "/programs/emergency-response",
-        },
-      ];
     }
 
     // Flatten nested structure for dropdown rendering
@@ -388,78 +379,45 @@ export function Navbar() {
 
     const sections = [];
     if (flattenedChildren && flattenedChildren.length) {
-      // For About menu, use special layout with categories in columns
-      if (item.path === "/about") {
-        // Group by categories and create separate sections
-        const categories = [];
-        let currentCategory = null;
+      // Group by categories and create separate sections
+      const categories = [];
+      let currentCategory = null;
 
-        flattenedChildren.forEach((child) => {
-          if (child.isCategory) {
-            if (currentCategory) {
-              categories.push(currentCategory);
-            }
-            currentCategory = {
-              title: child.label,
-              links: [],
-            };
-          } else if (currentCategory) {
-            currentCategory.links.push(child);
+      flattenedChildren.forEach((child) => {
+        if (child.isCategory) {
+          if (currentCategory) {
+            categories.push(currentCategory);
           }
-        });
-
-        if (currentCategory) {
-          categories.push(currentCategory);
-        }
-
-        // Create sections for each category
-        categories.forEach((category) => {
-          sections.push({
-            title: category.title,
-            links: category.links,
-          });
-        });
-      } else {
-        // For other menus, group by categories and create separate sections
-        const categories = [];
-        let currentCategory = null;
-
-        flattenedChildren.forEach((child) => {
-          if (child.isCategory) {
-            if (currentCategory) {
-              categories.push(currentCategory);
-            }
-            currentCategory = {
-              title: child.label,
-              links: [],
-            };
-          } else if (currentCategory) {
-            currentCategory.links.push(child);
-          } else {
-            // If no category yet, add to default section
-            if (!categories[0]) {
-              categories[0] = { title: null, links: [] };
-            }
-            categories[0].links.push(child);
+          currentCategory = {
+            title: child.label,
+            links: [],
+          };
+        } else if (currentCategory) {
+          currentCategory.links.push(child);
+        } else {
+          // If no category yet, add to default section
+          if (!categories[0]) {
+            categories[0] = { title: null, links: [] };
           }
-        });
-
-        if (currentCategory) {
-          categories.push(currentCategory);
+          categories[0].links.push(child);
         }
+      });
 
-        // Create sections for each category
-        categories.forEach((category) => {
-          sections.push({
-            title: category.title,
-            links: category.links,
-          });
-        });
+      if (currentCategory) {
+        categories.push(currentCategory);
       }
+
+      // Create sections for each category
+      categories.forEach((category) => {
+        sections.push({
+          title: category.title,
+          links: category.links,
+        });
+      });
     }
 
-    // Create a simple ID for dropdown using the menu label (consistent regardless of encryption)
-    const dropdownId = item.label
+    // Create a language-independent ID for dropdown using the path
+    const dropdownId = item.path ? item.path.replace(/\//g, "-").replace(/^-/, "") : item.label
       .toLowerCase()
       .replace(/\s+/g, "-")
       .replace(/[^a-z0-9-]/g, "");

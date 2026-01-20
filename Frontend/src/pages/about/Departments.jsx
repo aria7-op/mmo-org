@@ -41,15 +41,15 @@ const Departments = () => {
     };
 
     if (loading) {
-        return (
-            <>
-                <SEOHead page="departments" />
-                <HeaderV1 />
-                <Breadcrumb 
-                    pageTitle="Departments" 
-                    breadcrumb={t('breadcrumb.about/departments', 'About / Departments')}
-                    pageName="/about/departments"
-                />
+         return (
+             <>
+                 <SEOHead page="departments" />
+                 <HeaderV1 />
+                 <Breadcrumb 
+                     pageTitle={t('page.departments', 'Departments')} 
+                     breadcrumb={t('common.breadcrumb.about/departments', 'About / Departments')}
+                     pageName="/about/departments"
+                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
@@ -66,15 +66,15 @@ const Departments = () => {
     }
 
     if (error || !departmentsData) {
-        return (
-            <>
-                <SEOHead page="departments" />
-                <HeaderV1 />
-                <Breadcrumb 
-                    pageTitle="Departments" 
-                    breadcrumb={t('breadcrumb.about/departments', 'About / Departments')}
-                    pageName="/about/departments"
-                />
+         return (
+             <>
+                 <SEOHead page="departments" />
+                 <HeaderV1 />
+                 <Breadcrumb 
+                     pageTitle={t('page.departments', 'Departments')} 
+                     breadcrumb={t('common.breadcrumb.about/departments', 'About / Departments')}
+                     pageName="/about/departments"
+                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
@@ -95,7 +95,7 @@ const Departments = () => {
             <HeaderV1 />
             <Breadcrumb 
                 pageTitle={getLocalizedText(departmentsData.title) || "Departments"} 
-                breadcrumb={t('breadcrumb.about/departments', 'About / Departments')}
+                breadcrumb={t('common.breadcrumb.about/departments', 'About / Departments')}
                 pageName="/about/departments"
             />
             

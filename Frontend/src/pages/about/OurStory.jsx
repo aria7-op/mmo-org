@@ -41,14 +41,14 @@ const OurStory = () => {
     };
 
     if (loading) {
-        return (
-            <>
-                <SEOHead page="our-story" />
-                <HeaderV1 />
-                <Breadcrumb 
-                    pageTitle="Our Story" 
-                    breadcrumb={t('breadcrumb.about/ourstory', 'About / Our Story')} 
-                />
+         return (
+             <>
+                 <SEOHead page="our-story" />
+                 <HeaderV1 />
+                 <Breadcrumb 
+                     pageTitle={t('page.ourStory', 'Our Story')} 
+                     breadcrumb={t('common.breadcrumb.about/ourstory', 'About / Our Story')} 
+                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
@@ -65,14 +65,14 @@ const OurStory = () => {
     }
 
     if (error || !storyData) {
-        return (
-            <>
-                <SEOHead page="our-story" />
-                <HeaderV1 />
-                <Breadcrumb 
-                    pageTitle="Our Story" 
-                    breadcrumb={t('breadcrumb.about/ourstory', 'About / Our Story')} 
-                />
+         return (
+             <>
+                 <SEOHead page="our-story" />
+                 <HeaderV1 />
+                 <Breadcrumb 
+                     pageTitle={t('page.ourStory', 'Our Story')} 
+                     breadcrumb={t('common.breadcrumb.about/ourstory', 'About / Our Story')} 
+                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
@@ -93,7 +93,7 @@ const OurStory = () => {
             <HeaderV1 />
             <Breadcrumb 
                 pageTitle={getLocalizedText(storyData.title) || "Our Story"} 
-                breadcrumb={t('breadcrumb.about/ourstory', 'About / Our Story')} 
+                breadcrumb={t('common.breadcrumb.about/ourstory', 'About / Our Story')} 
             />
             
             <div className="page-content" style={{ 

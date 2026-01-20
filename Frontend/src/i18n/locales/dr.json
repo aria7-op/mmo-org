@@ -34,7 +34,11 @@
     "next": "بعدی",
     "breadcrumb": {
       "boardOfDirectors": "شورای مدیران",
-      "caseStudies": "مطالعات موردی"
+      "caseStudies": "مطالعات موردی",
+      "about/ourstory": "درباره ما / داستان ما",
+      "about/departments": "درباره ما / دپارتمان‌ها",
+      "about/strategicpartnerships": "درباره ما / شراکت‌های استراتژیک",
+      "about/coveragearea": "درباره ما / حوزه پوشش"
     }
   },
   "navigation": {
@@ -1306,5 +1310,11 @@
     "readMore": "بیشتر بخوانید",
     "errorLoading": "خطا در بارگذاری مطالعات موردی",
     "noResults": "در حال حاضر مطالعه موردی موجود نیست."
+  },
+  "page": {
+    "ourStory": "داستان ما",
+    "departments": "دپارتمان‌ها",
+    "strategicPartnerships": "شراکت‌های استراتژیک",
+    "coverageArea": "حوزه پوشش"
   }
-  }
+}

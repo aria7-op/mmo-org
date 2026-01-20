@@ -41,14 +41,14 @@ const StrategicPartnerships = () => {
     };
 
     if (loading) {
-        return (
-            <>
-                <SEOHead page="strategic-partnerships" />
-                <HeaderV1 />
-                <Breadcrumb 
-                    pageTitle="Strategic Partnerships" 
-                    breadcrumb={t('breadcrumb.about/strategicpartnerships', 'About / Strategic Partnerships')} 
-                />
+         return (
+             <>
+                 <SEOHead page="strategic-partnerships" />
+                 <HeaderV1 />
+                 <Breadcrumb 
+                     pageTitle={t('page.strategicPartnerships', 'Strategic Partnerships')} 
+                     breadcrumb={t('common.breadcrumb.about/strategicpartnerships', 'About / Strategic Partnerships')} 
+                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
@@ -65,14 +65,14 @@ const StrategicPartnerships = () => {
     }
 
     if (error || !partnershipsData) {
-        return (
-            <>
-                <SEOHead page="strategic-partnerships" />
-                <HeaderV1 />
-                <Breadcrumb 
-                    pageTitle="Strategic Partnerships" 
-                    breadcrumb={t('breadcrumb.about/strategicpartnerships', 'About / Strategic Partnerships')} 
-                />
+         return (
+             <>
+                 <SEOHead page="strategic-partnerships" />
+                 <HeaderV1 />
+                 <Breadcrumb 
+                     pageTitle={t('page.strategicPartnerships', 'Strategic Partnerships')} 
+                     breadcrumb={t('common.breadcrumb.about/strategicpartnerships', 'About / Strategic Partnerships')} 
+                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
@@ -93,7 +93,7 @@ const StrategicPartnerships = () => {
             <HeaderV1 />
             <Breadcrumb 
                 pageTitle={getLocalizedText(partnershipsData.title) || "Strategic Partnerships"} 
-                breadcrumb={t('breadcrumb.about/strategicpartnerships', 'About / Strategic Partnerships')} 
+                breadcrumb={t('common.breadcrumb.about/strategicpartnerships', 'About / Strategic Partnerships')} 
             />
             
             <div className="page-content" style={{ 
