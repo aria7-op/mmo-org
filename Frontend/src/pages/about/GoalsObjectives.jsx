@@ -46,16 +46,16 @@ const GoalsObjectives = () => {
                 <SEOHead page="goals-objectives" />
                 <HeaderV1 />
                 <Breadcrumb 
-                    pageTitle="Goals & Objectives" 
-                    breadcrumb={t('breadcrumb.about/goals&objectives', 'About / Goals & Objectives')} 
+                    pageTitle={t('pages.goalsObjectives.pageTitle', 'Goals & Objectives')} 
+                    breadcrumb={t('pages.goalsObjectives.breadcrumb', 'About / Goals & Objectives')} 
                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
                             <div className="spinner-border text-primary" role="status">
-                                <span className="visually-hidden">Loading...</span>
+                                <span className="visually-hidden">{t('common.loading', 'Loading...')}</span>
                             </div>
-                            <p className="mt-3">Loading goals & objectives...</p>
+                            <p className="mt-3">{t('pages.goalsObjectives.loading', 'Loading goals & objectives...')}</p>
                         </div>
                     </div>
                 </div>
@@ -70,14 +70,14 @@ const GoalsObjectives = () => {
                 <SEOHead page="goals-objectives" />
                 <HeaderV1 />
                 <Breadcrumb 
-                    pageTitle="Goals & Objectives" 
-                    breadcrumb={t('breadcrumb.about/goals&objectives', 'About / Goals & Objectives')} 
+                    pageTitle={t('pages.goalsObjectives.pageTitle', 'Goals & Objectives')} 
+                    breadcrumb={t('pages.goalsObjectives.breadcrumb', 'About / Goals & Objectives')} 
                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
                             <div className="alert alert-warning" role="alert">
-                                {error || 'Goals & objectives data not available'}
+                                {error || t('pages.goalsObjectives.dataUnavailable', 'Goals & objectives data not available')}
                             </div>
                         </div>
                     </div>
@@ -92,8 +92,8 @@ const GoalsObjectives = () => {
             <SEOHead page="goals-objectives" />
             <HeaderV1 />
             <Breadcrumb 
-                pageTitle={getLocalizedText(goalsData.title) || "Goals & Objectives"} 
-                breadcrumb={t('breadcrumb.about/goals&objectives', 'About / Goals & Objectives')} 
+                pageTitle={getLocalizedText(goalsData.title) || t('pages.goalsObjectives.pageTitle', 'Goals & Objectives')} 
+                breadcrumb={t('pages.goalsObjectives.breadcrumb', 'About / Goals & Objectives')} 
             />
             
             <div className="page-content" style={{ 
@@ -215,7 +215,7 @@ const GoalsObjectives = () => {
                                             marginBottom: '30px',
                                             textAlign: 'center'
                                         }}>
-                                            Our Objectives
+                                            {t('pages.goalsObjectives.objectives.title', 'Our Objectives')}
                                         </h3>
                                         <div style={{
                                             display: 'grid',
@@ -277,7 +277,7 @@ const GoalsObjectives = () => {
                                             fontWeight: '600',
                                             marginBottom: '20px'
                                         }}>
-                                            Our Impact Metrics
+                                            {t('pages.goalsObjectives.impactMetrics.title', 'Our Impact Metrics')}
                                         </h3>
                                         <div style={{
                                             display: 'flex',
@@ -317,7 +317,7 @@ const GoalsObjectives = () => {
                                             marginBottom: '20px',
                                             textAlign: 'center'
                                         }}>
-                                            Gallery
+                                            {t('gallery.title', 'Gallery')}
                                         </h3>
                                         <div style={{
                                             display: 'grid',

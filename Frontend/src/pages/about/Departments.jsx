@@ -47,15 +47,16 @@ const Departments = () => {
                 <HeaderV1 />
                 <Breadcrumb 
                     pageTitle="Departments" 
-                    breadcrumb={t('breadcrumb.about/departments', 'About / Departments')} 
+                    breadcrumb={t('breadcrumb.about/departments', 'About / Departments')}
+                    pageName="/about/departments"
                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
                             <div className="spinner-border text-primary" role="status">
-                                <span className="visually-hidden">Loading...</span>
+                                <span className="visually-hidden">{t('common.loading', 'Loading...')}</span>
                             </div>
-                            <p className="mt-3">Loading departments...</p>
+                            <p className="mt-3">{t('pages.departments.loading', 'Loading departments...')}</p>
                         </div>
                     </div>
                 </div>
@@ -71,14 +72,15 @@ const Departments = () => {
                 <HeaderV1 />
                 <Breadcrumb 
                     pageTitle="Departments" 
-                    breadcrumb={t('breadcrumb.about/departments', 'About / Departments')} 
+                    breadcrumb={t('breadcrumb.about/departments', 'About / Departments')}
+                    pageName="/about/departments"
                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
-                            <div className="alert alert-warning" role="alert">
-                                {error || 'Departments data not available'}
-                            </div>
+                             <div className="alert alert-warning" role="alert">
+                                 {error || t('pages.departments.dataNotAvailable', 'Departments data not available')}
+                             </div>
                         </div>
                     </div>
                 </div>
@@ -93,7 +95,8 @@ const Departments = () => {
             <HeaderV1 />
             <Breadcrumb 
                 pageTitle={getLocalizedText(departmentsData.title) || "Departments"} 
-                breadcrumb={t('breadcrumb.about/departments', 'About / Departments')} 
+                breadcrumb={t('breadcrumb.about/departments', 'About / Departments')}
+                pageName="/about/departments"
             />
             
             <div className="page-content" style={{ 
@@ -211,7 +214,7 @@ const Departments = () => {
                                                             marginBottom: '10px',
                                                             textTransform: 'uppercase'
                                                         }}>
-                                                            Key Responsibilities:
+                                                            {t('pages.departments.keyResponsibilities', 'Key Responsibilities:')}
                                                         </h5>
                                                         <ul style={{
                                                             margin: '0',
@@ -242,7 +245,7 @@ const Departments = () => {
                                                             fontWeight: '600',
                                                             marginBottom: '8px'
                                                         }}>
-                                                            Head of Department
+                                                            {t('pages.departments.headOfDepartment', 'Head of Department')}
                                                         </h6>
                                                         <div style={{ fontSize: '14px', color: '#6c757d' }}>
                                                             <div><strong>{getLocalizedText(department.headOfDepartment.name)}</strong></div>
@@ -271,9 +274,9 @@ const Departments = () => {
                                                         marginTop: '15px',
                                                         fontSize: '12px',
                                                         color: '#868e96'
-                                                    }}>
+                                                        }}>
                                                         <i className="fas fa-users me-1"></i>
-                                                        Team Size: {department.teamSize} members
+                                                        {t('pages.departments.teamSize', 'Team Size')}: {department.teamSize} {t('pages.departments.members', 'members')}
                                                     </div>
                                                 )}
                                             </div>
@@ -296,7 +299,7 @@ const Departments = () => {
                                             fontWeight: '600',
                                             marginBottom: '20px'
                                         }}>
-                                            Organizational Structure
+                                            {t('pages.departments.organizationalStructure', 'Organizational Structure')}
                                         </h3>
                                         <div style={{
                                             fontSize: '16px',
@@ -321,7 +324,7 @@ const Departments = () => {
                                             marginBottom: '20px',
                                             textAlign: 'center'
                                         }}>
-                                            Department Gallery
+                                            {t('pages.departments.gallery', 'Department Gallery')}
                                         </h3>
                                         <div style={{
                                             display: 'grid',
@@ -332,7 +335,7 @@ const Departments = () => {
                                                 <div key={index}>
                                                     <img 
                                                         src={image.fullUrl || image.url} 
-                                                        alt={getLocalizedText(image.alt) || `Department image ${index + 1}`}
+                                                        alt={getLocalizedText(image.alt) || t('pages.departments.departmentImage', 'Department image {{num}}', { num: index + 1 })}
                                                         style={{
                                                             width: '100%',
                                                             height: '150px',

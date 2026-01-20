@@ -5971,6 +5971,10 @@ footer.rtl-direction .footer-widget-menu li:before {
 	right: 0px;
 }
 
+.footer-widget-menu.contact-info-section li:before {
+	display: none;
+}
+
 .footer-widget-menu li a {
 	color: #ededed;
 	display: inline-block;

@@ -845,6 +845,9 @@
     "noFile": "فایل شتون نه لري",
     "noReports": "اوس مهال هېڅ راپور نشته."
   },
+  "breadcrumb": {
+    "caseStudies": "د قضیو مطالعات"
+  },
   "cookies": {
     "bannerTitle": "We use cookies",
     "bannerText": "This website uses cookies to enhance your browsing experience and analyze website traffic.",

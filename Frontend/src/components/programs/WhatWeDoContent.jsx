@@ -5,6 +5,7 @@ import {
   formatMultilingualContent,
   getImageUrlFromObject,
   getPlaceholderImage,
+  truncateText,
 } from "../../utils/apiUtils";
 import { useNavigate } from "react-router-dom";
 import { useSlug } from "../../hooks/useSlug";
@@ -59,7 +60,7 @@ const WhatWeDoContent = () => {
       }`}
       style={{ direction: isRTL ? "rtl" : "ltr" }}
     >
-      <div style={{ maxWidth: "1600px", margin: "0 auto", padding: "0 20px" }}>
+      <div style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 20px" }}>
         <div style={{ marginBottom: 60 }}>
           <div style={{ marginBottom: 40 }}>
             <h1
@@ -206,7 +207,7 @@ const WhatWeDoContent = () => {
                             lineHeight: 1.6,
                           }}
                         >
-                          {programDescription.substring(0, 120)}...
+                          {truncateText(programDescription, 120)}
                         </p>
 
                         {/* Status Badge */}
@@ -238,7 +239,7 @@ const WhatWeDoContent = () => {
                               textTransform: "capitalize",
                             }}
                           >
-                            {program.status}
+                            {t(`programs.status.${program.status}`, program.status) || t('programs.status.undefined', 'Undefined')}
                           </span>
                           <i
                             className="fas fa-arrow-right"
@@ -327,7 +328,9 @@ const WhatWeDoContent = () => {
             </>
           ) : (
             <div style={{ textAlign: "center", padding: 40 }}>
-              <p style={{ color: "#999", fontSize: 16 }}>No programs found</p>
+              <p style={{ color: "#999", fontSize: 16 }}>
+                {t("programs.noProgramsFound", "No programs found")}
+              </p>
             </div>
           )}
         </div>

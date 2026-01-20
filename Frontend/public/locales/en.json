@@ -635,7 +635,8 @@
     }
   },
   "breadcrumb": {
-    "home": "Home"
+    "home": "Home",
+    "caseStudies": "Case Studies"
   },
   "admin": {
     "dashboard": "Dashboard",

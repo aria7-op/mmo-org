@@ -20,7 +20,6 @@
     "viewAll": "ټول وګورئ",
     "submit": "وسپارئ",
     "cancel": "لغوه کړئ",
-   
     "search": "لټون",
     "filters": "سڼپلونه",
     "menu": "مینو",
@@ -32,8 +31,12 @@
     "readFullStory": "مکمل کیسه ولولئ",
     "seeMoreSuccessStories": "نور بریالی کیسې وګورئ",
     "seeMore": "نور پروګرامونه وګورئ",
-    "previousPage": "مخکینۍ پاڼه",
-    "nextPage": "بل مخ"
+    "previous": "مخکینۍ",
+    "next": "راتلونکی",
+    "breadcrumb": {
+      "boardOfDirectors": "د ډايرکتورانو بورد",
+      "caseStudies": "د قضیو مطالعات"
+    }
   },
   "navigation": {
     "home": "کور",
@@ -70,6 +73,7 @@
       "organizationalStructure": "د سازمان جوړښت",
       "whoWeAre": "موڅ کوم یو",
       "leadership": "مشري",
+      "operations": "د عملیاتو",
       "boardDirectorsExecutiveTeam": "د مدیرانو بورډ او اجرایوي ټیم",
       "strategicPartnerships": "استراتیژیک شراکتونه",
       "coverageArea": "د پوښښ ساحه",
@@ -119,22 +123,22 @@
       "sitcTrainings": "د SITC آموزنې",
       "trainingPrograms": "د تدريب پروګرامونه",
       "programs": "پروګرامونه"
-      },
-      "menuDescriptions": {
-       "about": "د زموږ سازمان، ماموریت، او زموږ د کار پشې ډیډېکېټ ټیم په اړه زده کړئ.",
-       "whatWeDo": "د زموږ د تمرکز ساحې او جغرافیایی رسرسی د افغانستان د ولایتونو په جریان کې کشف کړئ.",
-       "programs": "د زموږ د کلیدي پروګرامونو تحقیق کړئ چې ټولنو او اضطراري پاسخ کوشش ته ملاتړ کوي.",
-       "projects": "د زموږ د جاري او مکمل شوی پروژې وګورئ چې ټولنو په جریان کې اغیز رامنځته کوي.",
-       "resources": "د زموږ د کار څخه راپورونه، خبرونه، فرصتونه، او بریالی کیسې ته لاسرسی ومومئ.",
-       "contact": "زموږ سره د رابطې ونیسئ او خپل بیاکتنه یا پوښتنې شریک کړئ."
-      }
-      },
-       "header": {
-         "logoAlt": "د ذهن ماموریت سازمان لوګو",
-         "phone": "تلیفون",
-         "email": "بریښنالیک"
-       },
-       "homepage": {
+    },
+    "menuDescriptions": {
+      "about": "د زموږ سازمان، ماموریت، او زموږ د کار پشې ډیډېکېټ ټیم په اړه زده کړئ.",
+      "whatWeDo": "د زموږ د تمرکز ساحې او جغرافیایی رسرسی د افغانستان د ولایتونو په جریان کې کشف کړئ.",
+      "programs": "د زموږ د کلیدي پروګرامونو تحقیق کړئ چې ټولنو او اضطراري پاسخ کوشش ته ملاتړ کوي.",
+      "projects": "د زموږ د جاري او مکمل شوی پروژې وګورئ چې ټولنو په جریان کې اغیز رامنځته کوي.",
+      "resources": "د زموږ د کار څخه راپورونه، خبرونه، فرصتونه، او بریالی کیسې ته لاسرسی ومومئ.",
+      "contact": "زموږ سره د رابطې ونیسئ او خپل بیاکتنه یا پوښتنې شریک کړئ."
+    }
+  },
+  "header": {
+    "logoAlt": "د ذهن ماموریت سازمان لوګو",
+    "phone": "تلیفون",
+    "email": "بریښنالیک"
+  },
+  "homepage": {
     "tagline": "د ټولنو ځواک ورکول، د راتلونکي جوړول",
     "mission": "موږ د افغانستان د مشر بشري سازمان یو چې د زده‌کړې، واش، د خوراکي امنیت او د اضطراري پناهځای پروګرامونو وړاندې کولو ته وقف یو.",
     "needHelp": "مرسته ته اړتیا لرئ؟",
@@ -147,15 +151,6 @@
       "noStories": "هیچ بریالی کیسه ونه موندل شوه.",
       "seeMore": "نور بریالی کیسې وګورئ",
       "readFull": "مکمل کیسه ولولئ"
-    },
-    "programs": {
-      "tag": "زموږ د اغیز",
-      "title": "د مرکزي پروګرامونه",
-      "description": "زموږ د بنسټیزو نوښتونو د دوامدار مثبتو بدلونونو لپاره ډیزاین شوی او د افغانستان په ټول سیمو کې ټولنو د توانمنولو لپاره.",
-      "noPrograms": "هیچ مرکزي پروګرام ونه موندل شو.",
-      "seeMore": "نور پروګرامونه وګورئ",
-      "viewAll": "ټول پروګرامونه وګورئ",
-      "discoverMore": "نور کشف کړئ"
     },
     "ourProjects": {
       "tag": "زموږ ماموریت عملی کې",
@@ -382,15 +377,15 @@
         "btn1": "اوس خیرات وکړئ",
         "btn2": "نور زده کړئ"
       }
-      },
-      "competencies": {
+    },
+    "competencies": {
       "tag": "زموږ مهارتونه",
       "title": "بنسټیز وړتیاوې",
       "description": "موږ زموږ د تخصصي علم او عملي برتري څخه استفاده کوو ترڅو د لوړ اغیز بشري او پراختیا حل وړاندې کړو.",
       "readMore": "نور وړتیاوې ولولئ"
-      }
-      },
-      "about": {
+    }
+  },
+  "about": {
     "aboutStatsTitle": "د سازمان احصایې",
     "maleEmployees": "نارینه کارکوونکي",
     "femaleEmployees": "ښځینه کارکوونکي",
@@ -435,7 +430,6 @@
     "mission": "ماموریت",
     "vision": "لید",
     "story": "زموږ کیسه",
-    "boardOfDirectors": "د مدیره بورډ",
     "executiveTeam": "د اجرایوي ټیم",
     "organizationalStructure": "د سازمان جوړښت",
     "strategicUnits": "د ستراتیژیک واحدونه",
@@ -446,10 +440,19 @@
     "listing": {
       "title": "پروګرامونه"
     },
+    "title": "زموږ پروګرامونه",
     "noPrograms": "هیڅ پروګرام ونه موندل شو",
     "errorLoading": "د پروګرامونو پورته کولو کې تېروتنه",
     "noDescription": "تشریح شتون نه لري",
     "readMore": "نور ولولئ",
+    "status": {
+      "active": "فعال",
+      "inactive": "غیر فعال",
+      "completed": "مکمل شوی",
+      "ongoing": "جاري",
+      "pending": "زمونږ",
+      "undefined": "نا معلوم"
+    },
     "stayInAfghanistan": {
       "pageTitle": "په افغانستان کې پاتې کېدل پروګرام",
       "description": "د بیرته راستنېدونکو او IDPs لپاره پراخ ملاتړ ترڅو په بریالیتوب سره بېرته ادغام شي او اساسي خدمتونو ته لاسرسی ومومي."
@@ -514,8 +517,6 @@
         "description": "تاسو کولی شئ د مرستو، رضاکارۍ، یا له موږ سره د ملګرتیا له لارې د SITC پروګرام ملاتړ وکړئ. د لا زیاتو معلوماتو لپاره زموږ سره اړیکه ونیسئ ترڅو په افغانستان کې د زده‌کړې نوښتونو کې ستاسو ونډه اغېزمنه شي."
       }
     },
-    "taaban": "د TAABAN پروګرام",
-    "stayInAfghanistan": "په افغانستان کې د پاتې کیدو پروګرام",
     "education": "زده‌کړه",
     "wash": "واش",
     "nutrition": "تغذیه",
@@ -525,73 +526,45 @@
     "agriculture": "کرهنیزه"
   },
   "resources": {
-    "title": "سرچینې",
-    "newsEvents": "خبرونه او پیښې",
-    "newsHeading": "خبرونه",
-    "newsDescription": "زموږ د پروګرامونو او عملیاتو وروستي خبرونه او تازه معلومات",
-    "eventsHeading": "پیښې",
-    "eventsDescription": "راتلونکي او وروستي پیښې",
-    "reportsPublications": "راپورونه او خپرونې",
+    "reportsMetaTitle": "راپورونه او خپرونې - Mission Mind Organization",
+    "reportsMetaDescription": "د Mission Mind Organization کلني راپورونه، د پروژو راپورونه او خپرونې ته لاسرسی. د کلني راپور PDF ډاونلوډ کړئ.",
     "reportsPublicationsTitle": "راپورونه او خپرونې",
     "reportsBreadcrumb": "راپورونه",
-    "policies": "پالیسۍ",
-    "rfqRfp": "د وړاندیز قیمت غوښتنه",
-    "rfqRfpIntro": "زموږ د قیمت غوښتنې (RFQ) او د وړاندیز (RFP) غوښتنې وګورئ.",
-    "rfqRfpSEOTitle": "د نرخ‌غونډې / وړاندیزونو غوښتنې - د ذهن ماموریت سازمان",
-    "rfqRfpSEODescription": "د ذهن ماموریت سازمان د نرخ‌غونډې (RFQ) او وړاندیزونو (RFP) فرصتونو ته لاسرسی ومومئ. په افغانستان کې د پلورونکو او شریکانو لپاره تدارکاتي فرصتونه.",
-    "jobs": "د کار خالي ځایونه",
-    "annualReports": "د کال راپورونه",
-    "successStories": "د بریالیو کیسې",
-    "caseStudies": "د قضیو مطالعې",
-    "download": "ډاونلوډ",
-    "view": "کتل",
-    "apply": "اوس غوښتنه وکړئ",
     "reportsIntro": "زموږ راپورونو او خپرونو ته لاسرسی ومومئ.",
-    "all": "ټول",
-    "allStatuses": "ټول حالتونه",
-    "open": "خلاص",
-    "closed": "بند",
-    "allTypes": "ټولو ډولونه",
-    "perPage": "د هر صفحې لپاره",
-    "showing": "ښکاره",
-    "of": "له",
-    "results": "پایلې",
-    "search": "د RFQ / RFP لټون",
-    "errorLoadingRFQs": "د RFQ/RFP پورته کولو کې تېروتنه",
-    "untitled": "بې سرلیک",
-    "deadline": "مهلت",
-    "notSpecified": " څرګند نشوی",
-    "downloadRfx": "RFQ/RFP ډاونلوډ کړئ",
+    "annualReportsMetaTitle": "کلني راپورونه - د ذهني ماموریت سازمان | د MMO کلني راپور PDF ډاونلوډ کړئ",
+    "annualReportsMetaDescription": "د ذهني ماموریت سازمان کلني راپورونه ډاونلوډ کړئ. د MMO کلني راپور PDF ته لاسرسی ومومئ او زموږ د اغیز په اړه افغانستان کې زده کړئ.",
+    "annualReportsTitle": "کلني راپورونه",
+    "annualReportsBreadcrumb": "کلني-راپورونه",
+    "annualReportsIntro": "زموږ کلني راپورونه ډاونلوډ کړئ تر څو زموږ د اغیز او بریالیتوبونو په اړه زده کړئ.",
+    "searchReports": "د عنوان، توضیحات یا کال له مخې لټون کول...",
+    "allYears": "ټول کاله",
+    "sortNewest": "نوې لومړی",
+    "sortOldest": "پخوانی لومړی",
+    "errorLoadingReports": "د راپورونو په پورته کولو کې تېروتنه",
+    "noReports": "هیچ راپور د ستاسو سنپلونو سره مطابقت نه لري.",
+    "downloadPdf": "PDF ډاونلوډ کړئ",
     "noFile": "فایل شتون نه لري",
-    "noRFQsTitle": "د RFQ/RFP غوښتنې شتون نه لري",
-    "noRFQs": "په دې وخت کې هېڅ د قیمت غوښتنې یا وړاندیز غوښتنې شتون نه لري. براہ کرم وروسته بیا کتل کړئ.",
-    "page": "پاڼه",
-    "previous": "مخکینی",
-    "next": "راتلونکی",
-    "resourcesPageTitle": "سرچینې",
-    "resourcesPageDescription": "زموږ راپورونو، خپرونو، د کار فرصتونو او نورو سرچینو ته لاسرسی ومومئ.",
-    "newsEventsCardTitle": "خبرونه او پیښې",
-    "newsEventsCardDescription": "زموږ د وروستي خبرونو، پیښو او فعالیتونو سره اوسمهال پاتې شئ.",
-    "reportsPublicationsCardTitle": "راپورونه او خپرونې",
-    "reportsPublicationsCardDescription": "زموږ د کالیز راپورونو، پروژې راپورونو او خپرونو ته لاسرسی ومومئ.",
-    "annualReportsCardTitle": "د کال راپورونه",
-    "annualReportsCardDescription": "زموږ د کالیز راپورونه ډاونلوډ کړئ او زموږ د اغیز په اړه زده کړئ.",
-    "successStoriesCardTitle": "د بریالیو کیسې",
-    "successStoriesCardDescription": "د زموږ مستفیدانو لخوا د الهام بخش بریالی کیسې ولولئ.",
-    "caseStudiesCardTitle": "د قضیو مطالعې",
-    "caseStudiesCardDescription": "زموږ د برنامو او اغیز مربوط تفصیلي مطالعات کاوش کړئ.",
-    "jobVacanciesCardTitle": "د کار خالي ځایونه",
-    "jobVacanciesCardDescription": "جاري د کار فرصتونه وګورئ او موقعیتونو لپاره غوښتنه وکړئ.",
-    "rfqRfpCardTitle": "د قیمت غوښتنې / وړاندیز",
-    "rfqRfpCardDescription": "د قیمت غوښتنې او وړاندیزو ته لاسرسی ومومئ.",
-    "policiesCardTitle": "پالیسۍ",
-    "policiesCardDescription": "خپل د سازمان پالیسۍ او طریقې بیاکتنه کړئ.",
-    "challenge": "ننګول",
+    "challenge": "ننګون",
     "solution": "حل",
-    "results": "پایلې",
-    "errorLoadingCaseStudies": "د قضیو مطالعې پورته کولو کې تېروتنه",
-    "noCaseStudies": "دې وخت کې د قضیو کوم مطالعه شتون نه لري.",
-    "readMore": "نور ولولئ"
+    "results": "نتیجې",
+    "readMore": "نور ولولئ",
+    "searchCaseStudies": "د قضیو مطالعات لټون",
+    "searchSuccessStories": "د بریالی کیسې لټون",
+    "noSuccessStories": "کوم بریالی کیسه ونه موندل شوه.",
+    "policiesMetaTitle": "پالیسۍ - Mission Mind Organization",
+    "policiesMetaDescription": "د Mission Mind Organization پالیسۍ او طریقې مطالعه کړئ. د NGO پالیسۍ او طریقې افغانستان.",
+    "policies": "پالیسۍ",
+    "policiesBreadcrumb": "پالیسۍ",
+    "policiesIntro": "زموږ د سازمان پالیسۍ او طریقې مطالعه کړئ.",
+    "allCategories": "ټول کتګورۍ",
+    "showing": "نندارې کیږي",
+    "of": "له",
+    "errorLoadingPolicies": "د پالیسیو په پورته کولو کې تېروتنه",
+    "untitled": "بدون عنوان",
+    "noPolicies": "اوس مهال هیچ پالیسۍ دستیس نه دي.",
+    "previous": "پخوانی",
+    "page": "صفحه",
+    "next": "بل"
   },
   "pagination": {
     "previous": "مخکینی مخ",
@@ -732,23 +705,26 @@
   },
   "whatWeDo": {
     "geographicCoverage": {
-      "title": "جغرافیایي پوښښ",
-      "intro": "زموږ پروګرامونه د افغانستان په څو ولایتونو کې پلي کېږي تر څو اغېز او رسیدنه لوړه شي.",
-      "listLead": "Mission Mind Organization په لاندې ولایتونو کې فعالیت کوي:",
-      "noData": "هیڅ جغرافیایي معلومات ونه موندل شول",
-      "seoTitle": "جغرافیایي پوښښ - Mission Mind Organization",
-      "seoDescription": "هغه ولایتونه وپیژنئ چېرې چې Mission Mind Organization خپل بشردوستانه پروګرامونه او نوښتونه پلي کوي."
+      "title": "زموږ جغرافیایی پوښښ",
+      "description": "موږ په 15 ولایتونو کې د افغانستان پروګرامونه پرمخ وړو، د ښاري او کلیوالي ټولنو ته رسېږو:",
+      "provinces": {
+        "kabul": "کابل",
+        "herat": "هرات",
+        "nangarhar": "ننگرهار",
+        "balkh": "بلخ",
+        "kandahar": "قندهار",
+        "kunduz": "کندز",
+        "jalalabad": "جلال‌آباد",
+        "mazarESharif": "مزار شریف",
+        "baghlan": "بغلان",
+        "badakhshan": "بدخشان",
+        "khost": "خوست",
+        "parwan": "پروان",
+        "kapisa": "کاپیسا",
+        "logar": "لوگر",
+        "wardak": "وردک"
+      }
     },
-    "focusAreas": {
-      "title": "د تمرکز ساحې",
-      "intro": "د Mission Mind Organization د افغانستان په ټولنو کې د دوامدار اغېز لپاره پر مهمو برخو تمرکز کوي.",
-      "seoTitle": "د تمرکز ساحې - Mission Mind Organization",
-      "seoDescription": "د Mission Mind Organization د تمرکز ساحو په اړه زیات معلومات ترلاسه کړئ چې پکې زده‌کړه، WASH، تغذیه، معیشت، د GBV ساتنه، د خوراکي امنیت او کرنه شامل دي.",
-      "noFocusAreasFound": "هیڅ د تمرکز ساحه ونه موندل شوه"
-    },
-    "pageTitle": "زموږ د کار",
-    "breadcrumb": "زموږ-د-کار",
-    "intro": "د ذهن ماموریت سازمان (MMO) د افغانستان په ټول کې کار کونکی مخکښ بشردوست سازمان دی چې ضروري خدمات او ملاتړ د زیانمنو ټولنو ته وړاندې کوي. زموږ پروګرامونه څو برخې پوښي او په 15 ولایتونو کې د ټولنو ته رسېږي.",
     "focusAreas": {
       "title": "زموږ د تمرکز ساحې",
       "education": {
@@ -784,31 +760,16 @@
         "description": "د بېړني پناځای پروګرامونه او د غیر خوراکي توکو (NFIs) ویش د بی‌تکیه نفوسو لپاره."
       }
     },
-    "geographicCoverage": {
-      "title": "زموږ جغرافیایی پوښښ",
-      "description": "موږ په 15 ولایتونو کې د افغانستان پروګرامونه پرمخ وړو، د ښاري او کلیوالي ټولنو ته رسېږو:",
-      "provinces": {
-        "kabul": "کابل",
-        "herat": "هرات",
-        "nangarhar": "ننگرهار",
-        "balkh": "بلخ",
-        "kandahar": "قندهار",
-        "kunduz": "کندز",
-        "jalalabad": "جلال‌آباد",
-        "mazarESharif": "مزار شریف",
-        "baghlan": "بغلان",
-        "badakhshan": "بدخشان",
-        "khost": "خوست",
-        "parwan": "پروان",
-        "kapisa": "کاپیسا",
-        "logar": "لوگر",
-        "wardak": "وردک"
-      }
-    }
+    "pageTitle": "زموږ د کار",
+    "breadcrumb": "زموږ-د-کار",
+    "intro": "د ذهن ماموریت سازمان د افغانستان په ټول کې جامع پروګرامونه پلي کوي.",
+    "title": "زموږ پروګرامونه",
+    "exploreMore": "نور تحقیق کړئ"
   },
   "breadcrumb": {
     "home": "کور",
-    "volunteers": "داوطلبان"
+    "volunteers": "داوطلبان",
+    "about/departments": "په اړه / ډیپارټمنټونه"
   },
   "volunteersPage": {
     "pageTitle": "داوطلبان",
@@ -827,7 +788,6 @@
     "news": "خبرونه",
     "events": "پیښې",
     "articles": "مقالې",
-    "programs": "پروګرامونه",
     "focusAreas": "د تمرکز ساحې",
     "team": "د ټیم غړي",
     "successStories": "د بریالیتوب کیسې",
@@ -903,49 +863,61 @@
     "newsCreated": "خبر په بریالیتوب سره جوړ شو"
   },
   "complaintsPage": {
-    "validation": {
-      "nameRequired": "ستاسو نوم اړین دی",
-      "nameLength": "نوم باید له ۲ تر ۱۰۰ تورو وي",
-      "emailRequired": "بریښنالیک اړین دی",
-      "emailInvalid": "مهرباني وکړئ یو سم بریښنالیک ولیکئ",
-      "typeRequired": "مهرباني وکړئ ډول انتخاب کړئ",
-      "subjectRequired": "موضوع اړینه ده",
-      "subjectMin": "موضوع باید لږ تر لږه ۵ توري وي",
-      "subjectMax": "موضوع باید تر ټولو ډېر ۱۵۰ توري وي",
-      "messageRequired": "پیغام اړین دی",
-      "messageMin": "پیغام باید لږ تر لږه ۲۰ توري وي",
-      "messageMax": "پیغام باید تر ټولو ډېر ۲۰۰۰ توري وي",
-      "honeypotDetected": "سپم کشف شو. که انسان یاست، مهرباني وکړئ پټ ډګر تش پرېږدئ.",
-      "tooFast": "تاسو ډېر ژر لېږئ. څو ثانیې صبر وکړئ او بیا هڅه وکړئ.",
-      "generic": "یو څه ستونزه پېښه شوه. بیا هڅه وکړئ."
-    },
-    "metaTitle": "شکایتونه او بیاکتنې - د ذهني ماموریت سازمان",
-    "metaDescription": "خپل شکایتونه یا نظرونه د ذهني ماموریت له سازمان سره شریک کړئ. موږ ستاسو نظریات ته ارزښت ورکوو او ستاسو اندېښنو ته د رسېدګۍ ژمن یو.",
-    "title": "شکایتونه او نظرونه",
-    "breadcrumb": "complaints-feedback",
-    "heading": "د شکایتونو او نظرونو میکانیزم",
-    "intro": "موږ ستاسو نظریات ته ارزښت ورکوو او ستاسو اندېښنو ته د رسېدګۍ ژمن یو. مهرباني وکړئ له دې فورم څخه د شکایت، وړاندیز یا نظر د سپارلو لپاره کار واخلئ.",
+    "metaTitle": "د شکایتونو او بیاکتنې میکانزم",
+    "metaDescription": "خپل بیاکتنه، شکایتونه یا تجاویز د ذهن ماموریت سازمان سره شریک کړئ. موږ د ستاسو سهم ارزول کوو او د دوامداره بهبودۍ لپاره وقف یو.",
+    "title": "شکایتونه او بیاکتنې",
+    "breadcrumb": "شکایتونه-بیاکتنې",
+    "heading": "د شکایتونو او بیاکتنې میکانزم",
+    "intro": "د ذهن ماموریت سازمان د ستاسو بیاکتنې قدر کوي او د ټولو شکایتونو سنجش کوي. موږ د دې میکانزم جوړولو لپاره د دې اطمینان ورکولو لپاره چې زموږ مستفیدان او سهم لرونکي په آسانۍ سره خپل نیوکي، شکایتونه یا تجاویز شریک کړي. ستاسو سهم موږ سره مرسته کوي چې زموږ خدمات بهتر کړو او زموږ د شفافیت او پاسخگویۍ تعهد برقرار ساتو.",
     "form": {
-      "name": "ستاسو نوم",
-      "namePlaceholder": "خپل نوم ولیکئ",
+      "name": "مکمل نوم",
+      "namePlaceholder": "خپل مکمل نوم داخل کړئ",
       "email": "بریښنالیک پته",
-      "emailPlaceholder": "خپل بریښنالیک پته ولیکئ",
-      "type": "ډول",
+      "emailPlaceholder": "ستاسو بریښنالیک پته داخل کړئ",
+      "type": "د بیاکتنې ډول",
       "typeOptions": {
-        "feedback": "بیاکتنه",
+        "feedback": "بیاکتنې",
         "complaint": "شکایت",
-        "suggestion": "وړاندیز",
+        "suggestion": "تجویز",
         "other": "نور"
       },
       "subject": "موضوع",
-      "subjectPlaceholder": "موضوع ولیکئ",
+      "subjectPlaceholder": "د ستاسو پیغام لنده موضوع",
       "message": "پیغام",
-      "messagePlaceholder": "مهرباني وکړئ جزئیات ولیکئ...",
+      "messagePlaceholder": "لطفاً د خپل بیاکتنې، شکایت یا تجویز د تفصیلات فراهمول کړئ",
       "submit": "وسپارئ"
     },
-    "success": "مننه د خپل نظر لپاره. ژر تر ژره به وڅېړل شي او ځواب درکړل شي."
+    "validation": {
+      "nameRequired": "مکمل نوم اړین دی",
+      "nameLength": "مکمل نوم د 2 او 100 حروفو ترمنځ وي",
+      "emailRequired": "بریښنالیک پته اړین دی",
+      "emailInvalid": "لطفاً یو سم بریښنالیک پته داخل کړئ",
+      "typeRequired": "د بیاکتنې ډول اړین دی",
+      "subjectRequired": "موضوع اړین دی",
+      "subjectMin": "موضوع لږترلږ 5 حروفه وي",
+      "subjectMax": "موضوع نشي د 150 حروفو څخه ډیره وي",
+      "messageRequired": "پیغام اړین دی",
+      "messageMin": "پیغام لږترلږ 20 حروفه وي",
+      "messageMax": "پیغام نشي د 2000 حروفو څخه ډیره وي",
+      "honeypotDetected": "سپارنه رد شوه",
+      "tooFast": "لطفاً بیا سپارلو مخکې یو لحظه انتظار کړئ",
+      "generic": "د ستاسو بیاکتنې د سپارلو په وخت تېروتنه رامنځته شوه. لطفاً وروسته بیا هڅه وکړئ."
+    },
+    "success": "د خپل بیاکتنې لپاره تشکر! موږ د ستاسو سهم ارزول کوو او تر دقیقې سره بیاکتنه کوم."
   },
   "pages": {
+    "goalsObjectives": {
+      "pageTitle": "موخې او اهداف",
+      "breadcrumb": "زموږ په اړه / موخې او اهداف",
+      "objectives": {
+        "title": "زموږ موخې"
+      },
+      "impactMetrics": {
+        "title": "زموږ اغیز معیارونه"
+      },
+      "loading": "د موخو او اهدافو پورته کول...",
+      "dataUnavailable": "د موخو او اهدافو معلومات دستیاب نه دي"
+    },
     "monitoringEvaluation": {
       "pageTitle": "نظارت او ارزیابي",
       "breadcrumb": "د زموږ کار / نظارت او ارزیابي",
@@ -1013,8 +985,8 @@
       "title": "اندېښنې راپورول",
       "body": "که تاسو د اخلاقو یا پابندۍ په اړه اندېښنه لرئ، مهرباني وکړئ د شکایتونو او نظرونو له میکانیزم څخه کار واخلئ."
     }
-    },
-    "donation": {
+  },
+  "donation": {
     "title": "یوه توپیر رامنځته کړئ",
     "subtitle": "ستاسو مرسته موږ سره مرسته کوي چې زموږ ماموریت د ټولنو خدمت کې دوام ورکړو.",
     "amountQuestion": "تاسو څومره خیرات کول غواړئ؟",
@@ -1045,8 +1017,8 @@
     "errorPaymentMethod": "مهرباني وکړئ د پرداخت روش انتخاب کړئ",
     "successSubmitted": "ستاسو خیرات په بریالیتوب سره سپارل شو!",
     "errorSubmit": "د خیرات سپارلو کې خرابي رامنځته شوه"
-    },
-    "programStay": {
+  },
+  "programStay": {
     "metaTitle": "په افغانستان کې پاتې کېدل پروګرام - د ذهني ماموریت سازمان | د بیا ادغام ملاتړ",
     "metaDescription": "د ذهني ماموریت سازمان د افغانستان پاتې کېدلو پروګرام بیرته راستنېدونکو او IDPs ته د ملاتړ او بیا ادغام خدمتونه برابروي.",
     "metaKeywords": "په افغانستان کې پاتې کېدل پروګرام, د بیا ادغام ملاتړ, د MMO پروګرامونه",
@@ -1094,43 +1066,6 @@
     "previous": "پخوانی",
     "imageNotFound": "انځور ونه موندل شو"
   },
-  "resources": {
-    "reportsMetaTitle": "راپورونه او خپرونې - Mission Mind Organization",
-    "reportsMetaDescription": "د Mission Mind Organization کلني راپورونه، د پروژو راپورونه او خپرونې ته لاسرسی. د کلني راپور PDF ډاونلوډ کړئ.",
-    "reportsPublicationsTitle": "راپورونه او خپرونې",
-    "reportsBreadcrumb": "راپورونه",
-    "reportsIntro": "زموږ راپورونو او خپرونو ته لاسرسی ومومئ.",
-    "annualReportsMetaTitle": "کلني راپورونه - د ذهني ماموریت سازمان | د MMO کلني راپور PDF ډاونلوډ کړئ",
-    "annualReportsMetaDescription": "د ذهني ماموریت سازمان کلني راپورونه ډاونلوډ کړئ. د MMO کلني راپور PDF ته لاسرسی ومومئ او زموږ د اغیز په اړه افغانستان کې زده کړئ.",
-    "annualReportsTitle": "کلني راپورونه",
-    "annualReportsBreadcrumb": "کلني-راپورونه",
-    "annualReportsIntro": "زموږ کلني راپورونه ډاونلوډ کړئ تر څو زموږ د اغیز او بریالیتوبونو په اړه زده کړئ.",
-    "searchReports": "د عنوان، توضیحات یا کال له مخې لټون کول...",
-    "allYears": "ټول کاله",
-    "sortNewest": "نوې لومړی",
-    "sortOldest": "پخوانی لومړی",
-    "errorLoadingReports": "د راپورونو په پورته کولو کې تېروتنه",
-    "noReports": "هیچ راپور د ستاسو سنپلونو سره مطابقت نه لري.",
-    "downloadPdf": "PDF ډاونلوډ کړئ",
-    "noFile": "فایل شتون نه لري",
-    "searchCaseStudies": "د قضیو مطالعات لټون",
-    "searchSuccessStories": "د بریالی کیسې لټون",
-    "noSuccessStories": "کوم بریالی کیسه ونه موندل شوه.",
-    "policiesMetaTitle": "پالیسۍ - Mission Mind Organization",
-    "policiesMetaDescription": "د Mission Mind Organization پالیسۍ او طریقې مطالعه کړئ. د NGO پالیسۍ او طریقې افغانستان.",
-    "policies": "پالیسۍ",
-    "policiesBreadcrumb": "پالیسۍ",
-    "policiesIntro": "زموږ د سازمان پالیسۍ او طریقې مطالعه کړئ.",
-    "allCategories": "ټول کتګورۍ",
-    "showing": "نندارې کیږي",
-    "of": "له",
-    "errorLoadingPolicies": "د پالیسیو په پورته کولو کې تېروتنه",
-    "untitled": "بدون عنوان",
-    "noPolicies": "اوس مهال هیچ پالیسۍ دستیس نه دي.",
-    "previous": "پخوانی",
-    "page": "صفحه",
-    "next": "بل"
-  },
   "cookies": {
     "bannerTitle": "We use cookies",
     "bannerText": "This website uses cookies to enhance your browsing experience and analyze website traffic.",
@@ -1151,49 +1086,6 @@
     "functionalTitle": "Functional Cookies",
     "functionalDesc": "These cookies enable enhanced functionality and personalization, such as remembering your language preference.",
     "savePreferences": "Save Preferences"
-  },
-  "complaintsPage": {
-    "metaTitle": "د شکایتونو او بیاکتنې میکانزم",
-    "metaDescription": "خپل بیاکتنه، شکایتونه یا تجاویز د ذهن ماموریت سازمان سره شریک کړئ. موږ د ستاسو سهم ارزول کوو او د دوامداره بهبودۍ لپاره وقف یو.",
-    "title": "شکایتونه او بیاکتنې",
-    "breadcrumb": "شکایتونه-بیاکتنې",
-    "heading": "د شکایتونو او بیاکتنې میکانزم",
-    "intro": "د ذهن ماموریت سازمان د ستاسو بیاکتنې قدر کوي او د ټولو شکایتونو سنجش کوي. موږ د دې میکانزم جوړولو لپاره د دې اطمینان ورکولو لپاره چې زموږ مستفیدان او سهم لرونکي په آسانۍ سره خپل نیوکي، شکایتونه یا تجاویز شریک کړي. ستاسو سهم موږ سره مرسته کوي چې زموږ خدمات بهتر کړو او زموږ د شفافیت او پاسخگویۍ تعهد برقرار ساتو.",
-    "form": {
-      "name": "مکمل نوم",
-      "namePlaceholder": "خپل مکمل نوم داخل کړئ",
-      "email": "بریښنالیک پته",
-      "emailPlaceholder": "ستاسو بریښنالیک پته داخل کړئ",
-      "type": "د بیاکتنې ډول",
-      "typeOptions": {
-        "feedback": "بیاکتنې",
-        "complaint": "شکایت",
-        "suggestion": "تجویز",
-        "other": "نور"
-      },
-      "subject": "موضوع",
-      "subjectPlaceholder": "د ستاسو پیغام لنده موضوع",
-      "message": "پیغام",
-      "messagePlaceholder": "لطفاً د خپل بیاکتنې، شکایت یا تجویز د تفصیلات فراهمول کړئ",
-      "submit": "وسپارئ"
-    },
-    "validation": {
-      "nameRequired": "مکمل نوم اړین دی",
-      "nameLength": "مکمل نوم د 2 او 100 حروفو ترمنځ وي",
-      "emailRequired": "بریښنالیک پته اړین دی",
-      "emailInvalid": "لطفاً یو سم بریښنالیک پته داخل کړئ",
-      "typeRequired": "د بیاکتنې ډول اړین دی",
-      "subjectRequired": "موضوع اړین دی",
-      "subjectMin": "موضوع لږترلږ 5 حروفه وي",
-      "subjectMax": "موضوع نشي د 150 حروفو څخه ډیره وي",
-      "messageRequired": "پیغام اړین دی",
-      "messageMin": "پیغام لږترلږ 20 حروفه وي",
-      "messageMax": "پیغام نشي د 2000 حروفو څخه ډیره وي",
-      "honeypotDetected": "سپارنه رد شوه",
-      "tooFast": "لطفاً بیا سپارلو مخکې یو لحظه انتظار کړئ",
-      "generic": "د ستاسو بیاکتنې د سپارلو په وخت تېروتنه رامنځته شوه. لطفاً وروسته بیا هڅه وکړئ."
-    },
-    "success": "د خپل بیاکتنې لپاره تشکر! موږ د ستاسو سهم ارزول کوو او تر دقیقې سره بیاکتنه کوم."
   },
   "termsOfUsePage": {
     "metaTitle": "د کارولو شرایط - د ذهن ماموریت سازمان",
@@ -1357,5 +1249,16 @@
     "searchPlaceholder": "د بریالیو کیسو لټون",
     "filterRecent": "تازه",
     "readMoreButton": "نور ولولئ"
+  },
+  "breadcrumb": {
+    "caseStudies": "د قضیو مطالعات"
+  },
+  "caseStudies": {
+    "challenge": "ننګون",
+    "solution": "حل",
+    "results": "نتیجې",
+    "readMore": "نور ولولئ",
+    "errorLoading": "د قضیو مطالعات په پورته کولو کې تېروتنه",
+    "noResults": "اوس مهال کوم قضیې مطالعات دستیس نه دي."
   }
-}
+  }

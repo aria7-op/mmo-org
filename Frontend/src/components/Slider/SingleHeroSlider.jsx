@@ -45,12 +45,12 @@ const SingleHeroSlider = ({ slider }) => {
                                 transition={{ duration: 0.6 }}
                             >
                                 <h2 style={{
-                                    fontSize: '20px',
+                                    fontSize: 'clamp(12px, 2.5vw, 20px)',
                                     fontWeight: '600',
                                     color: '#fff',
                                     textTransform: 'uppercase',
-                                    letterSpacing: '3px',
-                                    marginBottom: '15px',
+                                    letterSpacing: '2px',
+                                    marginBottom: '8px',
                                     textShadow: '0 2px 4px rgba(0,0,0,0.3)'
                                 }}>{subTitle}</h2>
                             </motion.div>
@@ -60,11 +60,11 @@ const SingleHeroSlider = ({ slider }) => {
                                 transition={{ duration: 0.6, delay: 0.2 }}
                             >
                                 <h1 style={{
-                                    fontSize: 'clamp(40px, 8vw, 72px)',
+                                    fontSize: 'clamp(22px, 5vw, 72px)',
                                     fontWeight: '900',
                                     color: '#fff',
-                                    lineHeight: '1.1',
-                                    marginBottom: '30px',
+                                    lineHeight: '1.2',
+                                    marginBottom: '18px',
                                     textShadow: '0 4px 10px rgba(0,0,0,0.3)'
                                 }}>{title}</h1>
                             </motion.div>
@@ -74,19 +74,28 @@ const SingleHeroSlider = ({ slider }) => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.4 }}
                         >
-                            <ul style={{ listStyle: 'none', padding: 0, display: 'flex', gap: '15px' }}>
+                            <ul style={{ 
+                                listStyle: 'none', 
+                                padding: 0, 
+                                display: 'flex',
+                                flexWrap: 'wrap',
+                                gap: 'clamp(10px, 2vw, 15px)',
+                                alignItems: 'center'
+                            }}>
                                 <li>
                                     <Link to="/donation#" style={{
                                         backgroundColor: '#0f68bb',
                                         color: '#fff',
-                                        padding: '16px 35px',
+                                        padding: 'clamp(10px, 2vw, 16px) clamp(20px, 4vw, 35px)',
                                         borderRadius: '50px',
                                         textDecoration: 'none',
                                         fontWeight: '700',
                                         textTransform: 'uppercase',
                                         display: 'inline-block',
                                         boxShadow: '0 10px 20px rgba(15, 104, 187, 0.3)',
-                                        transition: 'all 0.3s ease'
+                                        transition: 'all 0.3s ease',
+                                        fontSize: 'clamp(12px, 2.5vw, 14px)',
+                                        whiteSpace: 'nowrap'
                                     }}
                                         onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-3px)'; e.currentTarget.style.boxShadow = '0 15px 30px rgba(15, 104, 187, 0.4)'; }}
                                         onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 10px 20px rgba(15, 104, 187, 0.3)'; }}
@@ -96,14 +105,16 @@ const SingleHeroSlider = ({ slider }) => {
                                     <Link to="/contact#" style={{
                                         backgroundColor: 'transparent',
                                         color: '#fff',
-                                        padding: '16px 35px',
+                                        padding: 'clamp(10px, 2vw, 16px) clamp(20px, 4vw, 35px)',
                                         borderRadius: '50px',
                                         textDecoration: 'none',
                                         fontWeight: '700',
                                         textTransform: 'uppercase',
                                         display: 'inline-block',
                                         border: '2px solid #fff',
-                                        transition: 'all 0.3s ease'
+                                        transition: 'all 0.3s ease',
+                                        fontSize: 'clamp(12px, 2.5vw, 14px)',
+                                        whiteSpace: 'nowrap'
                                     }}
                                         onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#fff'; e.currentTarget.style.color = '#0f68bb'; }}
                                         onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#fff'; }}

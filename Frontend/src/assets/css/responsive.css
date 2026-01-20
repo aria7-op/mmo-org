@@ -1336,3 +1336,52 @@
 		font-size: 28px;
 	}
 }
+
+/* Footer Responsive Columns */
+/* Desktop: 5 columns (20% each) */
+@media (min-width: 1200px) {
+	.col-lg-2-5 {
+		flex: 0 0 20%;
+		max-width: 20%;
+		padding-left: 12px;
+		padding-right: 12px;
+	}
+}
+
+/* Tablet (md): 3 columns across */
+@media (min-width: 769px) and (max-width: 1199px) {
+	.col-md-4 {
+		flex: 0 0 33.333%;
+		max-width: 33.333%;
+		padding-left: 12px;
+		padding-right: 12px;
+	}
+}
+
+/* Small tablet (sm): 2 columns */
+@media (min-width: 577px) and (max-width: 768px) {
+	.col-sm-6 {
+		flex: 0 0 50%;
+		max-width: 50%;
+		padding-left: 12px;
+		padding-right: 12px;
+	}
+}
+
+/* Mobile (xs): 1 column, full width */
+@media (max-width: 576px) {
+	.col-12 {
+		flex: 0 0 100%;
+		max-width: 100%;
+		padding-left: 12px;
+		padding-right: 12px;
+	}
+}
+
+/* Footer widget alignment - left align text */
+.footer-widget-menu,
+.footer-wedget-one,
+.complaints-section,
+.contact-info-section {
+	text-align: start;
+}
