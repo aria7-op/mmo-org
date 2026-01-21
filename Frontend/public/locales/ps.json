@@ -10,7 +10,7 @@
      "home": "کور",
      "about": "زموږ په اړه",
      "contact": "اړیکه",
-     "donate": "خیرات",
+     "donate": "مرسته",
      "volunteer": "داوطلب",
      "readMore": "نور ولولئ",
      "learnMore": "نور زده کړئ",
@@ -20,6 +20,7 @@
      "cancel": "لغوه کړئ",
      "close": "تړل",
      "search": "لټون",
+     "filters": "سڼپلونه",
      "menu": "مینو",
      "loading": "د پورته کولو په حال کې...",
      "error": "تېروتنه",
@@ -68,6 +69,9 @@
       "organizationalStructure": "د سازمان جوړښت",
       "strategicPartnerships": "ستراتیژیک شراکتونه",
       "coverageArea": "د پوښښ ساحه",
+      "leadership": "مشرتابه",
+      "operations": "عملیات",
+      "programs": "پروګرامونه",
       "monitoringEvaluation": "څارنه او ارزونه",
       "educationPrograms": "د زده‌کړې پروګرامونه",
       "healthcareServices": "روغتیایی خدمتونه",
@@ -92,7 +96,10 @@
       "vacancies": "خالي ځایونه",
       "jobs": "دندې",
       "gallery": "ګالري",
-      "impact": "اغیز",
+      "documents": "سندونه",
+      "impact": "اغیزه",
+      "sitcTrainings": "د SITC روزنې",
+      "trainingPrograms": "روزنیز پروګرامونه",
       "successStories": "بریالیتوب کیسې",
       "ourImpacts": "زموږ اغیزې",
       "caseStudies": "کیس مطالعات",
@@ -107,6 +114,14 @@
       "privacyPolicy": "د محرمیت پالیسي",
       "cookiesSettings": "د کوکی تنظیمات",
       "geographicCoverage": "جغرافیایی پوښښ"
+    },
+    "menuDescriptions": {
+      "about": "د زموږ سازمان، ماموریت او د کار شاوخوا د ځانګړي ټیم په اړه زده کړئ.",
+      "whatWeDo": "د افغانستان د ولایتونو په سراسر کې د زموږ د تمرکز ساحې او جغرافیایی رسید کشف کړئ.",
+      "programs": "د زموږ هغه کلیدي پروګرامونه وڅېړئ چې د ټولنو او د اضطراري پاسخ هڅو ملاتړ کوي.",
+      "projects": "د زموږ روانې او بشپړ شوې پروژې وګورئ چې په ټولنو اغیزه کوي.",
+      "resources": "د زموږ له کار نه راپورونو، خبرونو، فرصتونو او بریالیتوب کیسو ته لاسرسی ومومئ.",
+      "contact": "سره اړیکه ونیسئ او خپل بیاکتنه یا پوښتنې شریک کړئ."
     }
   },
   "header": {
@@ -835,6 +850,9 @@
     "downloadPdf": "PDF ډاونلوډ کړئ",
     "noFile": "فایل شتون نه لري",
     "noReports": "اوس مهال هېڅ راپور نشته."
+  },
+  "breadcrumb": {
+    "caseStudies": "د قضیو مطالعات"
   },
   "cookies": {
     "bannerTitle": "We use cookies",

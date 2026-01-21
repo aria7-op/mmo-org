@@ -29,24 +29,132 @@
     "impact": "Impact",
     "readFullStory": "READ FULL STORY",
     "seeMoreSuccessStories": "See More Success Stories",
-    "seeMorePrograms": "See More Programs"
+    "seeMorePrograms": "See More Programs",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "previous": "Previous",
+    "next": "Next",
+    "breadcrumb": {
+      "boardOfDirectors": "Board of Directors"
+    }
   },
   "resources": {
-    "searchCaseStudies": "Search case studies",
-    "searchSuccessStories": "Search success stories",
-    "noSuccessStories": "No success stories found.",
+    "title": "Resources",
+    "newsEvents": "News & Events",
+    "newsHeading": "News",
+    "newsDescription": "Latest news and updates from our programs and operations",
+    "eventsHeading": "Events",
+    "eventsDescription": "Upcoming and recent events",
+    "reportsPublications": "Reports & Publications",
     "reportsPublicationsTitle": "Reports & Publications",
     "reportsBreadcrumb": "reports",
-    "reportsIntro": "Access our reports and publications."
+    "reportsIntro": "Access our reports and publications.",
+    "policies": "Policies",
+    "rfqRfp": "RFQs / RFPs",
+    "rfqRfpIntro": "View our Requests for Quotations (RFQs) and Requests for Proposals (RFPs).",
+    "rfqRfpSEOTitle": "RFQs / RFPs - Mission Mind Organization",
+    "rfqRfpSEODescription": "Access Mission Mind Organization RFQ and RFP opportunities. MMO RFQ RFP opportunities for vendors and partners in Afghanistan.",
+    "jobs": "Job Vacancies",
+    "annualReports": "Annual Reports",
+    "successStories": "Success Stories",
+    "caseStudies": "Case Studies",
+    "download": "Download",
+    "view": "View",
+    "apply": "Apply Now",
+    "all": "All",
+    "allStatuses": "All statuses",
+    "open": "Open",
+    "closed": "Closed",
+    "allTypes": "All types",
+    "perPage": "per page",
+    "showing": "Showing",
+    "of": "of",
+    "results": "Results",
+    "search": "Search RFQs / RFPs",
+    "errorLoadingRFQs": "Error loading RFQs/RFPs",
+    "untitled": "Untitled",
+    "deadline": "Deadline",
+    "notSpecified": "Not specified",
+    "downloadRfx": "Download RFQ/RFP",
+    "noFile": "No file available",
+    "noRFQsTitle": "No RFQs/RFPs Available",
+    "noRFQs": "There are currently no Requests for Quotations or Proposals available. Please check back later.",
+    "page": "Page",
+    "previous": "Previous",
+    "next": "Next",
+    "resourcesPageTitle": "Resources",
+    "resourcesPageDescription": "Access our reports, publications, job opportunities, and other resources.",
+    "newsEventsCardTitle": "News & Events",
+    "newsEventsCardDescription": "Stay updated with our latest news, events, and activities.",
+    "reportsPublicationsCardTitle": "Reports & Publications",
+    "reportsPublicationsCardDescription": "Access our annual reports, project reports, and publications.",
+    "annualReportsCardTitle": "Annual Reports",
+    "annualReportsCardDescription": "Download our annual reports and learn about our impact.",
+    "successStoriesCardTitle": "Success Stories",
+    "successStoriesCardDescription": "Read inspiring success stories from our beneficiaries.",
+    "caseStudiesCardTitle": "Case Studies",
+    "caseStudiesCardDescription": "Explore detailed case studies of our programs and impact.",
+    "jobVacanciesCardTitle": "Job Vacancies",
+    "jobVacanciesCardDescription": "View current job openings and apply for positions.",
+    "rfqRfpCardTitle": "RFQs / RFPs",
+    "rfqRfpCardDescription": "Access Requests for Quotations and Proposals.",
+    "policiesCardTitle": "Policies",
+    "policiesCardDescription": "Review our organizational policies and procedures.",
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "errorLoadingCaseStudies": "Error loading case studies",
+    "noCaseStudies": "No case studies available at the moment.",
+    "readMore": "Read more"
   },
   "about": {
+    "aboutStatsTitle": "Our Organization Stats",
+    "maleEmployees": "Male Employees",
+    "femaleEmployees": "Female Employees",
+    "totalEmployees": "Total Employees",
+    "status": "Status",
+    "errorLoadingStats": "Failed to load stats",
+    "subnavFallback": "Some items may be unavailable right now; showing defaults.",
+    "ourMission": "Our Mission",
+    "ourVision": "Our Vision",
+    "orgStructure": "Organizational Structure",
+    "missionVision": "Mission & Vision",
+    "executiveIntro": "Our executive team brings together experienced professionals dedicated to advancing Mission Mind Organization's humanitarian mission.",
+    "errorLoadingMission": "Failed to load mission",
+    "errorLoadingVision": "Failed to load vision",
+    "errorLoadingStrategicUnits": "Failed to load strategic units",
+    "errorLoadingStructure": "Failed to load structure",
+    "unitN": "Unit {{n}}",
     "organizationProfile": "Organization Profile",
     "registrationDetails": "Registration Details",
-    "organizationName": "Organization Name",
     "registrationNumber": "Registration Number",
     "registrationDate": "Registration Date",
     "registeredWith": "Registered With",
-    "address": "Address"
+    "address": "Address",
+    "errorLoadingOrganizationProfile": "Failed to load organization profile",
+    "noStrategicUnits": "No strategic units available.",
+    "organizationName": "Organization Name",
+    "team": "Our Team",
+    "teamAll": "Our Team",
+    "teamAllIntro": "Meet the people behind Mission Mind Organization.",
+    "filters": {
+      "all": "All",
+      "board": "Board",
+      "executive": "Executive",
+      "management": "Management",
+      "program": "Program",
+      "advisory": "Advisory",
+      "staff": "Staff",
+      "volunteer": "Volunteer"
+    },
+    "boardOfDirectors": "Board of Directors",
+    "boardIntro": "Our Board of Directors provides strategic oversight and guidance to ensure Mission Mind Organization fulfills its mission with integrity and effectiveness.",
+    "mission": "Mission",
+    "vision": "Vision",
+    "story": "Our Story",
+    "executiveTeam": "Executive Team",
+    "organizationalStructure": "Organizational Structure",
+    "strategicUnits": "Strategic Units",
+    "transparency": "Transparency & Accountability"
   },
   "navigation": {
     "home": "Home",
@@ -86,6 +194,7 @@
       "boardDirectorsExecutiveTeam": "Board of Directors & Executive Team",
       "strategicPartnerships": "Strategic Partnerships",
       "coverageArea": "Coverage Area",
+      "operations": "OPERATIONS",
       "focusAreas": "Focus Areas (Education, WASH, Nutrition, Livelihood, GBV Protection, Food Security, Agriculture, etc.)",
       "workIn15Provinces": "Description of work in 15 provinces",
       "monitoringEvaluation": "Monitoring & Evaluation",
@@ -98,6 +207,7 @@
       "agricultureDevelopment": "Agriculture Development",
       "geographicCoverage": "Geographic Coverage",
       "sitc": "SITC (individual page)",
+      "tabaan": "TABAAN",
       "taaban": "TAABAN (individual page)",
       "stayInAfghanistan": "Stay in Afghanistan Program (individual page)",
       "emergencyResponse": "Emergency Response",
@@ -126,7 +236,19 @@
       "impact": "Impact",
       "ourImpacts": "Our Impacts",
       "speeches": "Speeches",
-      "additionalSections": "Additional Sections"
+      "additionalSections": "Additional Sections",
+      "sitcTrainings": "SITC Trainings",
+      "trainingPrograms": "Training Programs",
+      "resources": "Resources",
+      "programs": "Programs"
+    },
+    "menuDescriptions": {
+      "about": "Learn about our organization, mission, and dedicated team behind our work.",
+      "whatWeDo": "Discover our focus areas and geographic reach across Afghanistan's provinces.",
+      "programs": "Explore our key programs supporting communities and emergency response efforts.",
+      "projects": "View our ongoing and completed projects making impact across communities.",
+      "resources": "Access reports, news, opportunities, and success stories from our work.",
+      "contact": "Get in touch with us and share your feedback or inquiries."
     }
   },
   "header": {
@@ -143,6 +265,17 @@
     "errorLoading": "Error loading programs",
     "noDescription": "No description available",
     "readMore": "Read More",
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "completed": "Completed",
+      "ongoing": "Ongoing",
+      "pending": "Pending",
+      "undefined": "Undefined"
+    },
+    "title": "Our Programs",
+    "previous": "Previous",
+    "next": "Next",
     "stayInAfghanistan": {
       "pageTitle": "Stay in Afghanistan Program",
       "description": "Comprehensive support for returnees and IDPs to successfully reintegrate and access essential services."
@@ -263,14 +396,7 @@
       "ariaLabel": "Partners",
       "visitWebsite": "Visit website of"
     },
-    "successStories": {
-      "tag": "Real Impact",
-      "title": "Success Stories",
-      "description": "Read inspiring stories from our beneficiaries and see the tangible results of our humanitarian mission.",
-      "noStories": "No success stories found.",
-      "seeMore": "See More Success Stories",
-      "readFull": "READ FULL STORY"
-    },
+    "successStories": "Success Stories",
     "programs": {
       "tag": "Our Impact",
       "title": "Flagship Programs",
@@ -281,51 +407,39 @@
       "discoverMore": "DISCOVER MORE"
     },
     "ourProjects": {
-       "tag": "Our Mission in Action",
-       "title": "Recent Projects",
-       "description": "Explore highlights from our latest projects and initiatives delivering impact across Afghanistan.",
-       "noProjects": "No active projects found at the moment.",
-       "seeMore": "See More Projects"
-     },
-    "welcome": {
-      "title": "Empowering Communities for a Brighter Future",
-      "subtitle": "About Our Organization",
-      "description": "Mission Mind Organization (MMO) is a leading humanitarian organization in Afghanistan dedicated to providing education, WASH, food security, and emergency shelter programs.",
-      "quote": "Dedicated to building a resilient Afghanistan.",
-      "yearsExperience": "Years of Experience",
-      "provinces": "Provinces",
-      "projects": "Projects",
-      "beneficiaries": "Beneficiaries",
-      "learnMore": "Learn More About Us"
+      "tag": "Our Mission in Action",
+      "title": "Recent Projects",
+      "description": "Explore highlights from our latest projects and initiatives delivering impact across Afghanistan.",
+      "noProjects": "No active projects found at the moment.",
+      "seeMore": "See More Projects"
     },
+    "welcome": "Welcome to Mission Mind Organization",
     "thematicAreas": {
-       "subtitle": "What We Do",
-       "title": "Thematic Areas of Focus",
-       "description": "Empowering Afghan communities through sustainable development and humanitarian assistance across key thematic areas.",
-       "learnMore": "Explore All Areas of Work"
-     },
-     "stakeholders": {
-       "tag": "Global Network",
-       "title": "Our Valued Stakeholders",
-       "description": "We collaborate with government entities, international organizations, donors, and local communities to maximize our impact across Afghanistan.",
-       "loading": "Loading stakeholders...",
-       "noStakeholders": "No stakeholders to display.",
-       "readMore": "Read More Stakeholders",
-       "visitSite": "Visit Site"
-     },
+      "subtitle": "What We Do",
+      "title": "Thematic Areas of Focus",
+      "description": "Empowering Afghan communities through sustainable development and humanitarian assistance across key thematic areas.",
+      "learnMore": "Explore All Areas of Work"
+    },
+    "stakeholders": {
+      "tag": "Global Network",
+      "title": "Our Valued Stakeholders",
+      "description": "We collaborate with government entities, international organizations, donors, and local communities to maximize our impact across Afghanistan.",
+      "loading": "Loading stakeholders...",
+      "noStakeholders": "No stakeholders to display.",
+      "readMore": "Read More Stakeholders",
+      "visitSite": "Visit Site"
+    },
     "competencies": {
       "tag": "Our Expertise",
       "title": "Core Competencies",
       "description": "We leverage our specialized knowledge and operational excellence to deliver high-impact humanitarian and development solutions.",
       "readMore": "Read More Competencies"
     },
-    "welcome": "Welcome to Mission Mind Organization",
     "tagline": "Empowering Communities, Building Futures",
     "mission": "We are a leading humanitarian organization in Afghanistan dedicated to providing education, WASH, food security, and emergency shelter programs.",
     "needHelp": "Need Help?",
     "contactUs": "Contact Us",
     "ourPrograms": "Our Programs",
-    "successStories": "Success Stories",
     "projects": "Our Projects",
     "recentCauses": {
       "title": "Recent Causes",
@@ -530,132 +644,6 @@
       }
     }
   },
-  "about": {
-    "aboutStatsTitle": "Our Organization Stats",
-    "maleEmployees": "Male Employees",
-    "femaleEmployees": "Female Employees",
-    "totalEmployees": "Total Employees",
-    "status": "Status",
-    "errorLoadingStats": "Failed to load stats",
-    "subnavFallback": "Some items may be unavailable right now; showing defaults.",
-    "ourMission": "Our Mission",
-    "ourVision": "Our Vision",
-    "orgStructure": "Organizational Structure",
-    "missionVision": "Mission & Vision",
-    "executiveIntro": "Our executive team brings together experienced professionals dedicated to advancing Mission Mind Organization's humanitarian mission.",
-    "errorLoadingMission": "Failed to load mission",
-    "errorLoadingVision": "Failed to load vision",
-    "errorLoadingStrategicUnits": "Failed to load strategic units",
-    "errorLoadingStructure": "Failed to load structure",
-    "unitN": "Unit {{n}}",
-    "organizationProfile": "Organization Profile",
-    "registrationDetails": "Registration Details",
-    "registrationNumber": "Registration Number",
-    "registrationDate": "Registration Date",
-    "registeredWith": "Registered With",
-    "address": "Address",
-    "errorLoadingOrganizationProfile": "Failed to load organization profile",
-    "organizationProfile": "Organization Profile",
-    "registrationDetails": "Registration Details",
-    "registrationNumber": "Registration Number",
-    "registrationDate": "Registration Date",
-    "registeredWith": "Registered With",
-    "address": "Address",
-    "noStrategicUnits": "No strategic units available.",
-    "organizationName": "Organization Name",
-    "team": "Our Team",
-    "teamAll": "Our Team",
-    "teamAllIntro": "Meet the people behind Mission Mind Organization.",
-    "filters": {
-      "all": "All",
-      "board": "Board",
-      "executive": "Executive",
-      "management": "Management",
-      "program": "Program",
-      "advisory": "Advisory",
-      "staff": "Staff",
-      "volunteer": "Volunteer"
-    },
-    "boardOfDirectors": "Board of Directors",
-    "boardIntro": "Our Board of Directors provides strategic oversight and guidance to ensure Mission Mind Organization fulfills its mission with integrity and effectiveness.",
-    "mission": "Mission",
-    "vision": "Vision",
-    "story": "Our Story",
-    "boardOfDirectors": "Board of Directors",
-    "executiveTeam": "Executive Team",
-    "organizationalStructure": "Organizational Structure",
-    "strategicUnits": "Strategic Units",
-    "transparency": "Transparency & Accountability"
-  },
-  "resources": {
-    "title": "Resources",
-    "newsEvents": "News & Events",
-    "newsHeading": "News",
-    "newsDescription": "Latest news and updates from our programs and operations",
-    "eventsHeading": "Events",
-    "eventsDescription": "Upcoming and recent events",
-    "reportsPublications": "Reports & Publications",
-    "reportsPublicationsTitle": "Reports & Publications",
-    "reportsBreadcrumb": "reports",
-    "reportsIntro": "Access our reports and publications.",
-    "policies": "Policies",
-    "rfqRfp": "RFQs / RFPs",
-    "rfqRfpIntro": "View our Requests for Quotations (RFQs) and Requests for Proposals (RFPs).",
-    "rfqRfpSEOTitle": "RFQs / RFPs - Mission Mind Organization",
-    "rfqRfpSEODescription": "Access Mission Mind Organization RFQ and RFP opportunities. MMO RFQ RFP opportunities for vendors and partners in Afghanistan.",
-    "jobs": "Job Vacancies",
-    "annualReports": "Annual Reports",
-    "successStories": "Success Stories",
-    "caseStudies": "Case Studies",
-    "download": "Download",
-    "view": "View",
-    "apply": "Apply Now",
-    "all": "All",
-    "allStatuses": "All statuses",
-    "open": "Open",
-    "closed": "Closed",
-    "allTypes": "All types",
-    "perPage": "per page",
-    "showing": "Showing",
-    "of": "of",
-    "results": "results",
-    "search": "Search RFQs / RFPs",
-    "errorLoadingRFQs": "Error loading RFQs/RFPs",
-    "untitled": "Untitled",
-    "deadline": "Deadline",
-    "notSpecified": "Not specified",
-    "downloadRfx": "Download RFQ/RFP",
-    "noFile": "No file available",
-    "noRFQsTitle": "No RFQs/RFPs Available",
-    "noRFQs": "There are currently no Requests for Quotations or Proposals available. Please check back later.",
-    "page": "Page",
-    "previous": "Previous",
-    "next": "Next",
-    "resourcesPageTitle": "Resources",
-    "resourcesPageDescription": "Access our reports, publications, job opportunities, and other resources.",
-    "newsEventsCardTitle": "News & Events",
-    "newsEventsCardDescription": "Stay updated with our latest news, events, and activities.",
-    "reportsPublicationsCardTitle": "Reports & Publications",
-    "reportsPublicationsCardDescription": "Access our annual reports, project reports, and publications.",
-    "annualReportsCardTitle": "Annual Reports",
-    "annualReportsCardDescription": "Download our annual reports and learn about our impact.",
-    "successStoriesCardTitle": "Success Stories",
-    "successStoriesCardDescription": "Read inspiring success stories from our beneficiaries.",
-    "caseStudiesCardTitle": "Case Studies",
-    "caseStudiesCardDescription": "Explore detailed case studies of our programs and impact.",
-    "jobVacanciesCardTitle": "Job Vacancies",
-    "jobVacanciesCardDescription": "View current job openings and apply for positions.",
-    "rfqRfpCardTitle": "RFQs / RFPs",
-    "rfqRfpCardDescription": "Access Requests for Quotations and Proposals.",
-    "policiesCardTitle": "Policies",
-    "policiesCardDescription": "Review our organizational policies and procedures.",
-    "challenge": "Challenge",
-    "solution": "Solution",
-    "results": "Results",
-    "errorLoadingCaseStudies": "Error loading case studies",
-    "noCaseStudies": "No case studies available at the moment.",
-    "readMore": "Read more"
-  },
   "contact": {
     "title": "Contact Us",
     "address": "Address",
@@ -730,31 +718,35 @@
   },
   "footer": {
     "logoAlt": "Mission Mind Organization MMO footer logo",
+    "tagline": "Empowering minds, building future",
     "description": "Mission Mind Organization (MMO) is dedicated to empowering communities and building futures in Afghanistan. We work towards creating positive change and supporting those in need through various charitable initiatives and community development programs.",
-    "quickLinks": "quick links",
-    "supportForums": "support forums",
-    "faqHelpCenter": "faq & help center",
-    "aboutUs": "about us",
-    "registerAccount": "register and account",
-    "serviceHelp": "service and help",
+    "aboutMMO": "About MMO",
+    "organizationProfile": "Organization Profile",
+    "mmoOffices": "MMO Offices",
+    "ourCoreCompetencies": "Our Core Competencies",
+    "mmoAnnualReports": "MMO Annual Reports",
+    "careersAtMMO": "Careers @MMO",
+    "quickLinks": "Quick Links",
+    "whatWeDo": "What We Do",
+    "ourPrograms": "Our Programs",
+    "resources": "Resources",
+    "donate": "Donate",
+    "volunteer": "Volunteer",
+    "complaintsAndFeedback": "Complaints & Feedback",
+    "submitFeedback": "Submit Feedback",
+    "fileAComplaint": "File a Complaint",
+    "reportMisconduct": "Report Misconduct",
+    "ethicsAndCompliance": "Ethics & Compliance",
+    "whistleblowerProtection": "Whistleblower Protection",
+    "responseTimeline": "Response Timeline",
+    "complaintsEmail": "Complaints@Missionmind.Org",
     "contactInfo": "Contact Info",
-    "needHelp": "Need Help?",
-    "whatsAppBusiness": "WhatsApp Business",
+    "needHelp": "Need Help",
+    "whatsappBusiness": "WhatsApp Business",
     "facebookMessenger": "Facebook Messenger",
-    "email": "Email",
-    "newsletter": "Newsletter",
-    "signUp": "Sign up for our mailing list to get latest updates and offers",
-    "emailPlaceholder": "Email Address",
-    "go": "Go",
-    "respectAdvice": "We respect your advice",
-    "newsletterSubscribed": "Subscribed to our Newsletter",
-    "subscribe": "Subscribe",
-    "poweredBy": "Powered by",
     "rightsReserved": "All rights reserved",
-    "termsOfUse": "Terms of Use",
-    "privacyPolicy": "Privacy Policy",
-    "cookiesSettings": "Cookies Settings",
-    "ethicsCompliance": "Ethics & Compliance"
+    "poweredBy": "Powered By",
+    "ariaDeltaConsultingGroup": "Aria Delta Consulting Group"
   },
   "legal": {
     "termsOfUse": "Terms of Use",
@@ -766,7 +758,9 @@
   "whatWeDo": {
     "pageTitle": "What We Do",
     "breadcrumb": "what-we-do",
-    "intro": "Mission Mind Organization (MMO) is a leading humanitarian organization working across Afghanistan to provide essential services and support to vulnerable communities. Our programs span multiple sectors and reach communities in 15 provinces.",
+    "intro": "Mission Mind Organization implements comprehensive programs across Afghanistan.",
+    "title": "Our Programs",
+    "exploreMore": "Explore More",
     "focusAreas": {
       "title": "Our Focus Areas",
       "education": {
@@ -825,7 +819,14 @@
     }
   },
   "breadcrumb": {
-    "home": "Home"
+    "home": "Home",
+    "volunteers": "volunteers",
+    "about/departments": "About / Departments"
+  },
+  "volunteersPage": {
+    "pageTitle": "Volunteers",
+    "metaTitle": "Volunteers - Mission Mind Organization",
+    "metaDescription": "Meet our dedicated volunteers and team members at Mission Mind Organization working across Afghanistan."
   },
   "admin": {
     "aboutUs": "About Us",
@@ -978,6 +979,54 @@
     },
     "success": "Thank you for your feedback! We appreciate your input and will review it carefully."
   },
+  "pages": {
+    "goalsObjectives": {
+      "pageTitle": "Goals & Objectives",
+      "breadcrumb": "About / Goals & Objectives",
+      "objectives": {
+        "title": "Our Objectives"
+      },
+      "impactMetrics": {
+        "title": "Our Impact Metrics"
+      },
+      "loading": "Loading goals & objectives...",
+      "dataUnavailable": "Goals & objectives data not available"
+    },
+    "monitoringEvaluation": {
+      "pageTitle": "Monitoring & Evaluation",
+      "breadcrumb": "What We Do / Monitoring & Evaluation",
+      "title": "Monitoring & Evaluation",
+      "intro": "Our Monitoring & Evaluation (M&E) system ensures accountability, measures impact, and guides program improvement. We use data-driven approaches to assess effectiveness and ensure our programs deliver meaningful results for communities across Afghanistan.",
+      "features": {
+        "performance": {
+          "title": "Performance Monitoring",
+          "description": "Regular monitoring of program activities, outputs, and outcomes to ensure implementation quality and timely identification of issues."
+        },
+        "impact": {
+          "title": "Impact Assessment",
+          "description": "Systematic assessment of program effects on communities, measuring changes in knowledge, behavior, and living conditions."
+        },
+        "dataCollection": {
+          "title": "Data Collection",
+          "description": "Systematic gathering of quantitative and qualitative data through surveys, interviews, observations, and program records."
+        },
+        "reporting": {
+          "title": "Reporting & Learning",
+          "description": "Regular reporting to stakeholders and documentation of lessons learned to improve future program design and implementation."
+        }
+      },
+      "framework": {
+        "title": "M&E Framework",
+        "description": "Our comprehensive monitoring and evaluation framework ensures accountability and impact measurement"
+      },
+      "stats": {
+        "reports": "Annual Reports",
+        "dataPoints": "Data Points",
+        "accuracy": "Accuracy Rate",
+        "monitoring": "Real-time Monitoring"
+      }
+    }
+  },
   "ethicsCompliancePage": {
     "breadcrumb": "ethics-compliance",
     "title": "Ethics & Compliance",
@@ -1010,6 +1059,38 @@
       "title": "Reporting Concerns",
       "body": "If you have concerns about ethics or compliance, please use our Complaints & Feedback mechanism to report them."
     }
+  },
+  "donation": {
+    "title": "Make a Difference",
+    "subtitle": "Your generous donation helps us continue our mission to serve communities.",
+    "amountQuestion": "How much would you like to donate?",
+    "customAmount": "Or enter a custom amount",
+    "firstNamePlaceholder": "John",
+    "lastNamePlaceholder": "Doe",
+    "emailPlaceholder": "john@example.com",
+    "zipCodePlaceholder": "12345",
+    "personalInfo": "Personal Information",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "E-mail",
+    "selectCity": "Select City",
+    "paymentInfo": "Payment Information",
+    "zipCode": "Zip Code",
+    "selectPaymentMethod": "Payment Method",
+    "donationPeriod": "Donation Period",
+    "oneTime": "One Time",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "directBankTransfer": "Direct Bank Transfer",
+    "chequePayment": "Cheque Payment",
+    "stripePayment": "Stripe Payment",
+    "paypalPayment": "PayPal Payment",
+    "submitNow": "Donate Now",
+    "submitting": "Submitting...",
+    "errorAmountRequired": "Please enter a valid amount",
+    "errorPaymentMethod": "Please select a payment method",
+    "successSubmitted": "Donation submitted successfully!",
+    "errorSubmit": "Failed to submit donation"
   },
   "jobs": {
     "pageTitle": "Job Vacancies",
@@ -1089,6 +1170,18 @@
       "phone": "Phone",
       "address": "Address"
     }
+  },
+  "successStories": {
+    "pageTitle": "Success Stories",
+    "breadcrumb": "success-stories",
+    "title": "Success Stories",
+    "metaTitle": "Success Stories - Mission Mind Organization",
+    "metaDescription": "Read inspiring success stories from Mission Mind Organization beneficiaries. MMO success stories from education, WASH, and other programs.",
+    "intro": "Discover inspiring success stories from Mission Mind Organization's beneficiaries and programs.",
+    "noStories": "No success stories found.",
+    "searchPlaceholder": "Search success stories",
+    "filterRecent": "Recent",
+    "readMoreButton": "Read More"
   },
   "gallery": {
     "metaTitle": "Gallery - Mission Mind Organization",
@@ -1180,5 +1273,16 @@
         "address": "Address"
       }
     }
+  },
+  "breadcrumb": {
+    "caseStudies": "Case Studies"
+  },
+  "caseStudies": {
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "results": "Results",
+    "readMore": "Read more",
+    "errorLoading": "Error loading case studies",
+    "noResults": "No case studies available at the moment."
   }
-}
+  }

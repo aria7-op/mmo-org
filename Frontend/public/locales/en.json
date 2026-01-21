@@ -67,6 +67,9 @@
       "organizationalStructure": "Organization Structure",
       "strategicPartnerships": "Strategic Partnerships",
       "coverageArea": "Coverage Area",
+      "leadership": "Leadership",
+      "operations": "Operations",
+      "programs": "Programs",
       "monitoringEvaluation": "Monitoring and Evaluation",
       "educationPrograms": "Education Programs",
       "healthcareServices": "Healthcare Services",
@@ -91,7 +94,10 @@
       "vacancies": "Vacancies",
       "jobs": "Jobs",
       "gallery": "Gallery",
+      "documents": "Documents",
       "impact": "Impact",
+      "sitcTrainings": "SITC Trainings",
+      "trainingPrograms": "Training Programs",
       "successStories": "Success Stories",
       "ourImpacts": "Our Impacts",
       "caseStudies": "Case studies",
@@ -106,6 +112,14 @@
       "privacyPolicy": "Privacy Policy",
       "cookiesSettings": "Cookies Settings",
       "geographicCoverage": "Geographic Coverage"
+    },
+    "menuDescriptions": {
+      "about": "Learn about our organization, mission, and dedicated team behind our work.",
+      "whatWeDo": "Discover our focus areas and geographic reach across Afghanistan's provinces.",
+      "programs": "Explore our key programs supporting communities and emergency response efforts.",
+      "projects": "View our ongoing and completed projects making impact across communities.",
+      "resources": "Access reports, news, opportunities, and success stories from our work.",
+      "contact": "Get in touch with us and share your feedback or inquiries."
     }
   },
   "header": {
@@ -627,7 +641,8 @@
     }
   },
   "breadcrumb": {
-    "home": "Home"
+    "home": "Home",
+    "caseStudies": "Case Studies"
   },
   "admin": {
     "dashboard": "Dashboard",

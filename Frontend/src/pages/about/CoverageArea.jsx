@@ -41,14 +41,14 @@ const CoverageArea = () => {
     };
 
     if (loading) {
-        return (
-            <>
-                <SEOHead page="coverage-area" />
-                <HeaderV1 />
-                <Breadcrumb 
-                    pageTitle="Coverage Area" 
-                    breadcrumb="About / Coverage Area" 
-                />
+         return (
+             <>
+                 <SEOHead page="coverage-area" />
+                 <HeaderV1 />
+                 <Breadcrumb 
+                     pageTitle={t('page.coverageArea', 'Coverage Area')} 
+                     breadcrumb={t('common.breadcrumb.about/coveragearea', 'About / Coverage Area')} 
+                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
@@ -65,14 +65,14 @@ const CoverageArea = () => {
     }
 
     if (error || !coverageData) {
-        return (
-            <>
-                <SEOHead page="coverage-area" />
-                <HeaderV1 />
-                <Breadcrumb 
-                    pageTitle="Coverage Area" 
-                    breadcrumb="About / Coverage Area" 
-                />
+         return (
+             <>
+                 <SEOHead page="coverage-area" />
+                 <HeaderV1 />
+                 <Breadcrumb 
+                     pageTitle={t('page.coverageArea', 'Coverage Area')} 
+                     breadcrumb={t('common.breadcrumb.about/coveragearea', 'About / Coverage Area')} 
+                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
@@ -93,7 +93,7 @@ const CoverageArea = () => {
             <HeaderV1 />
             <Breadcrumb 
                 pageTitle={getLocalizedText(coverageData.title) || "Coverage Area"} 
-                breadcrumb="About / Coverage Area" 
+                breadcrumb={t('common.breadcrumb.about/coveragearea', 'About / Coverage Area')} 
             />
             
             <div className="page-content" style={{ 

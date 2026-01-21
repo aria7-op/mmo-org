@@ -24,10 +24,10 @@ const StrategicPartnerships = () => {
             if (result.success) {
                 setPartnershipsData(result.data);
             } else {
-                setError('Failed to load partnerships data');
+                setError(t('partnerships.errors.loadFailed', 'Failed to load partnerships data'));
             }
         } catch (err) {
-            setError('Error loading partnerships data');
+            setError(t('partnerships.errors.loadError', 'Error loading partnerships data'));
             console.error('Error fetching partnerships data:', err);
         } finally {
             setLoading(false);
@@ -41,21 +41,21 @@ const StrategicPartnerships = () => {
     };
 
     if (loading) {
-        return (
-            <>
-                <SEOHead page="strategic-partnerships" />
-                <HeaderV1 />
-                <Breadcrumb 
-                    pageTitle="Strategic Partnerships" 
-                    breadcrumb="About / Strategic Partnerships" 
-                />
+         return (
+             <>
+                 <SEOHead page="strategic-partnerships" />
+                 <HeaderV1 />
+                 <Breadcrumb 
+                     pageTitle={t('page.strategicPartnerships', 'Strategic Partnerships')} 
+                     breadcrumb={t('common.breadcrumb.about/strategicpartnerships', 'About / Strategic Partnerships')} 
+                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
                             <div className="spinner-border text-primary" role="status">
-                                <span className="visually-hidden">Loading...</span>
+                                <span className="visually-hidden">{t('common.loading', 'Loading...')}</span>
                             </div>
-                            <p className="mt-3">Loading strategic partnerships...</p>
+                            <p className="mt-3">{t('partnerships.loading', 'Loading strategic partnerships...')}</p>
                         </div>
                     </div>
                 </div>
@@ -65,19 +65,19 @@ const StrategicPartnerships = () => {
     }
 
     if (error || !partnershipsData) {
-        return (
-            <>
-                <SEOHead page="strategic-partnerships" />
-                <HeaderV1 />
-                <Breadcrumb 
-                    pageTitle="Strategic Partnerships" 
-                    breadcrumb="About / Strategic Partnerships" 
-                />
+         return (
+             <>
+                 <SEOHead page="strategic-partnerships" />
+                 <HeaderV1 />
+                 <Breadcrumb 
+                     pageTitle={t('page.strategicPartnerships', 'Strategic Partnerships')} 
+                     breadcrumb={t('common.breadcrumb.about/strategicpartnerships', 'About / Strategic Partnerships')} 
+                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
                             <div className="alert alert-warning" role="alert">
-                                {error || 'Strategic partnerships data not available'}
+                                {error || t('partnerships.errors.notAvailable', 'Strategic partnerships data not available')}
                             </div>
                         </div>
                     </div>
@@ -93,7 +93,7 @@ const StrategicPartnerships = () => {
             <HeaderV1 />
             <Breadcrumb 
                 pageTitle={getLocalizedText(partnershipsData.title) || "Strategic Partnerships"} 
-                breadcrumb="About / Strategic Partnerships" 
+                breadcrumb={t('common.breadcrumb.about/strategicpartnerships', 'About / Strategic Partnerships')} 
             />
             
             <div className="page-content" style={{ 
@@ -215,7 +215,7 @@ const StrategicPartnerships = () => {
                                             marginBottom: '30px',
                                             textAlign: 'center'
                                         }}>
-                                            Our Partners
+                                            {t('partnerships.ourPartners', 'Our Partners')}
                                         </h3>
                                         <div style={{
                                             display: 'grid',
@@ -299,7 +299,7 @@ const StrategicPartnerships = () => {
                                                                 }}
                                                             >
                                                                 <i className="fas fa-external-link-alt me-1"></i>
-                                                                Visit Website
+                                                                {t('common.visitWebsite', 'Visit Website')}
                                                             </a>
                                                         </div>
                                                     )}
@@ -319,7 +319,7 @@ const StrategicPartnerships = () => {
                                             marginBottom: '30px',
                                             textAlign: 'center'
                                         }}>
-                                            Partnership Benefits
+                                            {t('partnerships.benefits', 'Partnership Benefits')}
                                         </h3>
                                         <div style={{
                                             display: 'grid',
@@ -376,7 +376,7 @@ const StrategicPartnerships = () => {
                                             fontWeight: '600',
                                             marginBottom: '20px'
                                         }}>
-                                            Partnership Process
+                                            {t('partnerships.process', 'Partnership Process')}
                                         </h3>
                                         <div style={{
                                             fontSize: '16px',
@@ -401,7 +401,7 @@ const StrategicPartnerships = () => {
                                             marginBottom: '20px',
                                             textAlign: 'center'
                                         }}>
-                                            Partnership Gallery
+                                            {t('partnerships.gallery', 'Partnership Gallery')}
                                         </h3>
                                         <div style={{
                                             display: 'grid',

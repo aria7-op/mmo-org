@@ -44,7 +44,7 @@ const SuccessStories = () => {
     const lang = i18n.language;
     const q = (search || '').toLowerCase();
     const filtered = q
-      ? list.filter(s => {
+      ? list.E(s => {
           const title = formatMultilingualContent(s.title, lang) || '';
           const text = formatMultilingualContent(s.story || s.content, lang) || '';
           return title.toLowerCase().includes(q) || text.toLowerCase().includes(q);
@@ -82,7 +82,7 @@ const SuccessStories = () => {
           }}
         />
         <HeaderV1 />
-        <Breadcrumb pageTitle="Success Stories" breadcrumb="success-stories" />
+        <Breadcrumb pageTitle="Success Stories" breadcrumb={t('breadcrumb.successStories', 'success-stories')} />
         <div className="success-stories-page-sec pt-120 pb-100">
           <div className="container">
             <div className="alert alert-danger">
@@ -107,14 +107,15 @@ const SuccessStories = () => {
       />
       <HeaderV1 />
       <Breadcrumb
-        pageTitle={t("navigation.submenu.successStories", "Success Stories")}
-        breadcrumb="success-stories"
+        pageTitle={t("successStories.pageTitle", "Success Stories")}
+        breadcrumb={t("successStories.breadcrumb", "success-stories")}
         pageName="/resources/success-stories"
       />
       <div
         className="event-sidebar-sec pt-120 pb-120"
         style={{
           direction: isRTL ? "rtl" : "ltr",
+          backgroundColor: "#fafbfc",
         }}
       >
         <div className="container">
@@ -127,8 +128,8 @@ const SuccessStories = () => {
                   </div>
                 </div>
               ) : (paginatedStories.length > 0) ? (
-                <div className="success-stories-list responsive-grid-ss">
-                  {paginatedStories.map((story, idx) => {
+                <div className="success-stories-list responsive-grid-ss" style={{ gap: "24px" }}>
+                    {paginatedStories.map((story, idx) => {
                     const title = formatMultilingualContent(story.title, i18n.language);
                     const isFeatured = idx === 0;
                     return (
@@ -255,61 +256,68 @@ const SuccessStories = () => {
                 </div>
               ) : (
                 <div className="alert alert-info mt-4">
-                  {t("resources.noSuccessStories", "No success stories found.")}
-                </div>
-              )}
+                   {t("successStories.noStories", "No success stories found.")}
+                 </div>
+                )}
             </div>
             <div className="col-lg-4 col-12">
               <div
                 className="sidebar"
                 style={{
                   textAlign: isRTL ? "right" : "left",
+                  padding: "20px",
+                  backgroundColor: "white",
+                  borderRadius: "12px",
+                  boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
                 }}
               >
                 <div className="mb-3">
                   <div
                     className="widget-title"
-                    style={{ fontWeight: 700, marginBottom: "8px" }}
+                    style={{ fontWeight: 700, marginBottom: "12px", color: "#213547", fontSize: "16px" }}
                   >
                     {t("common.search", "Search")}
                   </div>
                   <div className="widget-body">
                     <input
-                      type="search"
-                      className="form-control"
-                      value={search}
-                      onChange={(e) => { setPage(1); setSearch(e.target.value); }}
-                      placeholder={t(
-                        "resources.searchSuccessStories",
-                        "Search success stories"
-                      )}
-                      style={{
-                        direction: isRTL ? "rtl" : "ltr",
-                      }}
-                      aria-label={t("resources.searchSuccessStories", "Search success stories")}
-                    />
+                         type="search"
+                         className="form-control"
+                         value={search}
+                         onChange={(e) => { setPage(1); setSearch(e.target.value); }}
+                         placeholder={t(
+                           "successStories.searchPlaceholder",
+                           "Search success stories"
+                         )}
+                         style={{
+                           direction: isRTL ? "rtl" : "ltr",
+                           borderRadius: "6px",
+                           border: "1px solid #d1d5db",
+                           padding: "8px 12px",
+                         }}
+                         aria-label={t("successStories.searchPlaceholder", "Search success stories")}
+                       />
                   </div>
                 </div>
-                <div className="mb-3">
+                <div className="mb-0">
                   <div
                     className="widget-title"
-                    style={{ fontWeight: 700, marginBottom: "8px" }}
+                    style={{ fontWeight: 700, marginBottom: "12px", color: "#213547", fontSize: "16px" }}
                   >
                     {t("common.filters", "Filters")}
                   </div>
-                  <div className="widget-body" style={{ color: "#6b7785" }}>
-                    <div className="form-check" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <div className="widget-body" style={{ color: "#556" }}>
+                    <div className="form-check" style={{ display: 'flex', alignItems: 'center', gap: "10px" }}>
                       <input
                         className="form-check-input"
                         type="checkbox"
                         id="recentOnly"
                         checked={recentOnly}
                         onChange={(e) => { setPage(1); setRecentOnly(e.target.checked); }}
-                        style={{ cursor: 'pointer' }}
+                        style={{ cursor: 'pointer', margin: 0 }}
                       />
-                      <label className="form-check-label" htmlFor="recentOnly" style={{ cursor: 'pointer' }}>
-                        {t("common.recent", "Recent")}
-                      </label>
+                      <label className="form-check-label" htmlFor="recentOnly" style={{ cursor: 'pointer', margin: 0 }}>
+                         {t("successStories.filterRecent", "Recent")}
+                       </label>
                     </div>
                   </div>
                 </div>

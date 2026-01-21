@@ -15,7 +15,7 @@ const PrivacyPolicy = () => {
                 description: t('privacyPolicyPage.metaDescription')
             }} />
             <HeaderV1 />
-            <Breadcrumb pageTitle={t('privacyPolicyPage.pageTitle')} breadcrumb="privacy-policy" />
+            <Breadcrumb pageTitle={t('privacyPolicyPage.pageTitle')} breadcrumb={t('breadcrumb.privacyPolicy', 'privacy-policy')} />
             <div className="legal-page-sec pt-120 pb-100">
                 <div className="container">
                     <div className="row">

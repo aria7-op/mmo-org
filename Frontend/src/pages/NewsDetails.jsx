@@ -49,7 +49,7 @@ const navigate = useNavigate();
             <>
                 <SEOHead page="homepage" />
                 <HeaderV1 />
-                <Breadcrumb pageTitle="News" breadcrumb="news" />
+                <Breadcrumb pageTitle="News" breadcrumb={t('breadcrumb.news', 'news')} />
                 <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px' }}>
                     <div style={{ textAlign: 'center' }}>
                         <h2>{t('error', 'Error')}</h2>
@@ -67,7 +67,7 @@ const navigate = useNavigate();
             <>
                 <SEOHead page="homepage" />
                 <HeaderV1 />
-                <Breadcrumb pageTitle="News" breadcrumb="news" />
+                <Breadcrumb pageTitle="News" breadcrumb={t('breadcrumb.news', 'news')} />
                 <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px' }}>
                     <div style={{ textAlign: 'center' }}>
                         <h2>{t('notFound', 'Not Found')}</h2>
@@ -99,7 +99,7 @@ const navigate = useNavigate();
                 }} 
             />
             <HeaderV1 />
-            <Breadcrumb pageTitle={title} breadcrumb="news" pageName="/resources/news-events" />
+            <Breadcrumb pageTitle={title} breadcrumb={t('breadcrumb.news', 'news')} pageName="/resources/news-events" />
             
             <div className="blog-classic-sec pt-120" style={{ background: 'transparent', paddingTop: 30, paddingBottom: 30 }}>
                 <div className="container">

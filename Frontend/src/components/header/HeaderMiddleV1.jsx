@@ -10,15 +10,15 @@ const HeaderMiddleV1 = () => {
     const { t, i18n } = useTranslation();
     const location = useLocation();
     const isRTL = i18n.language === 'dr' || i18n.language === 'ps';
-    
+
     // Check if we're on a program page and get program-specific logo
     const getProgramLogo = () => {
         const pathname = location.pathname;
         console.log('Header - Full pathname:', pathname); // Debug
-        
+
         // Handle different path formats
         let programSlug = null;
-        
+
         // Check for /programs/slug format
         if (pathname.startsWith('/programs/')) {
             const parts = pathname.split('/');
@@ -26,15 +26,14 @@ const HeaderMiddleV1 = () => {
                 programSlug = parts[2];
             }
         }
-        
+
         console.log('Header - Extracted program slug:', programSlug); // Debug
-        
+
         if (programSlug) {
             const logoMap = {
                 'sitc': '/img/sitc.jpeg',
                 'tabaan': '/img/taaban.jpeg',
-                'stay': '/img/logo/logo.png',
-                'emergency-response': '/img/emergency.jpeg'
+                'stay': '/img/logo/logo.png'
             };
             const logo = logoMap[programSlug];
             console.log('Header - Program logo:', logo); // Debug
@@ -42,7 +41,7 @@ const HeaderMiddleV1 = () => {
         }
         return null;
     };
-    
+
     const programLogo = getProgramLogo();
     const [logoUrl, setLogoUrl] = useState(programLogo || `${IMAGE_BASE_URL}/logo/logo.png`);
     console.log('Header - Initial logo URL:', logoUrl); // Debug
@@ -55,12 +54,12 @@ const HeaderMiddleV1 = () => {
             setLoading(false);
             return;
         }
-        
+
         const fetchLogo = async () => {
             try {
                 const response = await fetch(`${API_BASE_URL}${API_ENDPOINTS.ABOUT}`);
                 const data = await response.json();
-                
+
                 if (data.success && data.data?.logoUrl) {
                     setLogoUrl(data.data.logoUrl);
                 }
@@ -79,50 +78,61 @@ const HeaderMiddleV1 = () => {
         <>
             <div className={`hd-middle-sec ${isRTL ? 'rtl-direction' : ''}`} style={{ width: '100%', maxWidth: '100%', margin: 0, padding: '8px 0', background: '#fff', direction: isRTL ? 'rtl' : 'ltr' }}>
                 <div className="container" style={{ maxWidth: '1170px', margin: '0 auto' }}>
-                    <div className="row align-items-center">
-                        <div className={`col-md-6 ${isRTL ? 'text-end' : 'text-start'}`} style={{ display: 'flex', alignItems: 'center', justifyContent: isRTL ? 'flex-end' : 'flex-start' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-                                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                                    <Link to="/" style={{ textDecoration: 'none' }}>
-                                        <img 
-                                            src={logoUrl} 
-                                            alt={t('header.logoAlt')} 
-                                            style={{ 
-                                                maxHeight: '35px',
-                                                width: 'auto',
-                                                objectFit: 'contain',
-                                                transition: 'opacity 0.3s ease'
-                                            }}
-                                            onError={(e) => {
-                                                // Fallback to default logo if API logo fails
-                                                e.target.src = `${IMAGE_BASE_URL}/logo/logo.png`;
-                                            }}
-                                        />
-                                    </Link>
-                                    <h3 style={{ 
-                                        color: '#0f68bb', 
-                                        fontSize: '12px', 
-                                        fontWeight: '600', 
-                                        margin: '3px 0 0 0', 
-                                        fontStyle: 'italic',
-                                        lineHeight: '1.2'
-                                    }}>
-                                        {t('homepage.tagline', 'Empowering Communities, Building Futures')}
-                                    </h3>
-                                </div>
-                                {/* Mobile Menu Button - Right of Logo */}
-                                <div className="d-lg-none mobile-menu-btn">
-                                    <OffCanvasMenu />
-                                </div>
+                    {/* DESKTOP & LARGE SCREEN - ORIGINAL LAYOUT */}
+                    <div className="d-none d-lg-flex align-items-center justify-content-between" style={{ gap: '15px' }}>
+                        <div className={`${isRTL ? 'text-end' : 'text-start'}`}>
+                            <div className="logo">
+                                <Link to="/">
+                                    <img
+                                        src={logoUrl}
+                                        alt={t('header.logoAlt')}
+                                        style={{
+                                            maxHeight: '50px',
+                                            width: 'auto',
+                                            objectFit: 'contain',
+                                            transition: 'opacity 0.3s ease'
+                                        }}
+                                        onError={(e) => {
+                                            e.target.src = `${IMAGE_BASE_URL}/logo/logo.png`;
+                                        }}
+                                    />
+                                </Link>
                             </div>
                         </div>
-                        <div className={`col-md-6 ${isRTL ? 'text-start' : 'text-end'}`}>
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '15px' }}>
-                                <MenuSearch />
-                                <div className="language-switcher-wrapper-middle">
-                                    <LanguageSwitcher />
-                                </div>
-                            </div>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '15px', flex: 1 }}>
+                            <MenuSearch />
+                        </div>
+                    </div>
+
+                    {/* TABLET & SMALL SCREEN - IMPROVED LAYOUT */}
+                    <div className="d-lg-none" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '8px 0' }}>
+                        {/* Logo - Vertically Centered */}
+                        <div className="logo" style={{ display: 'flex', alignItems: 'center' }}>
+                            <Link to="/" style={{ display: 'flex', alignItems: 'center' }}>
+                                <img
+                                    src={logoUrl}
+                                    alt={t('header.logoAlt')}
+                                    style={{
+                                        maxHeight: '40px',
+                                        width: 'auto',
+                                        objectFit: 'contain',
+                                        transition: 'transform 0.3s ease',
+                                        cursor: 'pointer',
+                                        marginTop : '-5px',
+                                    }}
+                                    onError={(e) => {
+                                        e.target.src = `${IMAGE_BASE_URL}/logo/logo.png`;
+                                    }}
+                                    onMouseEnter={(e) => e.target.style.transform = 'scale(1.05)'}
+                                    onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}
+                                />
+                            </Link>
+                        </div>
+
+                        {/* Right Controls - Search & Menu */}
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                            <MenuSearch />
+                            <OffCanvasMenu />
                         </div>
                     </div>
                 </div>
@@ -132,4 +142,3 @@ const HeaderMiddleV1 = () => {
 };
 
 export default HeaderMiddleV1;
-

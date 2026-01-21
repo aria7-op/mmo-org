@@ -579,39 +579,43 @@ header {
 }
 
 .social-profile li a {
-	display: inline-block;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	width: 26px;
+	height: 26px;
+	color: #fff;
+	text-decoration: none;
+	transition: all 0.3s ease;
+	margin: 0 3px;
 }
 
 .social-profile li a i {
-	border-radius: 100%;
 	color: #fff;
 	display: inline-block;
-	height: 32px;
-	line-height: 32px;
-	margin: 0 3px;
-	text-align: center;
-	text-transform: capitalize;
-	width: 32px;
+	margin: 0;
+	font-size: 12px;
 }
 
 .social-profile li a i.fa-facebook-f {
-	background: #417ac9;
+	background: transparent;
 }
 
 .social-profile li a i.fa-twitter {
-	background: #58bfec;
+	background: transparent;
 }
 
 .social-profile li a i.fa-instagram {
-	background: #fa7e1e;
+	background: transparent;
 }
 
 .social-profile li a i.fa-pinterest-p {
-	background: #E60023;
+	background: transparent;
 }
 
 .social-profile li a i:hover {
-	background: #0f68bb;
+	background: transparent;
 }
 
 /* Language Switcher Styles */
@@ -5965,6 +5969,10 @@ footer.rtl-direction .footer-social-profile li {
 footer.rtl-direction .footer-widget-menu li:before {
 	left: auto;
 	right: 0px;
+}
+
+.footer-widget-menu.contact-info-section li:before {
+	display: none;
 }
 
 .footer-widget-menu li a {

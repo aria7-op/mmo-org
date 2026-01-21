@@ -12,7 +12,8 @@ const BoardDirectorsPage = () => {
     <>
       <SEOHead page="about" customMeta={{ title: t('about.boardOfDirectors','Board of Directors') }} />
       <HeaderV1 />
-      <Breadcrumb pageName="/about/board-directors" pageTitle={t('about.boardOfDirectors', 'Board of Directors')} breadcrumb={t('about.boardOfDirectors', 'Board of Directors')} />
+      <Breadcrumb pageName="/about/board-directors" pageTitle={t('about.boardOfDirectors', 'Board of Directors')} breadcrumb={t('common.breadcrumb.boardOfDirectors', 'Board of Directors')} />
+      
       <Team />
       <Footer />
     </>

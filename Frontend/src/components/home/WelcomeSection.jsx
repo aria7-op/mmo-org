@@ -366,7 +366,7 @@ const WelcomeSection = () => {
                             }}></div>
                             
                             {/* Main image */}
-                            <img src={welcomeImage} alt="Mission Mind Organization" className="img-fluid" style={{
+                            {/* <img src={welcomeImage} alt="Mission Mind Organization" className="img-fluid" style={{
                                 borderRadius: '30px',
                                 boxShadow: '0 30px 60px rgba(15, 104, 187, 0.2)',
                                 position: 'relative',
@@ -383,7 +383,7 @@ const WelcomeSection = () => {
                             }}
                             onMouseLeave={(e) => {
                                 e.currentTarget.style.transform = 'scale(1)';
-                            }} />
+                            }} /> */}
 
                             {/* Quote badge */}
                             <div style={{

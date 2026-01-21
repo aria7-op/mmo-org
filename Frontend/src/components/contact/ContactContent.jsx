@@ -340,6 +340,7 @@ const ContactUsContent = () => {
                               maxLength="15"
                               pattern="[+]?[0-9]{1,4}?[-.\s]?[(]?[0-9]{1,3}?[)]?[-.\s]?[0-9]{1,4}[-.\s]?[0-9]{1,4}[-.\s]?[0-9]{1,4}[-.\s]?[0-9]{1,9}"
                               title="Please enter a valid phone number (e.g., +93 77 975 2121 or 0779752121)"
+                              style={{ direction: isRTL ? 'rtl' : 'ltr', textAlign: isRTL ? 'right' : 'left' }}
                             />
                           </div>
                         </div>

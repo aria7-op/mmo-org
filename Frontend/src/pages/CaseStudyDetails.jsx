@@ -43,7 +43,7 @@ const CaseStudyDetails = () => {
     <>
       <SEOHead page="resources" customMeta={{ title: title ? `${title} - Case Study` : 'Case Study', description: desc?.slice?.(0, 150) }} />
       <HeaderV1 />
-      <Breadcrumb pageTitle={t('resources.caseStudy', 'Case Study')} breadcrumb="case-studies" pageName="/resources/case-studies" />
+      <Breadcrumb pageTitle={t('resources.caseStudy', 'Case Study')} breadcrumb={t('breadcrumb.caseStudies', 'case-studies')} pageName="/resources/case-studies" />
       <div className="pt-120 pb-120">
         <div className="container">
           {loading && (

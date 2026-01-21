@@ -6,8 +6,9 @@ import Footer from '../components/footer/Footer';
 import SEOHead from '../components/seo/SEOHead';
 import { useTranslation } from 'react-i18next';
 import { usePageSettings } from '../context/PageSettingsContext';
-import { getImageUrlFromObject } from '../utils/apiUtils';
+import { getImageUrlFromObject, formatMultilingualContent } from '../utils/apiUtils';
 import { LANGUAGE_MAPPING } from '../config/api.config';
+import './Contact.css';
 
 const Contact = () => {
     const { t, i18n } = useTranslation();
@@ -16,10 +17,9 @@ const Contact = () => {
 
     // Resolve dynamic title/description and hero image from page settings without changing the hero component
     const contactSettings = pageSettings?.contact;
-    const langKey = LANGUAGE_MAPPING[i18n.language] || 'en';
 
-    const dynamicTitle = contactSettings?.title?.[langKey] || t('contact.title', 'Contact Us');
-    const dynamicDescription = contactSettings?.description?.[langKey] || '';
+    const dynamicTitle = contactSettings?.title ? formatMultilingualContent(contactSettings.title, i18n.language) : t('contact.title', 'Contact Us');
+    const dynamicDescription = contactSettings?.description ? formatMultilingualContent(contactSettings.description, i18n.language) : '';
 
     // Resolve hero image URL
     let heroBg = undefined;

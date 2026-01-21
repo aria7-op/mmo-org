@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import HeaderV1 from '../components/header/HeaderV1';
 import Breadcrumb from '../components/breadcrumb/Breadcrumb';
 // import PageHero from '../components/common/PageHero';
@@ -13,12 +14,12 @@ import { Link } from 'react-router-dom';
 import Counter from '../components/counter/Counter';
 
 const About = () => {
-    return (
+    const { t } = useTranslation();    return (
         <>
             <SEOHead page="about" />
             <HeaderV1 />
             {/* Use Breadcrumb hero section (static background or dynamic via pageName) */}
-            <Breadcrumb pageName="/about" pageTitle="About us" breadcrumb="About" />
+            <Breadcrumb pageName="/about" pageTitle="About us" breadcrumb={t('breadcrumb.about', 'About')} />
 
             {/* About sub-navigation */}
             <AboutSubnav />

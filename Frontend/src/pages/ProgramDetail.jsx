@@ -35,7 +35,7 @@ const ProgramDetail = () => {
             <>
                 <SEOHead page="homepage" />
                 <HeaderV1 />
-                <Breadcrumb pageTitle="Program" breadcrumb="program" />
+                <Breadcrumb pageTitle="Program" breadcrumb={t('breadcrumb.program', 'program')} />
                 <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px', position: 'relative' }}>
                     <div style={{ textAlign: 'center', maxWidth: 900, width: '100%', position: 'relative' }}>
                         <h2>{t('error', 'Error')}</h2>
@@ -91,7 +91,7 @@ const ProgramDetail = () => {
                 }} 
             />
             <HeaderV1 />
-            <Breadcrumb pageTitle={programName} breadcrumb="program" />
+            <Breadcrumb pageTitle={programName} breadcrumb={t('breadcrumb.program', 'program')} />
 
             {/* Back to Programs button */}
             <div style={{ padding: '20px 0', background: '#f8f9fa' }}>

@@ -15,7 +15,7 @@ const Footer = () => {
   const isRTL = i18n.language === "dr" || i18n.language === "ps";
   const [submitting, setSubmitting] = useState(false);
   const [logoUrl, setLogoUrl] = useState(
-    `${IMAGE_BASE_URL}/logo/footer_logo.png`
+    `${IMAGE_BASE_URL}/logo/footer_logo.png`,
   );
   const [loading, setLoading] = useState(true);
 
@@ -74,12 +74,17 @@ const Footer = () => {
         style={{ direction: isRTL ? "rtl" : "ltr" }}
       >
         <div className="footer-overlay"></div>
-        <div className="footer-sec" style={{ padding: '60px 20px 40px 20px' }}>
-          <div className="container" style={{ maxWidth: '95%', margin: '0 auto', padding: '0 20px' }}>
-            <div className="row justify-content-center">
-            <div className="col-lg-2 col-sm-6">
+        <div className="footer-sec" style={{ padding: "60px 20px 40px 20px" }}>
+          <div
+            className="container"
+            style={{ maxWidth: "1800px", margin: "0 auto", padding: "0 20px" }}
+          >
+            {/* Five Columns Row */}
+            <div className="row g-4">
+              {/* Column 1: Logo and Tagline */}
+              <div className="col-12 col-sm-6 col-md-4 col-lg-2-5">
                 <div className="footer-wedget-one">
-                  <Link to='/'>
+                  <Link to="/">
                     <img
                       src={logoUrl}
                       alt={t("footer.logoAlt")}
@@ -96,8 +101,16 @@ const Footer = () => {
                       }}
                     />
                   </Link>
-                  <h3 style={{ color: '#fff', fontSize: '18px', fontWeight: '600', marginBottom: '15px', fontStyle: 'italic' }}>
-                    Empowering minds, building future
+                  <h3
+                    style={{
+                      color: "#fff",
+                      fontSize: "18px",
+                      fontWeight: "600",
+                      marginBottom: "15px",
+                      fontStyle: "italic",
+                    }}
+                  >
+                    {t("footer.tagline")}
                   </h3>
                   <p>{t("footer.description")}</p>
                   <div className="footer-social-profile">
@@ -105,47 +118,131 @@ const Footer = () => {
                   </div>
                 </div>
               </div>
-              <div className="col-lg-2 col-sm-6">
+
+              {/* Column 2: About MMO */}
+              <div className="col-12 col-sm-6 col-md-4 col-lg-2-5">
                 <div className="footer-widget-menu">
-                  <h2>{t("footer.quickLinks")}</h2>
+                  <h2>{t("footer.aboutMMO")}</h2>
                   <ul>
                     <li>
-                      <Link to='/about/organization-profile'>Organization Profile</Link>
+                      <Link to="/about/organization-profile">
+                        {t("footer.organizationProfile")}
+                      </Link>
                     </li>
                     <li>
-                      <Link to='/contact'>MMO Offices</Link>
+                      <Link to="/contact">{t("footer.mmoOffices")}</Link>
                     </li>
                     <li>
-                      <Link to='/about'>About MMO</Link>
+                      <Link to="/what-we-do">
+                        {t("footer.ourCoreCompetencies")}
+                      </Link>
                     </li>
                     <li>
-                      <Link to='/what-we-do' style={{ whiteSpace: 'nowrap' }}>Our Core Competencies</Link>
+                      <Link to="/resources/annual-reports">
+                        {t("footer.mmoAnnualReports")}
+                      </Link>
                     </li>
                     <li>
-                      <Link to='/resources/annual-reports'>MMO Annual Reports</Link>
-                    </li>
-                    <li>
-                      <Link to='/resources/jobs'>Careers @MMO</Link>
+                      <Link to="/resources/jobs">
+                        {t("footer.careersAtMMO")}
+                      </Link>
                     </li>
                   </ul>
                 </div>
               </div>
-              <div className="col-lg-2 col-sm-6">
-                <div className="bussiness-time">
+
+              {/* Column 3: Quick Links */}
+              <div className="col-12 col-sm-6 col-md-4 col-lg-2-5">
+                <div className="footer-widget-menu">
+                  <h2>{t("footer.quickLinks")}</h2>
+                  <ul>
+                    <li>
+                      <Link to="/what-we-do">{t("footer.whatWeDo")}</Link>
+                    </li>
+                    <li>
+                      <Link to="/programs">{t("footer.ourPrograms")}</Link>
+                    </li>
+                    <li>
+                      <Link to="/resources">{t("footer.resources")}</Link>
+                    </li>
+                    <li>
+                      <Link to="/donation">{t("footer.donate")}</Link>
+                    </li>
+                    <li>
+                      <Link to="/volunteer">{t("footer.volunteer")}</Link>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Column 4: Complaints & Feedback */}
+              <div className="col-12 col-sm-6 col-md-4 col-lg-2-5">
+                <div className="footer-widget-menu complaints-section">
+                  <h2>{t("footer.complaintsAndFeedback")}</h2>
+                  <ul>
+                    <li>
+                      <Link to="/complaints-feedback">
+                        {t("footer.submitFeedback")}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/complaints-feedback">
+                        {t("footer.fileAComplaint")}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/complaints-feedback">
+                        {t("footer.reportMisconduct")}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/ethics-compliance">
+                        {t("footer.ethicsAndCompliance")}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/complaints-feedback">
+                        {t("footer.whistleblowerProtection")}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/complaints-feedback">
+                        {t("footer.responseTimeline")}
+                      </Link>
+                    </li>
+                    <li>
+                      <a href="mailto:complaints@missionmind.org">
+                        {t("footer.complaintsEmail")}
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Column 5: Contact Info */}
+              <div className="col-12 col-sm-6 col-md-4 col-lg-2-5">
+                <div className="footer-widget-menu contact-info-section">
                   <h2>{t("footer.contactInfo")}</h2>
                   <ul>
-                    <li className="">
-                      <Link to='/contact'>{t("footer.needHelp")}</Link>
+                    <li>
+                      <Link to="/contact">{t("footer.needHelp")}</Link>
                     </li>
                     <li>
                       <a
                         href="https://wa.me/93779752121"
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{ display: 'flex', alignItems: 'center', gap: '5px' }}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "5px",
+                        }}
                       >
-                        <i className="fab fa-whatsapp" style={{ color: '#25D366', fontSize: '14px' }}></i>
-                        {t("footer.whatsAppBusiness")}
+                        <i
+                          className="fab fa-whatsapp"
+                          style={{ color: "#25D366", fontSize: "14px" }}
+                        ></i>
+                        {t("footer.whatsappBusiness")}
                       </a>
                     </li>
                     <li>
@@ -153,91 +250,49 @@ const Footer = () => {
                         href="https://m.me/MissionMindOrg"
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{ display: 'flex', alignItems: 'center', gap: '5px' }}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "5px",
+                        }}
                       >
-                        <i className="fab fa-facebook-messenger" style={{ color: '#0084FF', fontSize: '14px' }}></i>
+                        <i
+                          className="fab fa-facebook-messenger"
+                          style={{ color: "#0084FF", fontSize: "14px" }}
+                        ></i>
                         {t("footer.facebookMessenger")}
                       </a>
                     </li>
-                    <li style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                      <i className="fas fa-envelope" style={{ color: '#2c3e50', fontSize: '14px' }}></i>
-                      <span>{t("footer.email")}:</span>{" "}
-                      <a href="mailto:info.missionmind@gmail.com">
+                    <li>
+                      <a
+                        href="mailto:info.missionmind@gmail.com"
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "5px",
+                        }}
+                      >
+                        <i
+                          className="fas fa-envelope"
+                          style={{ color: "#EA4335", fontSize: "14px" }}
+                        ></i>
                         info.missionmind@gmail.com
                       </a>
                     </li>
-                    <li style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                      <i className="fas fa-phone" style={{ color: '#2c3e50', fontSize: '14px' }}></i>
-                      <a href="tel:+93779752121">
+                    <li>
+                      <a
+                        href="tel:+93779752121"
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "5px",
+                        }}
+                      >
+                        <i
+                          className="fas fa-phone"
+                          style={{ color: "#34A853", fontSize: "14px" }}
+                        ></i>
                         +93 77 975 2121
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div className="col-lg-2 col-sm-6">
-                <div className="footer-widget-menu">
-                  <h2>Legal & Policies</h2>
-                  <ul>
-                    <li><Link to='/terms-of-use'>{t("footer.termsOfUse")}</Link></li>
-                    <li><Link to='/privacy-policy'>{t("footer.privacyPolicy")}</Link></li>
-                    <li><Link to='/cookies-settings'>{t("footer.cookiesSettings")}</Link></li>
-                    <li><Link to='/ethics-compliance'>{t("footer.ethicsCompliance")}</Link></li>
-                    <li><Link to='/complaints-feedback'>Complaints Policy</Link></li>
-                    <li><Link to='/resources/policies'>All Policies</Link></li>
-                  </ul>
-                </div>
-              </div>
-              <div className="col-lg-2 col-sm-6">
-                <div className="footer-widget-menu">
-                  <h2>Our Organization</h2>
-                  <ul>
-                    <li><Link to='/about/organization-profile'>Organization Profile</Link></li>
-                    <li><Link to='/what-we-do'>What We Do</Link></li>
-                    <li><Link to='/programs'>Our Programs</Link></li>
-                    <li><Link to='/resources'>Resources</Link></li>
-                    <li><Link to='/donation'>Donate</Link></li>
-                    <li><Link to='/volunteer'>Volunteer</Link></li>
-                  </ul>
-                </div>
-              </div>
-              <div className="col-lg-2 col-sm-6">
-                <div className="footer-widget-menu complaints-section">
-                  <h2>Complaints & Feedback</h2>
-                  <ul>
-                    <li>
-                      <Link to='/complaints-feedback'>
-                        Submit Feedback
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to='/complaints-feedback'>
-                        File a Complaint
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to='/complaints-feedback'>
-                        Report Misconduct
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to='/ethics-compliance'>
-                        Ethics & Compliance
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to='/complaints-feedback'>
-                        Whistleblower Protection
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to='/complaints-feedback'>
-                        Response Timeline
-                      </Link>
-                    </li>
-                    <li>
-                      <a href="mailto:complaints@missionmind.org">
-                        complaints@missionmind.org
                       </a>
                     </li>
                   </ul>
@@ -246,15 +301,18 @@ const Footer = () => {
             </div>
           </div>
         </div>
-        <div className="footer-bottom-sec" style={{ padding: '20px 20px' }}>
-          <div className="container" style={{ maxWidth: '95%', margin: '0 auto', padding: '0 20px' }}>
+        <div className="footer-bottom-sec" style={{ padding: "20px 20px" }}>
+          <div
+            className="container"
+            style={{ maxWidth: "98%", margin: "0 auto", padding: "0 20px" }}
+          >
             <div className="row">
               <div className="col-md-12">
                 <div className="copy-right">
                   <p>
                     &copy; {new Date().getFullYear()}{" "}
                     <span>
-                      <Link to='/'>Mission Mind Organization (MMO),</Link>
+                      <Link to="/">Mission Mind Organization (MMO),</Link>
                     </span>{" "}
                     {t("footer.rightsReserved")} {t("footer.poweredBy")}:{" "}
                     <Link
@@ -262,13 +320,26 @@ const Footer = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Aria Delta Consulting Group
+                      {t("footer.ariaDeltaConsultingGroup")}
                     </Link>
                   </p>
                 </div>
               </div>
             </div>
           </div>
+          
+          <div style={{ color: "white", textAlign: "center", fontSize: "12px" }}>
+            <Link to="/terms-of-use" style={{ color: "white", textDecoration: "none", marginRight: "10px" }}>Terms of Use</Link>
+            |
+            <Link to="/privacy" style={{ color: "white", textDecoration: "none", margin: "0 10px" }}>Privacy</Link>
+            |
+            <Link to="/cookies" style={{ color: "white", textDecoration: "none", margin: "0 10px" }}>Cookies</Link>
+            |
+            <Link to="/sitemap" style={{ color: "white", textDecoration: "none", margin: "0 10px" }}>Sitemap</Link>
+            |
+            <Link to="/faq" style={{ color: "white", textDecoration: "none", marginLeft: "10px" }}>FAQ</Link>
+          </div>
+
         </div>
       </footer>
     </>

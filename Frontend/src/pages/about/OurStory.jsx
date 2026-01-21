@@ -24,10 +24,10 @@ const OurStory = () => {
             if (result.success) {
                 setStoryData(result.data);
             } else {
-                setError('Failed to load story data');
+                setError(t('story.errors.loadFailed', 'Failed to load story data'));
             }
         } catch (err) {
-            setError('Error loading story data');
+            setError(t('story.errors.loadError', 'Error loading story data'));
             console.error('Error fetching story data:', err);
         } finally {
             setLoading(false);
@@ -41,21 +41,21 @@ const OurStory = () => {
     };
 
     if (loading) {
-        return (
-            <>
-                <SEOHead page="our-story" />
-                <HeaderV1 />
-                <Breadcrumb 
-                    pageTitle="Our Story" 
-                    breadcrumb="About / Our Story" 
-                />
+         return (
+             <>
+                 <SEOHead page="our-story" />
+                 <HeaderV1 />
+                 <Breadcrumb 
+                     pageTitle={t('page.ourStory', 'Our Story')} 
+                     breadcrumb={t('common.breadcrumb.about/ourstory', 'About / Our Story')} 
+                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
                             <div className="spinner-border text-primary" role="status">
-                                <span className="visually-hidden">Loading...</span>
+                                <span className="visually-hidden">{t('common.loading', 'Loading...')}</span>
                             </div>
-                            <p className="mt-3">Loading our story...</p>
+                            <p className="mt-3">{t('story.loading', 'Loading our story...')}</p>
                         </div>
                     </div>
                 </div>
@@ -65,19 +65,19 @@ const OurStory = () => {
     }
 
     if (error || !storyData) {
-        return (
-            <>
-                <SEOHead page="our-story" />
-                <HeaderV1 />
-                <Breadcrumb 
-                    pageTitle="Our Story" 
-                    breadcrumb="About / Our Story" 
-                />
+         return (
+             <>
+                 <SEOHead page="our-story" />
+                 <HeaderV1 />
+                 <Breadcrumb 
+                     pageTitle={t('page.ourStory', 'Our Story')} 
+                     breadcrumb={t('common.breadcrumb.about/ourstory', 'About / Our Story')} 
+                 />
                 <div className="page-content" style={{ padding: '80px 0', minHeight: '600px', backgroundColor: '#f8fafc' }}>
                     <div className="container">
                         <div className="text-center">
                             <div className="alert alert-warning" role="alert">
-                                {error || 'Story data not available'}
+                                {error || t('story.errors.notAvailable', 'Story data not available')}
                             </div>
                         </div>
                     </div>
@@ -93,7 +93,7 @@ const OurStory = () => {
             <HeaderV1 />
             <Breadcrumb 
                 pageTitle={getLocalizedText(storyData.title) || "Our Story"} 
-                breadcrumb="About / Our Story" 
+                breadcrumb={t('common.breadcrumb.about/ourstory', 'About / Our Story')} 
             />
             
             <div className="page-content" style={{ 

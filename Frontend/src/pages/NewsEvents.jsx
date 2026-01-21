@@ -72,7 +72,7 @@ const NewsEvents = () => {
                 description: t('resources.newsEventsMetaDescription', "Stay updated with Mission Mind Organization's latest news, events, and activities in Afghanistan.")
             }} />
             <HeaderV1 />
-            <Breadcrumb pageTitle={t('resources.newsEvents', 'News & Events')} breadcrumb="news-events" pageName="/resources/news-events" />
+            <Breadcrumb pageTitle={t('resources.newsEvents', 'News & Events')} breadcrumb={t('breadcrumb.newsEvents', 'news-events')} pageName="/resources/news-events" />
 
             <div className="news-events-page-sec pt-120 pb-100" dir={isRTL ? 'rtl' : 'ltr'}>
                 <div className="container" style={{ maxWidth: '1200px', padding: '0 16px' }}>
